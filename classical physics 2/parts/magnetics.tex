@@ -1,0 +1,1054 @@
+\section{מגנטיות}
+
+
+\subsection{הקדמה}
+
+עוד מיוון העתיקה מגנטיות הייתה תופעה מוכרת. היוונים ידעו שיש אזור במערב טורקיה, "מגנסיה", ויש בו מחצבים, "אבן שואבת" (Lodestone) שמפעילים כח אחד על השני וגם על מתכות.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\linewidth]{classical physics 2//imgs/lodestone.png}
+    \caption{האבן השואבת}
+\end{figure}
+
+בנוסף, נפחים שמו לב שישנן מתכות (בעיקר ברזל) שכאשר מתיכים אותן ונותנים להן להתקרר לצורה של מוט בכיוון מסויים בנפחיה, הן שומרות על "זכרון" של הכיוון הזה כלומר פועל עליהם כוח חלש בכיוון
+N.
+מסתבר כי דבר זה אינו נכון, ב2011 נבדק והשדה של כדו"א לא חזק מספיק על מנת לגרום לתופעה הזאת ב1600 ולכן הם כנראה השתמשו באבן שואבת.
+
+ ב-1819 מדען דני בשם
+$\phi\text{rsted}$
+שם לב שמצפן משנה את כיוונו בנוכחות זרם חשמלי.
+
+ניצפה שהמצפנים מסתדרים בכיוון משיקי ביחס לתיל זרם.
+הכוח עליהם פרופורציונלי לזרם
+$I$.
+
+כלומר אם ישנו שדה כוח
+$\vec{B}$
+שפועל על המצפנים, אז התצפית קובעת שמתקיים
+\begin{equation*}
+    \vec{B} \propto \frac{I}{r} \hat{\varphi}
+\end{equation*}
+
+מסקנה: יש קשר בין זרם חשמלי לכוח מגנטי.
+
+\subsection{ניסוי אמפר - כוח בין תילי זרם}
+ב1820 אמפר ביצע ניסוי בתילי זרם.
+הניסוי מכונה ״ניסוי אמפר״.
+נמקם שני תילים מקבילים כך שהמרחק ביניהם
+$r$
+זניח ביחס לאורכם.
+הזרמים בתילים
+$I_1, I_2$.
+
+
+
+\\
+
+\noindent
+פעם אחת הזרמים באותו הכיוון, פעם שנייה הזרמים בכיוונים הפוכים (ראו איור).
+
+תוצאות הניסוי:
+כאשר כיוון הזרם זהה בשני התילים, התילים נמשכים אחד לשני.
+כאשר כיוון הזרם הפוך, התילים דוחים אחד את השני.
+
+כעת טבעי לשנות את המשתנים השונים ($I_1, I_2, r$) ולנסות למצוא את תלות הכוח בין התילים במשתנים אלו.
+\\
+
+\noindent
+אמפר מקבל תוצאה מהניסוי, שהכוח הפועל על תיל באורך 
+$\ell_2$:
+\begin{equation*}
+    \left|F_{21}\right|=\left(\begin{array}{c}
+\text{קבוע}\\
+\text{פרופורציה}
+\end{array}\right)\ell_{2}\frac{I_{1}I_{2}}{r}
+\end{equation*}
+
+כאשר בפועל קבוע הפרופורציה ביחידות 
+$SI$
+הינו
+$\frac{\mu_{0}}{2\pi}$,
+ו-
+$\mu_0$
+משמעו הפרמאביליות של הריק
+וערכו
+$\mu_0 = 4\pi*10^{-7}\frac{N}{A^2}$.
+\\
+
+\noindent
+ב
+$CGS$
+יחידות הקבוע הינן
+\begin{equation*}
+    \frac{\left[F\right]}{\left[I\right]^{2}}=\frac{\frac{statC^{2}}{cm^{2}}}{\left(\frac{statC}{sec}\right)^{2}}=\frac{1}{\left(cm/sec\right)^{2}}
+\end{equation*}
+ולמעשה ביחידות
+$CGS$
+הקבוע הינו
+$\frac{2}{c^2}$!
+כאשר
+$c=3\cdot10^{10}\frac{cm}{sec}$
+מהירות האור.
+
+
+\subsection{הכוח המגנטי שיוצר תיל זרם}
+כשעסקנו בחוק קולון ראינו כי ניתן לייצג את הכוח הפועל על כל מטען על ידי שדה הידוע בנקודה אחת. השאלה היא האם ניתן לייצג את הכוח המגנטי באותה השיטה? 
+
+ממבט על:
+\begin{tikzpicture}
+    \draw [dashed, line width=1pt]circle(0.655cm);
+    \draw [fill]circle(0.1cm);
+    \draw (0,0.655) [fill]circle(0.1cm) ;
+    \draw (0,0) to (0,0.655);
+\end{tikzpicture}
+
+נשים לב אבל שהכוח תלוי גם ב
+$l_2$
+לכן ננסה להבין מה הכוח הפועל על כל מטען העובר בתיל 2.
+
+נשתמש במספר גדלים כדי לתאר את התיל.
+$a_2$
+שטח החתך,
+$N_2$
+מספר המטענים בתיל,
+$n_2=\frac{N_2}{V_2}$
+צפיפות המטען בתיל,
+$J_2$
+צפיפות הזרם בתיל.
+
+\begin{equation*}
+    \left|F_{21}\right|=\frac{2}{c^{2}}\ell_{2}\frac{I_{1}I_{2}}{r}=\frac{1}{c}\left|B_{1}\left(r_{2}\right)\right|\cdot\ell_{2}I_{2}
+\end{equation*}
+\begin{equation*}
+    \ell_{2}I_{2}=\left|J_{2}\right|a_{2}\ell_{2}=\left|J_{2}\right|V_{2}=\left|J_{2}\right|\frac{N_{2}}{n_{2}}
+\end{equation*}
+לכן מתקבל הכוח על מקטע באורך
+$\ell_2$:
+\begin{equation*}
+    \left|F_{21}\right|=\left|B_{1}\left(r_{2}\right)\right|\left|J_{2}\right|\frac{N_{2}}{cn_{2}}
+\end{equation*}
+נשתמש בטריק קטן ונקבל
+
+
+עכשיו כשהבענו את הכוח על כל מטען בתיל 2 כתלות ב
+$|\vec v|$
+וגם ב
+$|\vec B|$
+הוכל להביע את הכיוון של
+$\vec F$
+באמצעות מכפלה וקטורית:
+\begin{equation}
+\boxed{
+    \vec F_{21} = q_2 \vec v_2 \times \vec B_1 (\vec r_2)
+    }
+\end{equation}
+את ההבנה הזו יכול אמפר לבדוק עם תיילי זרם בזוויות שונות.
+איזה מין
+$\vec B_1$
+יתן את הכוח שמצא אמפר:
+$|\vec F_{21}|=_{SI} \frac{\mu_0}{2\pi} l_2 \frac{I_1 I_2}{r} =_{cgs}\frac{2}{C^2} L_2 \frac{I_1 I_2}{r}$.
+
+\subsection{כוח לורנץ}
+נקווה שביום שבו נוכל לעשות ניסויים על הכוח המגנטי הפועל על מטען בתנועה כלשהי(לא מרותק למוליך), נגלנ שזו תוצאה כללית:
+\begin{equation}
+    \vec F_m = \frac{q}{c} \vec V \times \vec B
+\end{equation}
+
+ובאופן מלא, \textbf{הכוח האלקטרו-מגנטי} או \textbf{כוח לורנץ}:
+\begin{equation}
+    \boxed{
+    \vec F = q \vec E + \frac{q}{c} \vec V \times \vec B
+    }
+\end{equation}
+
+לסיכום: השדה המגנטי שיוצר תיל זרם:
+\begin{equation}
+    \vec B (\vec r) = \frac{2}{c} \frac{I}{r} \hat{\varphi}
+\end{equation}
+הכוח בין שני תיילי זרם:
+\begin{equation}
+    |F_{21}| = \frac{2}{c} l_2 \frac{I_1 I_2}{r}
+\end{equation}
+
+\subsection{הכוח המגנטי על תיל זרם בצורה כלשהי}
+בהינתן מקום מסויים, מה הכוח המגנטי הפועל עליו במרחב?
+\begin{equation}
+    d\vec F = dq \frac{\vec V}{c} \times \vec B = \frac{1}{c} n q |dl|  \vec v \times \vec B = \frac{1}{c} |J| a d\vec l \times B
+\end{equation}
+
+\begin{equation}
+    \boxed{
+    d\vec F = \frac{I}{c} d\vec l \times \vec B
+    } \Rightarrow \vec F = \frac{I}{c} \int d\vec L \times \vec B = - \frac{I}{c} \int \vec B \times d\vec l
+\end{equation}
+
+\subsection{תנועה של מטען בשדה מגנטי}
+נזכיר כי כוח לורנץ הינו:
+\begin{equation}
+    \vec F = q \vec E + \frac{q}{c} \vec V \times \vec B
+\end{equation}
+הכוח המגנטי ניצב למהירות המטען תמיד ולכן אינו מבצע עבודה על המטען. במישור הניצב לשדה האלקטרוסטטי החלקיק יבצע תנועה מעגלית במהירות זוויתית קבועה. ממכניקה קלאסית אנחנו יודעים כי לפי ניוטון:
+\begin{equation}
+    |F_m|=\frac{1}{c} |v||B| = \frac{mv^2}{r}
+\end{equation}
+
+רדיוס הסיבוב(רדיוס לרמור):
+\begin{equation}
+    r= \frac{mvc}{qB} = \frac{Pc}{qB}
+\end{equation}
+
+המהירות הזוויתית:
+\begin{equation}
+    \omega = \frac{v}{r} = \frac{qB}{mc}
+\end{equation}
+
+התדירות("תדירות הציקלוטרון"):
+\begin{equation}
+    f=\frac{\omega}{2\pi} = \frac{qB}{2mc\ppi}
+\end{equation}
+
+זמן מחזור:
+\begin{equation}
+    T=\frac{1}{f} = \frac{2\pi mc}{qB}
+\end{equation}
+
+\subsection{מכשירים המשתמשים בתנועת מטען תחת שדה מגנטי}
+\subsubsection{ציקלוטרון}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/ziklotron.png}
+    \caption{דיאגרמה של מכשיר הציקלוטרון}
+\end{figure}
+
+הציקלוטרון הוא דרך להאיץ מטענים לבערך
+$MeV$
+ומעלה. כאשר
+$eV$
+- אלקטרון וולט ומשמעותו היא האנרגיה שמקבלת יחידת מטען בסדר גודל
+e
+שתחת הפרש פוטנציאל של וולט אחד.
+באיור ניתן לראות שני מוליכים(שני חצאי עיגול) בשדה מגנטי ניצב, שני המוליכים מחוברים לכא"מ ולכן בין המוליכים יש שדה אחיד. אם נשים אלקטרון בתחילת החץ באיור, הוא יאיץ בין המוליכים וכשיגיע למוליך החדש ויבצע תנועה מעגלית ובזמן זה השדה החשמלי יחליף כיוון(הכא"מ) ולכן יאיץ שוב בכיוון השני כמו באיור. ולכן כל מה שצריך זה להחליף את הכא"מ בתדירות מסויימת.
+החלקיקים יסיימו עם אנרגיה קינטית:
+\begin{equation}
+    E_k = K = \frac{P^2}{2m} = \frac{q^2 R^2 B^2}{2c^2 m}
+\end{equation}
+המאיץ של לורנץ היה קטן שהיה אפשר להחזיק אותו ככף יד, כיום מאיץ זה לא בשימוש מכמה סיבות, ראשית לבני אדם אין דרך לעשות שדה חשמלי אחיד במכשירים גדולים, שנית כאשר אנחנו מתקרבים למהירות האור המשוואות האלו משתנות ולכן המכשיר לא עובד כצפוי.
+
+\subsection{ספקטרומטר מסות}
+שיטה למדידת מסה בצורה רגישה מאוד. למכשיר אנחנו נכניס חלקיקים בעלי מהירות ידועה ומטען ידוע דרך חריר לאזור בו שורר שדה מגנטי ניצב לכיוון התנועה.
+אנחנו יודעים כי הרדיוס הינו
+\begin{equation}
+    r (m) = \frac{mv_0 c}{qB_0}
+\end{equation}
+ולפי הרדיוס נמצא את המסה.
+
+\subsection{בורר מהירויות}
+משמאל לחריר(לדוגמא החריר מספקטרומטר מסות) יש שדה חשמלי ושדה מגנטי, הכח על החלקיק הינו
+\begin{equation}
+|F|=q|E|-\frac{q}{c} v_0 |B| = 0
+\end{equation}
+
+ובכך כל מטען שאינו המטען הנכון או מהירות נכונה לא יכנס לחריר.
+
+\subsection{מנוע זרם ישר}
+\underline{מומנט כוח על לולאת זרם בשדה מגנטי}
+נסתכל על לולאת זרם מלבנית:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/sssssss.jpg}
+\end{figure}
+נתחיל ממצב שבו הלולאה מקבילה למישור השדה:
+\begin{equation}
+    dF_m = \frac{I}{c} d\vec l \times \vec B
+\end{equation}
+על המקטעים הקצרים, כיוון הזרם מקביל ל
+$\vec B$
+ולכן
+$dF_m=0$
+על המקטעים הארוכים פועלים לפי כלל יד ימין כוחות שווים והפוכי סימן ולכן סה"F הכוחות על הלולאה שווים לאפס. אבל אכן יש מומנט כוח שישאף לסובב את הלולאה סביב צירה.
+
+אין המשך.
+
+\subsection{אפקט הול}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/shilibad.jpg}
+\end{figure}
+
+ בלוק מוליך בעל צלעות באורך
+$\ell_x,\ell_y,\ell_z$,
+ופועל בכל המרחב שדה מגנטי בכיוון
+$\hat{z}$.
+מזרימים זרם
+$I_x$
+בכיוון
+$\hat{x}$.
+\\
+כמובן כוח לורנץ נותן
+$\vec{F}_m=\frac{q}{c}\vec{v}\times{B}$
+ולפי חוק יד ימין נקבל כוח כלפי מטהעל מטענים חיוביים.
+\begin{equation*}
+    \vec{F}_{M}=-\frac{q}{c}v_{x}B_{z}\hat{y}=-F_{M,y}\hat{y}
+\end{equation*}
+\\
+נרצה לענות על השאלה - כיצד השדה המגנטי ישפיע על המטענים במוליך?
+לפי הכוח שקיבלנו נוכל לענות-
+השדה המגנטי יוצר הפרדת מטען בכיוון המאונך לזרם.
+(כלומר הפרדת מטען בין השפה העליונה והתחתונה).
+הזרם במוליך יגיע למצב יציב כאשר הכוח החשמלי הנובע מהפרדת המטען בדיוק יבטל את הכוח מהשדה המגנטי (אכן נגיע למצב כזה כיוון שזהו מוליך).
+
+נרצה לאפיין מצב זה (מה התנאי להגעה למצב היציב).
+\begin{equation*}
+    \left|F_{M,y}\right|=q\left|E_{y}\right|\;,\;\left(\begin{array}{c}
+I_{x}=J_{x}l_{y}l_{z}\\
+J_{x}=nqv_{x}
+\end{array}\right)\Rightarrow\;E_{y}=\frac{B_{z}}{cnq}J_{x}
+\end{equation*}
+קיבלנו קשר דומה מאוד לחוק אוהם, בין 
+$E$
+ו-
+$J$,
+ אך בכיוונים שונים.
+ \\
+ נחשב את המתח שנוצר:
+ \begin{equation*}
+     V_{y}=E_{y}l_{y}\Rightarrow\boxed{V_{y}=\frac{B_{z}I_{x}}{cnql_{z}}}
+ \end{equation*}
+ למעשה כך ניתן ליצור מד שדה מגנטי!
+ נעביר זרם ידוע במוליך עם מימדים ותכונות ידועות, ונמדוד את המתח.
+ כך נוכל למצוא את השדה המגנטי.
+מכשיר כזה נקרא ״מד הול״,
+והמתח שחישבנו הוא ״מתח הול״.
+
+\section{יצירת שדה מגנטי}
+
+
+
+
+
+
+
+
+\subsection{חוק אמפר}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/infinitetil.jpg}
+\end{figure}
+נתון תיל זרם ישר אינסופי, נקיף את התיל בלולאה המתארת מסלול סגור
+C
+.
+ננסה למצא מהו אינטגרל השדה המגנטי לאורך המסלול כלומר
+$\oint_C \vec B \cdot d\vec l$
+השדה שיוצא תיל זרם אינסופי:
+\begin{equation}
+    \vec B (\vec r) = \frac{2I}{cr} \hat{\phi}
+\end{equation}
+בכל מקטע
+dl
+אנחנו יודעים ש
+$dr = dr \hat r + rd\phi \hat{\phi} +dz \hat z$
+השדה מצביע בכיוון המשיקי ולכן
+\begin{equation}
+    \oint_{c}\vec{B}\cdot d\vec{l}=\oint\frac{2I}{cr}rd\phi=\frac{2I}{c}\oint d\phi=\frac{4 \pi}{c}I_{\text{תחום}}
+\end{equation}
+
+קיבלנו כי האינטגרל
+$\oint B\cdot dl$
+אינו תלוי במסלול, זה נראה מבטיח .
+זה ממש מזכיר את חוק גאוס - רק הפעם עם שדה ומגנטי ולולאה במקום משטח (משפט סטוקס מישהו?).
+
+
+נחזור למעבדה, נמדוד מה השדה המגנטי שיוצרים מספר תיילים אינסופיים:
+(where is bro getting the budget from)
+
+נמדוד את
+$B(\vec r)$
+ונחשב את 
+$\int B dl$
+ונגלה כי הכוח המגנטי מקיים גם הוא סופרפוזיציה
+
+\begin{equation}
+\text{  חוק אמפר1821 }
+    \boxed{
+    \oint_C \vec B \cdot d\vec l = \frac{4\pi}{c} I
+    }
+\end{equation}
+
+\subsubsection{דוגמא לשימוש בחוק אמפר: תיל זרם עבה}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/cheese.jpg}
+    \caption{רק אינסופי}
+\end{figure}
+נתון תיל אינסופי עבה ברדיוס
+R
+בו זורם זרם כולל
+I
+בהתפלגות זרם משטחית אחידה, מהו השדה
+$\vec B$
+בכל מקום?
+נבחר לולאה אמפריאנית
+C:
+מעגל ברדיוס
+r.
+כאשר
+$r<R$:
+\begin{equation*}
+    \oint \vec B \cdot d\vec l = |B|\oint_C |dl| = 2\pi r |B|
+\end{equation*}
+
+\begin{equation*}
+    I_{\text{תחום}} = I \cdot \frac{\text{שטח הלולאה}}{\text{שטח החתך}} = I \frac{\pi r^2}{\piR^2} = I \frac{r^2}{R^2}
+\end{equation*}
+
+\begin{equation*}
+    |B|=\frac{2r}{cR^2} I
+\end{equation*}
+
+מחוץ לתיל זרם
+$r>R$
+\begin{equation}
+    B=\frac{\frac{4\pi}{c}}{2\pi r} I_{\text{תחום}} = \frac{2I}{cr}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/graph.jpg}
+    \caption{גרף של הכוח המגנטי כפונקציה של המרחק}
+\end{figure}
+
+\subsection{חוק אמפר בהצגה דיפרנציאלית}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{mishtah.jpg}
+\end{figure}
+$\vec J$
+צפיפות הזרם במרחב.
+\begin{equation}
+    I=\int \vec J \cdot d \vec a
+\end{equation}
+
+לולאה
+C
+חוסמת משטח
+S.
+אנחנו עוסקים במגנטוסטטיקה כלומר הזרם יציב נותן חוק שימור מטען:
+\begin{equation}
+    - \parr{\rho}{t} = \vec{\nabla} \cdot \vec J = 0
+\end{equation}
+משפט סטוקס: לכל שדה וקטור
+$\vec F$
+ומסלול סגור
+C
+החוסם משטח
+S
+מתקיים:
+\begin{equation}
+    \oint_C \vec F \cdot d\vec l = \oiint_S \vec{\nabla}\times \vec F d\vec a
+\end{equation}
+ובפרט עבור
+$\vec B$:
+\begin{equation}
+    \oint_C \vec B \cdot \vec dl = \oiint_S \vec {\nabla \times \vec B \cdot d\vec a} = \frac{4\pi}{c} I_{\text{תחום}} = \frac{4\pi}{c} \oiint_S \vec J \cdot d\vec a
+\end{equation}
+
+
+\begin{equation}
+    \Rightarrow \boxed{
+    \vec{\nabla}\times\vec{B}\left(\vec{r}\right)=\frac{4\pi}{c}\vec{J}\left(\vec{r}\right)
+    }
+    \hspace{10px}
+    \text{חוק אמפר בהצגה הדיפרנציאלית}
+\end{equation}
+
+
+\subsection{סיכום הידע על המצב הסטטי:}
+
+במצב הסטטי:
+\begin{equation*}
+    \frac{\partial\vec{E}}{\partial t}=0\;\;\frac{\partial\vec{B}}{\partial t}=0\;\;\frac{\partial\rho}{\partial t}=0\;\;\frac{\partial\vec{J}}{\partial t}=0
+\end{equation*}
+נסכם את מה שידוע לנו.
+השדה החשמלי משמר:
+\begin{equation*}
+    \vec{\nabla}\times\vec{E}=0
+\end{equation*}
+
+ואנו יודעים את חוק גאוס:
+\begin{equation*}
+    \vec{\nabla}\cdot\vec{E}=4\pi\rho
+\end{equation*}
+
+עבור השדה המגנטי:
+\begin{equation*}
+    \vec{\nabla}\cdot\vec{B}=0
+\end{equation*}
+דבר זה נמצא ניסיונית. מעולם לא נמצא שדה מגנטי שבו באיזושהי נקודה
+$\vec{r}$
+התקיים
+$\vec{\nabla}\cdot\vec{B}\left(\vec{r}\right)\neq0$. 
+קוראים לחוק טבע זה ״חוסר מונופולים מגנטים״.
+כלומר מגנטים באים בזוגות (דיפול, קוטב דרומי וצפוני) או יותר.
+
+וחוק אמפר:
+\begin{equation*}
+    \vec{\nabla}\times\vec{B}=\frac{4\pi}{c}\vec{J}
+\end{equation*}
+
+נרשום יפה יפה, איזה כיף לנו:
+\textbf{משוואות מקסוול 
+במצב סטטי}!
+\begin{equation*}
+    \begin{array}{c}
+\vec{\nabla}\times\vec{E}=0\\
+\vec{\nabla}\cdot\vec{E}=4\pi\rho\\
+\vec{\nabla}\times\vec{B}=\frac{4\pi}{c}\vec{J}\\
+\vec{\nabla}\cdot\vec{B}=0
+\end{array}
+\end{equation*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\linewidth]{classical physics 2//imgs/anothermeme.png}
+\end{figure}
+
+\subsection{הפוטנציאל הוקטורי}
+עבור השדה החשמלי ראינו שאפשר למצוא פונקציית פוטנציאל כך שיתקיים
+$\vec{E}=-\vec{\nabla}\phi$
+-
+זה נובע מהעובדה שהשדה משמר
+$\vec{\nabla}\times\vec{E}=-\vec{\nabla}\times\vec{\nabla}\phi=0$.
+\\
+האם נוכל למצוא פונקציית פוטנציאל עבור השדה המגנטי?
+הקרל של השדה המגנטי לא אפס, לכן לא נוכל לעשות זאת באותה הדרך כמו עבור השדה החשמלי.
+עם זאת, כן מתקיים
+$\vec{\nabla}\cdot\vec{B}=0$. 
+לכן ידוע (ממפיס 2) שקיים פוטנציאל 
+$\vec{A}$
+כך ש-
+\begin{equation*}
+    \vec{B}=\vec{\nabla}\times\vec{A}
+\end{equation*}
+כך אכן מתקיים
+$\vec{\nabla}\cdot\vec{B}=\vec{\nabla}\cdot\left(\vec{\nabla}\times\vec{A}\right)=0$.
+
+עבור השדה האלקטרוסטטי יכולנו למצוא באמצעות סופרפוזיציה את הפוטנציאל בכל מקום
+\begin{equation*}    
+\phi (\vec r ) = \int \frac{\rho ( \vec r' ) d^3 r'}{|r-r'|}
+\end{equation*}
+
+האם נוכל למצוא ביטוי דומה עבור
+$\vec A ( \vec r )$
+על ידי סופרפוזיציה של תרומות
+$\vec J ( \vec r')$.
+
+
+\begin{equation*}
+    \frac{4\pi}{c}\vec{J}=\vec{\nabla}\times\vec{B}=\vec{\nabla}\times\left(\vec{\nabla}\times\vec{A}\right)=-\vec{\nabla}^{2}\vec{A}+\vec{\nabla}\left(\vec{\nabla}\cdot\vec{A}\right)
+\end{equation*}
+כלומר קיבלנו קשר בין
+$A$
+ו-
+$J$,
+כך שנוכל לקבל מערכת כללית כלשהי,
+מ
+$J$
+למצוא את
+$A$
+ומשם את
+$B$, 
+לכל מערכת, גם אם אין לה סימטריה.
+אבל הקשר שמצאנו מורכב מאוד
+{\DejaSans ☹}
+- כדי לפשט אותו נשתמש בעובדה של הפוטנציאל הוקטורי.
+ניתן להוסיף לו גרדיאנט של פונקציה סקלרית בלי לשנות את פיזיקת המערכת,זאת כיוון שמתקיים
+\begin{equation*}
+    \vec{B}=\vec{\nabla}\times\left(\vec{A}+\vec{\nabla}\psi\right)=\vec{\nabla}\times\vec{A}
+\end{equation*}
+באמצעות בחירה מחוכמת של
+$\vec{A}$,
+נוכל למצוא קשר פשוט יותר!
+הבחירה של
+$ֿ\vec{A}$
+נקראת כיול - 
+gauge.
+(חפשו gauge theory זה מגניב,
+ונושא עמוק מאוד בפיזיקה שנובע מהמתמטיקה של הסימטריות של המערכת).
+נבחר את 
+\textbf{״כיול קולון״}
+. זוהי הבחירה של
+$\vec{A}$
+כך ש
+$\vec{\nabla}\cdot\vec{A}=0$
+(יש להראות שאכן קיימת בחירה שמקיימת את זה).
+\begin{equation*}
+    \frac{4\pi}{c}\vec{J}=-\vec{\nabla}^{2}\vec{A}
+\end{equation*}
+
+
+נשים לב שבעצם התקבלו 3 משוואות פואסון בלתי תלויות על רכיבי הוקטור,
+$A_x, A_y, A_z$,
+ולכן אם גילינו שהתוצאה של משוואת פואסון הינה:
+\begin{equation*}
+\phi\left(\vec{r}\right)=\int\frac{\rho\left(\vec{r}'\right)}{\left|\vec{r}-\vec{r}'\right|}d^{3}r
+\end{equation*}
+נקבל:
+\begin{equation*}
+    A_x\left(\vec{r}\right)=\frac{1}{c}\int\frac{J_x\left(\vec{r}'\right)}{\left|\vec{r}-\vec{r}'\right|}d^{3}r
+\end{equation*}
+ובאופן דומה עבור הרכיבים
+$A_y, A_z$.
+
+\subsection{הוכחת קיום כיול קולון}
+מצאנו שתחת כיול קולון הקשר בין
+$\vec A$
+ו
+$\vec J$
+הופך להיות שלוש משוואות פואסון. אך, מי מבטיח לנו כי קיים
+$\vec A$
+שעבורו השדה המגנטי הנמדד במעבדה מקיים
+$\vec B = \nabla \times \vec A$
+וגם
+$\nabla \cdot \vec A =0 $.
+נוכיח כי זה אכן מתקיים!
+עבור שדה
+$\vec A$
+המקיים
+$\nabla \cdot \vec A = f(\vec r)$
+כאשר
+$f(\vec r) \neq 0$
+אנחנו יודעים כי תמיד ניתן למצוא שדה וקטורי אחר
+$\nabla \times A' = 0$
+וגם
+$\nabla \cdot A' = -f(\vec r)$
+כאשר אנחנו יודעים זאת כי זה המבנה של השדה החשמלי:
+\begin{equation}
+    \nabla \times \vec E = 0 \hspace{10pt} \nabla \cdot \vec E = 4\pi \rho(r)
+\end{equation}
+כלומר היינו תמיד יכולים לסדר מטענים בצורה
+$\rho(r) = \frac{-f(\vec r)}{4\pi}$
+שיקיים את התכונות הרצויות.
+נעשה "טרנספורמציית כיול":
+\begin{equation}
+    \vec A_{new} = \vec A + \vec A'
+\end{equation}
+כך שמובטח ש
+$\nabla \cdot \vec A_{new} = 0$
+וגם
+$\vec B = \nabla \times \vec A_{new}$
+כנדרש(נובע מלינאריות של הפעולות).
+
+\subsection{המשמעות הפיזיקאלית של בחירה בכיול קולון}
+ שראינו שמכל וקטור פוטנציאל נתון נוכל לעבור לוקטור פוטנציאל המקיים את התנאים הדרושים! יהיה טוב אם נמצא איך נראה
+ $\vec J(\vec r)$
+ שעבורו אוטומטית
+ $\nabla \cdot \vec A = 0$,
+ ניקח את הפתרון ל
+ $\vec A$
+ בכיול קולון
+ \begin{equation}
+     \vec A ( \vec r) = \frac{1}{c} \int \frac{J(\vec r') d^3 r'}{|\vec r - \vec r'}
+ \end{equation}
+ ונשאל את עצמנו, מה צריך לדרוש מ
+ $J(r)$
+ כללי, כדי שהקשר יתקיים? (כלומר מהי הצורה הכללית של פוטנציאל וקטורי 
+ $\vec{A}$
+ שמקיים את כיול קולון, ובנוסף מהקרל שלו נקבל את השדה המגנטי).
+ נחשב ישירות את
+ \begin{equation}
+     \nabla \cdot \vec A ( \vec r) = \frac{1}{c} \nabla \cdot \int \frac{J(\vec r') d^3 r'}{|\vec r - \vec r'|}
+ \end{equation}
+ ונבדוק מתי הוא מתאפס.
+ האופרטור
+ $\nabla$
+ גוזר לפי הקורדינטאות
+ r
+ ולא
+ $r'$, 
+ לכן ניתן להכניס את הדיברגנץ לתוך האינטגרל.
+ 
+נשתמש בזהות הוקטורית
+$\nabla \cdot (f\vec F) = \nabla f \cdot \vec F + f\nabla \cdot \vec F$,
+נקבל:
+\begin{equation}
+    \nabla \cdot \frac{\vec J (r')}{|r - r'|}= \nabla\left(\frac{1}{\left|\vec{r}-\vec{r'}\right|}\right)\cdot\vec{J}\left(\vec{r'}\right)+\frac{1}{\left|\vec{r}-\vec{r'}\right|}\cancel{\nabla\cdot\vec{J}\left(r'\right)}_{\text{לא תלוי בקורדינטות הגזירה}}
+\end{equation}
+\begin{equation}
+    \Rightarrow \nabla\cdot\vec{A}=\frac{1}{c}\int\nabla\left(\frac{1}{\left|\vec{r}-\vec{r'}\right|}\right)\cdot\vec{J}\left(\vec{r'}\right)d^{3}r
+\end{equation}
+
+נגדיר אופרטור
+$\nabla '$,
+רואים שמתקיים
+$\nabla (\frac{1}{|\vec r - \vec r'})=-\nabla '(\frac{1}{|\vec r - \vec r'})$
+נציב בחזרה בביטוי ל
+$\nabla \cdot \vec A$:
+\begin{equation*}
+    \nabla \cdot \vec A = -\frac{1}{c}\int\nabla' \left(\frac{1}{\left|\vec{r}-\vec{r'}\right|}\right)\cdot\vec{J}\left(\vec{r'}\right)d^{3}r
+\end{equation*}
+נשתמש שוב בזהות הוקטורית ממקודם,
+הפעם בכיוון ההפוך,
+על מנת לבצע ״אינטגרציה בחלקים״
+(בגרסתה הוקטורית).
+\\
+כלומר נציב 
+$\nabla f \cdot \vec F = \nabla \cdot (f\vec F) - f\nabla \cdot \vec F$
+ונקבל
+\begin{equation*}
+    \nabla\cdot\vec{A}=\frac{1}{c}\int\vec{\nabla}'\cdot\left(\frac{\vec{J}\left(\vec{r'}\right)}{\left|\vec{r}-\vec{r'}\right|}\right)d^{3}r+\frac{1}{c}\int\cancel{\frac{1}{\left|\vec{r}-\vec{r'}\right|}\left(\vec{\nabla}'\vec{J}\left(\vec{r'}\right)\right)}d^{3}r
+\end{equation*}
+(נראה כעת למה האיבר התבטל)
+זוהי תוצאה כללית. עכשיו נראה מה צריך לדרוש מ
+$J(r)$
+כדי שנקבל את הקשר שלנו.
+קודם כל נגביל את עצמנו למגנטוסטטיקה כלומר הזרם
+$J$
+קבוע בזמן.
+\\
+
+דרישה 1:
+מגנטוסטטיקה.
+אכן משימור המטען מתקיים
+\begin{equation*}
+    0=\frac{\partial\rho}{\partial t}=-\vec{\nabla}'\vec{J}
+\end{equation*}
+ולכן האיבר השני נופל.
+\\
+דרישה 2:
+$J(r) \to 0$
+כאשר
+$r\to \infty$.
+נוכל להשתמש במשפט הדיברגנץ על האיבר הראשון ונקבל אינטגרל משטחי על משטח באינסוף.
+ולכן גם האיבר הראשון יתאפס ונקבל
+$\nabla \cdot \vec A = 0$
+כלומר עבור 
+$\vec J$
+התאפס באינסוף וזרמים קבועים מתקיים מיידית כיול קולון.
+\\
+
+כלומר אלו 2 דרישות מספיקות על
+$\vec{J}$
+כדי לקבל באינטגרל (93) את כיול קולון.
+
+\subsection{השדה המגנטי שיוצרת התפלגות זרם כלשהי בכיול קולון}
+בהנתן
+$J(\vec r)$
+המתאפס באינסוף וגם קבוע בזמן מתקיים כיול קולון.
+\begin{equation}
+    \vec B = \nabla \times A = \frac{1}{c} \nabla \times \int \frac{\vec{J}\left(\vec{r'}\right) d^3 r}{\left|\vec{r}-\vec{r'}\right|}
+\end{equation}
+
+נשתמש בזהות:
+\begin{equation*}
+    \nabla \times (f\vec F) = \vec \nabla f \times \vec F + f\nabla \times \vec F
+\end{equation*}
+
+\begin{equation*}
+    \Rightarrow \vec B ( r) = \vec{B}\left(\vec{r}\right)=\frac{1}{c}\int\nabla\frac{1}{\left|\vec{r}-\vec{r'}\right|}\times J\left(\vec{r'}\right)d^{2}r'+0
+\end{equation*}
+
+כאשר האיבר השני התאפס כי
+J
+אינו תלוי ב
+r.
+הפעם נחשב במפורש:
+
+\begin{equation*}
+    \frac{\partial}{\partial x}\left[\left(x-x'\right)^{2}+\left(y-y'\right)^{2}+\left(z-z'\right)^{2}\right]^{-1/2}=-\frac{1}{2}\frac{2\left(x-x'\right)}{\left|\vec{r}-\vec{r}'\right|^{3}}
+\end{equation*}
+
+\begin{equation*}
+    \Rightarrow\vec{\nabla}\frac{1}{\left|\vec{r}-\vec{r}'\right|}=-\frac{\vec{r}-\vec{r}'}{\left|\vec{r}-\vec{r}'\right|^{3}}
+\end{equation*}
+נציב ונקבל:
+\begin{equation}
+\boxed{
+    \vec B(\vec r) = \frac{1}{c} \int \frac{\vec J ( \vec r')\times(\vec r - \vec r')}{|\vec r - \vec r'|^3} d^3 r}
+\end{equation}
+
+הערה:
+הוכחנו 
+\underline{שלכל}
+שדה מגנטי קיים פוטנציאל
+$\vec{A}$
+שמקיים את כיול קולון
+$\vec{\nabla}\cdot\vec{A}=0$.
+מיד אחרי המשכנו למנות דרישות על
+$\vec{J}$
+שרק 
+עבורן ניתן לקיים את כיול קולון.
+מה קרה פה?
+\\
+
+למעשה בהוכחה לקיום פוטנציאל שמקיים את הכיול
+השתמשנו בכך שהמצב מגנטוסטטי. נבין זאת יותר בהמשך.
+
+\subsection{מציאת הפונציאל הוקטורי בהינתן השדה}
+אנחנו רוצים למצוא וקטור המקיים:
+\begin{equation}
+    \begin{cases}
+\nabla\times\vec{A} & =\vec{B}\\
+\nabla\cdot\vec{A} & =0
+\end{cases}
+\end{equation}
+
+נשים לב שמבחינה אלגברית זהה למה שדרשנו מהשדה המגנטי באופן כללי:
+\begin{equation}
+    \begin{cases}
+\vec{\nabla}\times\vec{B} & =\frac{4\pi}{c}\vec{J}\\
+\vec{\nabla}\cdot\vec{B} & =0
+\end{cases}
+\end{equation}
+
+\begin{equation}
+    \boxed{\frac{1}{4\pi}\int\frac{\vec{B}\left(\vec{r'}\right)\times\left(\vec{r}-\vec{r}'\right)}{\left|\vec{r}-\vec{r}'\right|^{3}}d^{3}r}
+\end{equation}
+
+\subsection{חוק ביו-סבר (1820)}
+נסתכל על מקטע קצר של תיל מוליך זרם
+I
+בעל שטח חתך
+a:
+צפיפות הזרם תהיה
+$J=\frac{I}{a}$,
+אלמנט הנפח
+$d^3 r' = adl$
+נקבל כי:
+\begin{equation*}
+    \vec J d^3 d' = \frac{I}{a} \hat J \cdot adl = I d\vec l
+\end{equation*}
+נציב בפתרון ל
+$\vec A$
+בכיול קולון:
+\begin{equation}
+    \vec A = \frac{1}{c} \int \frac{\vec J (r') d^3r'}{|\vec r - \vec r'|}=\frac{1}{c} \int \frac{I d\vec l }{|\vec r - \vec r'|}
+\end{equation}
+
+לכן הדיפרנציאל הינו
+\begin{equation}
+    d\vec{A}=\frac{Id\vec{l}}{c\left|\vec{r}-\vec{r}'\right|}
+\end{equation}
+
+נמצא את התרומה של 
+$d\vec{A}$
+ל-
+$d\vec{B}$:
+\begin{equation}
+    d\vec{B}=\vec{\nabla}\times d\vec{A}	=\vec{\nabla}\times\frac{Id\vec{l}}{c\left|\vec{r}-\vec{r}'\right|}
+	=\frac{I}{c}\left[\cancel{\vec{\nabla}\times d\vec{l}}+\vec{\nabla}\left(\frac{1}{\left|\vec{r}-\vec{r}'\right|}\right)\times d\vec{l}\right]
+\end{equation}
+\\
+האיבר הראשון מתאפס כי
+$d\vec{l}$
+תלוי רק ב-
+$\vec{r}'$.
+לבסוף, קיבלנו את חוק ביו-סבר:
+\begin{equation}
+    \boxed{d\vec{B}=\frac{I}{c}\frac{d\vec{l}\times\left(\vec{r}-\vec{r}'\right)}{\left|\vec{r}-\vec{r}'\right|^{3}}}
+\end{equation}
+
+\subsection{דוגמה - תיל זרם סופי}
+עבור תיל זרם סופי עם זרם
+$I$
+
+\begin{equation}
+    \vec{B}\left(\vec{r}\right)=\frac{I}{c}\intop\frac{d\vec{l}\times\hat{\left(\vec{r}-\vec{r}'\right)}}{\left|\vec{r}-\vec{r}'\right|^{2}}
+\end{equation}
+
+צריך סרטוט!
+
+נוכל לדעת מיד מה הכיוון של השדה המגנטי -
+כל רכיב
+$d\vec{l}$
+תורם בכיוון
+$d\vec{l}\times\left(\vec{r}-\vec{r}'\right)$
+ונפעיל חוק יד ימין (באופן כללי מתקבל הכיוון המשיקי).
+\\
+נעשה חישוב עזר 
+\begin{equation}
+    \left|d\vec{l}\times\hat{\left(\vec{r}-\vec{r}'\right)}\right|	=\left|dl\right|\cdot1\cdot\sin\left(\alpha\right)\hat{\varphi}
+	=\left|dl\right|\cos\left(\theta\right)\hat{\varphi}
+\end{equation}
+ו
+\begin{equation}
+    \frac{1}{\left|\vec{r}-\vec{r}'\right|^{2}}=\frac{\cos^{2}\theta}{r^{2}}
+\end{equation}
+נותן
+\begin{equation}
+    \frac{d\vec{l}\times\hat{\left(\vec{r}-\vec{r}'\right)}}{\left|\vec{r}-\vec{r}'\right|^{2}}=\frac{dl\cos^{3}\theta}{r^{2}}\hat{\varphi}
+\end{equation}
+נעשה החלפת משתנה מ
+$dl$
+ל
+$d\theta$
+\begin{equation}
+    \frac{dr'}{d\theta}=\frac{r}{\cos^{2}\theta}\Rightarrow\left|dl\right|=\left|dr'\right|=\frac{r}{\cos^{2}\theta}d\theta
+\end{equation}
+ונקבל
+\begin{equation}
+    \vec{B}\left(\vec{r}\right)=\frac{I}{c}\hat{\varphi}\intop_{\theta_{1}}^{\theta_{2}}\frac{\cos\theta}{r}d\theta=\frac{I}{cr}\hat{\varphi}\left(\sin\theta_{2}-\sin\theta_{1}\right)
+\end{equation}
+
+ניקח גבול לתיל אינסופי.
+כלומר הזוויות שואפות ל
+$\pm \pi/2$.
+נקבל
+\begin{equation}
+    \vec{B}_{\infty}\left(\vec{r}\right)=\frac{2I}{cr}\hat{\varphi}
+\end{equation}
+
+\subsection{טבעת זרם}
+נתונה טבעת זרם ברדיוס
+$b$
+וזרם
+$I$.
+היא מונחת במישור
+$xy$.
+מה שדה המגנטי על ציר הסימטריה
+(לאורך ציר 
+$\hat{z}$)?
+\\
+כמובן נקבל שהכוח כלפי מעלה (בכיוון
+$\hat{z}$)
+משיקולי סימטריה וחוק יד ימין.
+
+\begin{equation}
+    d\vec{B}_{z}=\frac{I}{c}\frac{d\vec{l}\times\hat{\left(\vec{r}-\vec{r}'\right)}}{\left|\vec{r}-\vec{r}'\right|^{2}}\cdot\hat{z}=\frac{I\left|dl\right|}{c\left|\vec{r}-\vec{r}'\right|^{2}}\frac{b}{\left|\vec{r}-\vec{r}'\right|}
+\end{equation}
+
+נבצע אינטגרציה ונקבל
+תשובה
+\begin{equation}
+    \vec{B}_{z}\left(z\right)=\intop dB_{z}=\frac{2\pi}{c}I\frac{b^{2}}{\left(b^{2}+z^{2}\right)^{3/2}}
+\end{equation}
+
+\subsection{שדה מגנטי של סליל זרם}
+לא יודע אין לי כוח אני רוצה לישון
+
+\subsection{השראה}
+מייקל פאראדיי שם לב שיש אסימטריה בתיאור של משוואות מקסוול הסטטים מכיוון ש
+$\vec J$, $\rho$
+אינם בלתי תלויים
+\begin{equation*}
+    -\parr{\rho}{t} = \nabla \cdot J
+\end{equation*}
+
+\subsubsection{הניסויים של פאראדיי}
+\underline{ניסוי 1:}
+מוט מוליך מונח במישור
+x-y,
+נזיז אותו בכיוון
+$\hat{y}$
+תחת שדה מגנטי בכיוון
+$\hat{z}$:
+$\vec F_m = \frac{q}{c}(\vec v \times \vec B)$.
+על פי כלל יד ימין, כוח לורנץ יגרום ל מטען חיובי להצטבר בקצה
+$+x$
+של המוט ובהתאמה מטען שלילי יצטבר ב
+$-x$.
+ולכן יתפתח שדה חשמלי בכיוון
+$-\hat x$
+במוט.
+\begin{equation}
+    \vec F = \frac{q}{c} \vec v \times \vec B = \frac{q}{c} V_y |B| \hat x
+\end{equation}
+עד שיווצר ש"מ
+$F_X = QE_X +\frac{Q}{c}|V||B|=0 \Rightarrow E_x = -\frac{|V||B|}{c}$
+לשדה החשמלי המושרה שמתפתח בגלל תנועה תחת שדה מגנטי נקרא "שדה מושרה".
+
+\underline{ניסוי 2:}
+פאראדי החליף את המוט בלולאה מלבנית. פאראדיי מצא דרך להזרים זרם כלולאה ע"י שדה מגנטי בכיוון
+$\hat z$
+שהולך ודועך בכיוון
+$\hat y$
+הכוחות על הצלעות השונות בכיוון
+x
+אבל הכוח על הצלע שעובר דרכה שדה מגנטי חזק יותר, הכוח חזק יותר. ולכן יתפתח זרם
+I
+נגדר כיוון השעון. פאראדיי חישב מה הכא"מ שיתפתח בלולאה:
+\begin{equation}
+    "\Delta\phi"=\epsilon=\frac{1}{q}\oint_{C}\vec{F}\cdot d\vec{l}=\frac{1}{qc}\left[\underset{A}{0}+\underset{B}{lqVB\left(y_{i}\right)}+\underset{C}{0}\underset{D}{-lqvB\left(y_{2}\right)}\right]
+\end{equation}
+
+\begin{equation*}
+    \Delta w=\Delta\phi\cdot q=\oint_{C}\vec{F}\cdot d\vec{l}\Rightarrow\epsilon=\frac{lv}{c}\left[B\left(y_{i}\right)-B\left(y_{2}\right)\right]
+\end{equation*}
+
+פאראדיי מחשב גם את השינוי בשטף המגנטי דרך הלולאה
+$\VarPhi = \oint \vec B \cdot d\vec a$
+בזמן
+dt
+הלולאה התקדמה מרחק 
+vdt
+והרוויחה שטח
+lvdt
+מימין
+והפסידה שטח
+lvdt
+משמאל
+בגלל שהשדה משמאל יותר גדור בהס"כ השטף דרך הלולאה ירד:
+\begin{equation*} 
+d \varPhi=B(y_{2})lvdt-B(y_{1})lvdt
+\end{equation*}
+\begin{equation*}
+    \Rightarrow \frac{d\varPhi}{dt}=lv\left[B(y_{2})-B(y_{1})\right]
+\end{equation*}
+
+\subsection{השראה בלולאה בצורה כלשהי}
+נסתכל על לולאה
+C
+שנעה במהירות
+$\vec{v}$,
+כוח לורנץ פועל על כל נקודה בלולאה:
+$\vec F = \frac{q}{c} \vec v \times \vec B$.
+הכא"מ בלולאה:
+\begin{equation}
+    \epsilon =\frac{1}{q}\oint_{C}=\vec{F}\cdot d\vec{l}=\frac{1}{qc}\oint q\vec{v}\times\vec{B}\cdot d\vec{l}=-\frac{1}{c}\oint_{C}\vec{v}\times d\vec{l}\cdot\vec{B}
+\end{equation}
+
+נחשב את השטף בהפרשי זמנים
+\begin{equation*}
+    \varPhi (t) = \int_{s1} \vec B \cdot d\vec a
+\end{equation*}
+\begin{equation*}
+    \varPhi (t +dt) = \int_{s2} \vec B \cdot d\vec a = \int_{s1} \vec B cdot d\vec a + \int_{\text{רצואה}} \vec B cdot d\vec a
+\end{equation*}
+$d\phi = \varPhi(t+dt) - \varPhi (t) = \int_{\text{הרצואה}} \vec B \cdot d\vec a$
+
+\begin{equation}
+    \boxed{... \Rightarrow \epsilon = - \frac{1}{c} \frac{d\varPhi}{dt}}
+\end{equation}
+
+\subsection{חוק פאראדיי}
+\begin{equation}
+    \boxed{\epsilon = - \frac{1}{c} \frac{d\varPhi}{dt}}
+\end{equation}
+
+\subsubsection{בהצגה דיפרנציאלית}
+\begin{equation}
+    \nabla \times \vec E = -\frac{1}{c} \parr{t}{\vec B}
+\end{equation}
+
+\subsection{מעגל RC}
+נגדיר משרן - סליל במעגל העובר בו זרם ויוצר שד
+
+
+\subsection{חוק לנץ}
+"כלל אצבע" שעוזר לנו לזכור באיזה כיוון מושרה כא"מ בלולאה בלי לחשב את הכוח על המטענים עפ"י חוק פאראדיי.
+
+כיוון הכא"מ המושרה בלולאה הוא תמיד כך שהשדה המגנטי שהוא יוצר מפצה על השינוי בשטף המגנטי שהשרה אותו.,
+
+\underline{"מתכון" לשימוש בחוק לנץ:}
+\begin{enumerate}
+    \item באיזה כיוון משתנה השטף? השדה המושרה יהיה בכיוון ההפוך.
+    \item זרם באיזה כיוון יצור את השדה המושרה לפי כלל יד ימין?
+\end{enumerate}
+
+\subsubsection{זרמי מערבולת}
+נסתכל על משטח מוליך שנע בניצב לשדה מגנטי באיזור תחום במרחב. באזור שנכנס לשדה השטף יגדל ולכן יושרה על המשטח זרם שיצור שדה מגנטי בכיוון
+$+Z$
+באזור שיוצא מהשדה בצד ימין השטף יקטן ולכן יושרה על המשטח זרם שיצור שדה בכיוון
+-Z
+
+יפעל כוח לורנץ בין הזרמים המושרים לשדדה החיצוני

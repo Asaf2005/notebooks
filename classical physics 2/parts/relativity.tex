@@ -1,0 +1,121 @@
+\section{קשר בין א"מ ליחסות פרטית}
+נסתמך על שלוש תוצאות יסוד מתורת היחסות הפרטית:
+\begin{enumerate}
+    \item כיווץ הרחב
+\begin{equation}
+    \Delta x' = \frac{\Delta x_0}{\gamma}
+\end{equation}
+\begin{equation}
+    \gamma = \frac{1}{\sqrt{1-\beta^2}}
+\end{equation}
+\begin{equation}
+    \beta = \frac{v}{c}
+\end{equation}
+
+\item חיבור מהירויות
+\begin{equation}
+    v_0' = \frac{v_0-v}{1-\frac{v_0v}{c^2}}
+\end{equation}
+
+\item טרנספורמציית לורנץ
+\begin{equation}
+    x'=\gamma (x-vt)
+\end{equation}
+\begin{equation}
+    t'=\gamma(t-\frac{v}{c^2}x
+\end{equation}
+\end{enumerate}
+
+כדי למצוא את איך
+$\vec E, \vec B$
+עוברים טרנספורמציה, נסתכל על דוגמא בה יש שני משטחים טעונים אינסופיים במישור
+XY,
+עם צפיפות מטען
+$\pm \sigma$
+נעה במהירות
+$v_0$
+בכיוון
+$\hat x$
+במערכת יחוס
+F
+השדה החשמלי
+בין הלוחות
+$4\pi \sigma$.
+השדה המגנטי בין הלוחות
+$B_z = \frac{2\pi}{c} \sigma v_0$
+
+\begin{equation}
+    B = \frac{2\pi}{c} \sigma v_0 - \frac{2\pi}{c} (-\sigma) v_0 = \frac{4\pi }{c} \sigma v_0
+\end{equation}
+
+נעבור למערכת
+F'
+הנעה במהירות
+$\vec v = v\hat x$
+ביחס למערכת
+F.
+מהירות הלוחות במערכת
+F':
+\begin{equation}
+    V_0'=\frac{v_0-v}{1-\frac{v_0v}{c^2}} = c\frac{\beta_0-\beta}{1-\beta_0 \beta}
+\end{equation}
+כדי למצוא
+o'
+נמצא קודם את צפיפות המטען במערכת המנועה
+$o_0$
+\begin{equation}
+    \sigma_0 = \frac{\sigma}{\gamma_0} \hspace{10px} \gamma_0 = (1-\beta_0^2)^{-\frac{1}{2}}
+\end{equation}
+נשים לב שבמעבר ממערכת המנוחה למערכת
+F
+המרחב התכווץ ולכן הצפיפות עלתה. כעת, נוכל לעשות טרנספורמציית לורנץ נוסף ממערכת המנוחה של הלוחות למערכת
+F'
+\begin{equation}
+    \beta_{0}'=\frac{v_{0}'}{c}=\frac{\beta_{0}-\beta}{1-\beta\beta_{0}} \Rightarrow \beta'_{0}^{2}=\left(\frac{\beta_{0}-\beta}{1-\beta\beta_{0}}\right)^{2}\Rightarrow1-\beta'_{0}^{2}=\frac{1}{\gamma^{2}\gamma_{0}^{2}\left(1-\beta_{0}\beta\right)^{2}}
+\end{equation}
+\begin{equation}
+    \gamma'=\frac{1}{\sqrt{1-\beta^{2}'_{0}}}=\gamma\gamma_{0}\left(1-\beta_{0}\beta\right)\Rightarrow\sigma'=\sigma\gamma\left(1-\beta_{0}\beta\right)\Rightarrow\sigma'v_{0}'=\sigma\gamma\left(1-\beta\beta_{0}\right)\cdot\frac{\beta_{0}-\beta}{1-\beta_{0}\beta}=\sigma\gamma\left(v_{0}-v\right)
+\end{equation}
+עכשיו יש ברשותינו את המטענים והזרמים במערכת
+F'.
+נוכל למצוא את השדות:
+\begin{equation}
+    E_{y}'=4\pi\sigma'=4\pi\sigma\gamma\left(1-\frac{v_{0}}{c}\frac{v}{c}\right)
+\end{equation}
+\begin{equation}
+    \beta_{z}'=\frac{4\pi}{c}\sigma\gamma\left(v_{0}-v\right)
+\end{equation}
+סה"כ נקבל:
+\begin{equation}
+    E_{y}'=\gamma\left(E_{y}-\beta B_{z}\right),B'_{z}=\gamma(B_{z}-\beta E_{y})
+\end{equation}
+כבר ממש מזכיר את טרנספורמצית לורנץ. אילו היינו לוקחים לוחות במישורים אחרים היינו מקבלים קשרים דומים בין כל רכיבי השדות במערכת
+F
+ומערכת
+F'.
+השדות הא"מ הם לוקאליים, כלומר הערכים של
+E,B
+בנקודה אחת
+$\vec r$
+במערכת
+$\vec F$
+קבועת ח"חע
+את
+$\vec E', \vec B'$
+בנקודה
+$\vec r'$
+במערכת
+F'.
+
+נסכם את הטרנספורמציה שעוברים השדות במקרה כללי שבו מערכת
+F'
+נעה במהירות
+$\vec v = v\hat x$
+ביחס למערכת
+F:
+\begin{equation}
+E_{x}'=E_{x}\hspace{1em}\hspace{1em}E_{y}'=\gamma\left(E_{y}-\beta B_{z}\right)\hspace{1em}\hspace{1em}E_{z}'=\gamma\left(E_{z}-\beta B_{y}\right)
+\end{equation}
+\begin{equation}
+B_{x}'=B_{x}\hspace{1em}\hspace{1em}B_{y}'=\gamma\left(B_{y}-\beta E_{z}\right),\hspace{1em}\hspace{1em}B_{z}'=\gamma\left(B_{z}-\beta E_{y}\right)
+\end{equation}

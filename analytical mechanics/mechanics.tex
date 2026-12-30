@@ -1,0 +1,3533 @@
+% Analytical Mechanics — lecture notebook
+% Compile with XeLaTeX (run twice for the table of contents).
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Page & math ----------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.3cm,right=2.3cm,headheight=15pt]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{dsfont}
+\usepackage{stackrel}
+\usepackage{cancel}
+\usepackage{graphicx}
+\PassOptionsToPackage{normalem}{ulem}
+\usepackage{ulem}
+\usepackage{etoolbox}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{fontspec}
+
+% ---------- Colours ----------
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{accentlight}{HTML}{E8EFF6}
+\definecolor{softgray}{HTML}{6B6B70}
+
+% ---------- Links ----------
+\usepackage[unicode=true,bookmarks=true,pdfusetitle,colorlinks=true,
+  linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Analytical Mechanics — Lecture Notebook},pdfauthor={Asaf Sivan}}
+
+% ---------- Section headings ----------
+\titleformat{\section}
+  {\sffamily\LARGE\bfseries\color{accent}}
+  {\thesection}{0.8em}{}[{\color{accent}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\sffamily\Large\bfseries\color{accent}}
+  {\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\sffamily\large\bfseries}
+  {\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]
+  {\sffamily\normalsize\bfseries\color{accent}}
+  {}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{0pt}{2.2ex}
+\titlespacing*{\subsection}{0pt}{3.2ex plus 1ex}{1.4ex}
+\titlespacing*{\subsubsection}{0pt}{2.6ex plus 1ex}{1ex}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\AddToHook{cmd/section/before}{\clearpage}
+
+% ---------- Paragraphs ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.2em}
+\setstretch{1.12}
+
+% ---------- Header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\fancyhead[R]{\small\color{softgray}\leftmark}
+\fancyhead[L]{\small\color{softgray}מכניקה אנליטית}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{accentlight}\hrule height\headrulewidth}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Quote environment ----------
+\newenvironment{chapquote}[2][]
+  {\begin{quote}\textbf{#2}\ifstrempty{#1}{}{\textit{, #1}}\\[1ex]}
+  {\end{quote}}
+
+% ---------- Theorems ----------
+\usepackage{theorem}
+\theorembodyfont{\upshape}
+
+% ---------- Languages & fonts (polyglossia last) ----------
+\usepackage{polyglossia}
+\setdefaultlanguage{hebrew}
+\setotherlanguage{english}
+\setmainfont{TeX Gyre Termes}
+\newfontfamily\hebrewfont[Script=Hebrew]{David CLM}
+\newfontfamily\hebrewfontsf[Script=Hebrew]{Nachlieli CLM}
+\setsansfont{TeX Gyre Heros}
+
+% Key-equation boxes: always left-to-right, tinted with the accent colour
+\let\origfbox\fbox
+\setlength{\fboxsep}{6pt}
+\renewcommand{\fbox}[1]{{\setlength{\fboxrule}{0.8pt}\fcolorbox{accent}{accentlight}{\LR{#1}}}}
+% English labels inside equations: keep left-to-right word order
+\AtBeginDocument{\let\origtext\text\renewcommand{\text}[1]{\origtext{\LR{#1}}}}
+
+\makeatletter
+\AtBeginDocument{\@ifundefined{setRTL}{}{\providecommand\beginR{\setRTL}}}
+\newtheorem{theorem}{{\beginR משפט}}[section]
+\makeatother
+
+\begin{document}
+
+% ---------- Title page ----------
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\color{accent}\rule{\linewidth}{1.2pt}}\par\vspace{1.2em}
+{\sffamily\fontsize{34}{40}\selectfont\bfseries\color{accent} מכניקה אנליטית\par}
+\vspace{0.6em}
+{\Large סיכומי הרצאות\par}
+\vspace{1.2em}
+{\color{accent}\rule{\linewidth}{1.2pt}}\par
+\vspace{2.5em}
+{\Large אסף סיון\par}
+\vspace{0.4em}
+{\large\color{softgray} אוניברסיטת תל אביב\par}
+\vfill
+\begin{english}
+\begin{minipage}{0.62\linewidth}
+\begin{chapquote}{Joseph-Louis Lagrange}
+\textit{``The reader will find no figures in this work. The methods which I set forth do not require either constructions or geometrical or mechanical reasonings: but only algebraic operations, subject to a regular and uniform rule of procedure.''}
+\end{chapquote}
+\end{minipage}\hspace{1em}
+\begin{minipage}{0.25\linewidth}
+\centering
+\includegraphics[width=\linewidth]{pasted3}
+\end{minipage}
+\end{english}
+\vspace{2cm}
+\end{titlepage}
+
+% ---------- About ----------
+\thispagestyle{plain}
+\section*{על המחברת}
+\addcontentsline{toc}{section}{על המחברת}
+מחברת זו מסכמת קורס במכניקה קלאסית (ניוטונית), כלומר ללא אלמנטים יחסותיים
+או קוונטיים. בשנת 1687 פרסם ניוטון את ספרו, ובמשך כ-150 השנים שלאחר מכן
+פותחו כלים מתמטיים לטיפול בבעיות קלאסיות; שני המתמטיקאים הבולטים שתרמו לפיתוחם
+הם לגראנז' והמילטון. כלים אלה אינם רק דרך לפתור בעיות קשות, אלא מהווים
+חלק משמעותי בהבנת הבעיה עצמה ובהבנת המכניקה בכלל.
+
+הקורס משלב תיאוריה ופתרונות פורמליים יותר מאשר קורס המכניקה של השנה הראשונה.
+
+\vspace{2em}
+\tableofcontents
+
+\section{מבוא}
+
+\subsection{מכניקה ניוטונית (חזרה)}
+
+\subsubsection{תנע ואנרגיה}
+
+התנע של חלקיק בודד הוא \LRE{$\vec{P}=m\vec{v}=m\vec{\dot{r}}$}. החוק
+השני של ניוטון נכתב בצורה \LRE{$F=\vec{\dot{\vec{p}}}$}, כלומר הכוחות
+הפועלים על חלקיק משנים את התנע שלו. העבודה מוגדרת על ידי \LRE{$W_{12}=\int_{1}^{2}\vec{F}\cdot d\vec{s}=\int m\dot{\vec{v}}\cdot\vec{v}dt=\frac{m}{2}\int\frac{d}{dt}v^{2}dt=\Delta\left(\frac{1}{2}mv^{2}\right)^{2}=T_{2}-T_{1}$}
+(הסימון \LRE{$T$} מגיע מהמילה הצרפתית \LRE{$Travail$}, עבודה). כוח
+משמר הוא כוח שהעבודה שלו אינה תלויה במסלול, ולכן ניתן להגדיר עבורו
+אנרגיה פוטנציאלית: \LRE{$\vec{F}=-\vec{\nabla}V\Leftrightarrow\vec{\nabla}\times\vec{F}=0$},
+כאשר \LRE{$\frac{\partial V}{\partial T}=0$}. במקרה זה \LRE{$W_{12}=V_{1}-V_{2}$},
+ומכאן נובע שימור האנרגיה: \LRE{$T_{2}+V_{2}=T_{1}+V_{1}$}.
+
+\subsubsection{מערכות חלקיקים}
+
+נזכיר כי לפי החוק השלישי של ניוטון, גוף המפעיל כוח על גוף אחר חש
+כוח שווה בגודלו והפוך בכיוונו. במערכת חלקיקים \LRE{$\vec{F}_{i}^{ext}+\sum\vec{F_{ji}}=\dot{\vec{p}_{i}}$}.
+אם מתקיים החוק השלישי, \LRE{$\vec{F}_{ij}=-\vec{F}_{ji}$}, ניתן
+לסכום את המשוואות ולקבל \LRE{$M\ddot{R}=\sum\vec{F_{i}^{ext}}$},
+כאשר \LRE{$M=\sum m,\vec{R}=\sum m_{i}\vec{r}_{i}/M$} (מרכז
+המסה). התנע הקווי של מערכת החלקיקים, \LRE{$P=M\dot{R}$}, נשמר אם הכוח
+החיצוני הכולל מתאפס \textbf{וגם} מתקיים החוק השלישי. ההדגשה נחוצה משום
+שהחוק השלישי \textbf{אינו} מתקיים תמיד: למשל, הכוחות שמטענים נעים מפעילים
+זה על זה (כוח לורנץ) אינם בהכרח שווים והפוכים.
+
+\subsection{אילוצים וכוחות אילוץ}
+\begin{center}
+\LRE{\includegraphics{Mechanical/pasted/pasted2}}
+\par\end{center}
+
+נתבונן בבעיה פשוטה: מדרון חסר חיכוך בעל מסה \LRE{$M$}, ועליו
+מסה \LRE{$m$} החופשית לנוע. ידוע כי כדאי לבחור עבור המדרון מערכת \LRE{$\hat{x},\hat{y}$}
+שבה \LRE{$y$} מכוון מעלה ו-\LRE{$x$} ימינה, כבאיור,
+ובאופן דומה לבחור עבור המסה מערכת \LRE{$\hat{x'},\hat{y'}$} הצמודה
+למדרון (לחלק המשופע). הסיבה לכך היא האילוצים בבעיה: המסה התחתונה אינה יכולה
+לנוע בכיוון \LRE{$y$}, והעליונה אינה יכולה לנוע בכיוון \textbf{\LRE{$y'$}}.
+בחירה נכונה של הקואורדינטות מאפשרת להיפטר ממשוואות מיותרות. עם זאת,
+טענה זו אינה מדויקת לגמרי, שכן עדיין יש לכתוב משוואות עבור הצירים שלאורכם
+אין תנועה כדי לקבוע את הכוח הנורמלי. יש \textbf{הבדל} בין כוח הכובד לכוח הנורמלי:
+כוח הכובד ידוע מראש משיקולים חיצוניים לבעיה, ואילו הכוח
+הנורמלי הוא נעלם.
+
+המטרה כעת היא לטפל בשתי הבעיות: בחירת קואורדינטות נוחות, ועקיפת הצורך
+בכוחות אילוץ כגון הכוח הנורמלי.
+
+\subsubsection{דרגות חופש}
+
+מערכת מכנית של \LRE{$M$} חלקיקים נקודתיים בשלושה ממדים ניתנת לתיאור
+על ידי \LRE{$3M$} גדלים בלתי תלויים, למשל הרכיבים הקרטזיים של \LRE{$M$}
+וקטורי המיקום. נאמר שיש לה \LRE{$3M$} דרגות חופש. אילוצים מגבילים
+את התנועה האפשרית ולכן מקטינים את מספר דרגות החופש. אילוצים יכולים
+להופיע בצורות רבות; שתי דוגמאות מוכרות הן ששני גופים קשיחים
+אינם יכולים לחדור זה לתוך זה, ושחוט אידאלי אינו יכול להימתח.
+
+\textbf{אילוץ הולונומי:} אילוץ המבוטא על ידי הקואורדינטות בלבד:
+
+\[
+\text{\fbox{f(\ensuremath{\vec{r}_{1}},\ensuremath{\vec{r}_{2}},...\ensuremath{\vec{r}_{m}},t)=0\hspace{1em}\text{Holonomic constraints}}}
+\]
+
+למשל, בגוף קשיח המרחק בין כל שני אטומים קבוע. אם הזמן אינו
+מופיע במפורש, האילוץ נקרא סקלרונומי; אם הוא מופיע, האילוץ נקרא ריאונומי. אילוץ
+שלא ניתן לכתוב כפונקציה של הקואורדינטות נקרא לא-הולונומי. ל\uline{דוגמה,}
+האילוץ על חלקיקים הנעים בתוך קופסה, \LRE{$|x_{i}|,|y_{i}|,|z_{i}|\leq L$}, אמנם
+מתואר על ידי הקואורדינטות בלבד, אך בצורת אי-שוויון.
+
+\subsubsection{מערכות קואורדינטות מוכללות}
+
+במקרה כזה נרצה להחליף את הקואורדינטות הקרטזיות בקואורדינטות המותאמות
+לאילוצים. נבחר משתנים חדשים שבאמצעותם מתוארים וקטורי המיקום המקוריים; בשפת
+הגאומטריה הדיפרנציאלית מדובר בדיפאומורפיזם \LRE{$\vec{r_{i}}=\vec{r}_{i}\left(q_{1},...,q_{n},t\right)$}
+(במערכות סקלרונומיות אין צורך בתלות בזמן). זוהי טרנספורמציה למערכת
+קואורדינטות חדשה, ונניח כי היא הפיכה. למעשה, זה בדיוק מה שעשינו במעבר
+לקואורדינטות גליליות או כדוריות בקורס בפיזיקה קלאסית. בחירה מושכלת
+של הקואורדינטות \LRE{$\vec{q}$} מביאה בחשבון את האילוצים וחוסכת
+משוואות. למשל, בבעיה שלעיל מספיקים שני משתנים, \LRE{$x,d$}:
+\begin{center}
+\LRE{\includegraphics{Mechanical/pasted/pasted3}}
+\par\end{center}
+
+\section{משוואת אוילר-לגראנז' (התחלה)}
+
+מטרתנו היא למצוא משוואות תנועה עבור הקואורדינטות המוכללות ולעקוף את
+הצורך בכוחות אילוץ. במקרים רבים כוחות האילוץ מאונכים לכיוון התנועה (לרוב
+זהו הכוח הנורמלי), ובמקרים אחרים הם כוחות פנימיים; בשני המקרים הם אינם מבצעים
+עבודה. דוגמאות לכוחות אילוץ שאינם מבצעים עבודה: הכוח הנורמלי של משטח
+חלק, תגובת משטח מחוספס אידאלי, כוח פנימי בין שתי מסות שהמרחק ביניהן קבוע
+והמכוון לאורך הווקטור המחבר אותן (כולל כל הכוחות המולקולריים בגוף קשיח),
+והכוח שמפעיל ציר סיבוב.
+
+לעומת זאת, חיכוך דינמי מבצע עבודה התלויה בכוחות האילוץ, אף שכוחות
+האילוץ עצמם אינם מבצעים עבודה.
+
+\subsubsection{הזזה וירטואלית}
+
+הזזה וירטואלית היא שינוי אינפיניטסימלי \LRE{$\delta\vec{q}$} בקואורדינטות המוכללות,
+שהוא וירטואלי במובן שאינו מתאר תנועה פיזיקלית ומתרחש בזמן אפס. במילים
+אחרות, הוא מתאר ”מה היה קורה \textbf{אילו}
+המערכת הייתה במקום אחר באותו רגע“, בלי שהיא נעה לשם בפועל, ובאופן עקבי עם האילוצים. ניתן
+לחשוב על כך כעל צילום תמונה של המערכת והזזתה למקום אחר.
+
+\subsubsection{עקרון דלמבר}
+
+כוחות האילוץ אינם מבצעים עבודה בהזזה וירטואלית.
+
+\subsection{סטטיקה (ברנולי 1703)}
+
+\[
+\vec{F}_{i,each}=0\Rightarrow\sum F_{i}\cdot\delta\vec{r}_{i,virtual}=0
+\]
+
+\[
+F_{i}=F_{a,i}+F_{c,i}
+\]
+
+\[
+\sum_{i}\left(\vec{F}_{a,i}+\cancel{\vec{F}_{c,i}}\right)\cdot\delta r_{i}=0
+\]
+
+\[
+\text{\fbox{\ensuremath{\sum_{i}\vec{F}_{a,i}\cdot\delta\vec{r}_{i}}=0}}
+\]
+
+\subsubsection{דוגמה}
+
+חוק המנוף: מוט חסר מסה, ללא חיכוך.
+\begin{center}
+\LRE{\includegraphics[scale=0.4]{Mechanical/pasted/pasted4}}
+\par\end{center}
+
+\[
+m_{a}g\delta z_{a}+m_{b}\delta z_{b}=0
+\]
+
+האילוץ הוא שמרחקי המסות מהציר קבועים. בנוסף, מכיוון שהמוט קשיח, הזווית
+שבה עולה מסה אחת שווה לזווית שבה יורדת השנייה:
+
+\[
+\delta\theta_{a}=-\delta\theta_{b}\Rightarrow\frac{\delta z_{A}}{a}=-\frac{\delta z_{b}}{b}
+\]
+
+כאשר השתמשנו בקשר \LRE{$r\delta\theta=\delta z$}. בהצבת האילוץ מתקבל:
+
+\[
+\Rightarrow m_{a}a=m_{b}b
+\]
+
+\subsection{דינמיקה (דלמבר 1743)}
+
+\[
+\vec{F}_{i}=\dot{\vec{P}_{i}}
+\]
+
+\[
+\sum\left(\vec{F}_{i}-\dot{\vec{P_{i}}}\right)\cdot\delta\vec{r_{i}}=0
+\]
+
+\[
+\sum\left(\vec{F}_{i,a}+\cancel{\vec{F}_{i,c}}-\dot{\vec{P_{i}}}\right)\cdot\delta\vec{r_{i}}=0
+\]
+
+\[
+\text{\fbox{\ensuremath{\sum\left(\vec{F}_{i,a}-\dot{\vec{P_{i}}}\right)\cdot\delta\vec{r_{i}}}=0}}
+\]
+
+תוצאה זו ידועה גם בשם ”עקרון העבודה הווירטואלית“.
+
+\subsection{החלפת קואורדינטות}
+
+נתבונן במיקום החלקיקים כפונקציה של הקואורדינטות המוכללות:
+
+\[
+r_{i}\left(q_{1},...,q_{n},t\right)
+\]
+
+המהירות היא:
+
+\[
+v_{i}=\dot{r_{i}}=\sum_{k}\frac{\partial r_{i}}{\partial q_{k}}\frac{\partial q_{k}}{\partial t}+\frac{\partial r_{i}}{\partial t}
+\]
+
+עבור הזזה וירטואלית (המתרחשת בזמן אפס):
+\[
+\delta r_{i}=\sum_{k}\frac{\partial r_{i}}{\partial q_{k}}\delta q_{k}
+\]
+
+\[
+\delta w=\sum\vec{F_{i}}\cdot\vec{\delta r_{i}}=\sum_{ik}F_{i}\cdot\frac{\partial r_{i}}{\partial q_{k}}\dot{q_{k}}=Q_{k}\dot{q_{k}}
+\]
+
+כאשר הכוח המוכלל מוגדר כ:
+\[
+Q_{j}=\sum_{i}F_{i}\frac{\partial r_{i}}{\partial q_{j}}
+\]
+
+נותר לבטא את \LRE{$\dot{\vec{p}}\cdot\delta\vec{r}_{i}$} במונחי
+\LRE{$q$}:
+\[
+\sum\dot{\vec{p}}\cdot\delta\vec{r}_{i}=_{mass=const}\sum m_{i}\vec{\ddot{r}}_{i}\cdot\delta r_{i}=\sum_{ij}\left(m_{i}\ddot{r}_{i}\frac{\partial r_{i}}{\partial q_{j}}\right)\delta q_{j}
+\]
+
+לשם כך נבצע כמה חישובי עזר:
+
+1.
+
+\[
+m_{i}\ddot{r}_{i}\frac{\partial r_{i}}{\partial q_{j}}=\sum\frac{d}{dt}\left(m\dot{r}_{i}\frac{\partial r_{i}}{\partial q_{j}}\right)-m\dot{r}_{i}\frac{d}{dt}\left(\frac{\partial r_{i}}{\partial q_{j}}\right)
+\]
+
+2.
+
+\[
+\frac{d}{dt}\left(\frac{\partial r_{i}}{\partial q_{j}}\right)=\frac{d}{dt}\left(\sum_{k}\frac{\partial}{\partial q_{k}}\left(\frac{\partial r_{i}}{\partial q_{j}}\right)dq_{k}+\frac{\partial}{\partial t}\frac{\partial r_{i}}{\partial q_{j}}dt\right)=\sum\frac{\partial}{\partial q_{k}}\left(\frac{\partial r_{i}}{\partial q_{j}}\right)\dot{q_{k}}+\frac{\partial}{\partial t}\frac{\partial r_{i}}{\partial q_{j}}=\sum\frac{\partial}{\partial q_{k}}\left(\frac{\partial r_{i}}{\partial q_{j}}\dot{q_{k}}+\frac{\partial r_{i}}{\partial t}\right)
+\]
+
+בסך הכול:
+
+\[
+\frac{d}{dt}\left(\frac{\partial r_{i}}{\partial q_{j}}\right)=\frac{\partial}{\partial q_{j}}\left(\dot{r}_{i}\right)
+\]
+
+3. 
+\[
+v_{i}=\sum\frac{\partial}{\partial q_{k}}r_{i}\dot{q}_{k}+\frac{\partial r_{i}}{\partial t}
+\]
+
+\[
+\frac{\partial v_{i}}{\partial\dot{q}_{k}}=\frac{\partial r_{i}}{\partial q_{k}}\Rightarrow\frac{\partial\dot{r_{i}}}{\partial\dot{q_{k}}}=\frac{\partial r_{i}}{\partial q_{k}}
+\]
+
+נציב את חישובי העזר 2 ו-3 בתוך 1:
+
+\[
+m_{i}\ddot{r}_{i}\frac{\partial r_{i}}{\partial q_{j}}=\sum\frac{d}{dt}\left(m\dot{r}_{i}\frac{\partial\dot{r_{i}}}{\partial\dot{q_{j}}}\right)-m\dot{r}_{i}\frac{\partial\dot{r_{i}}}{\partial q_{j}}=\sum\frac{d}{dt}\left(m_{i}v_{i}\frac{\partial v_{i}}{\partial\dot{q_{j}}}\right)-mv_{i}\frac{\partial v_{i}}{\partial q_{j}}=\sum\frac{d}{dt}\left(\frac{\partial}{\dot{\partial q_{j}}}\left(\frac{1}{2}m_{i}v_{i}^{2}\right)\right)-\frac{\partial}{\partial q_{j}}\left(\frac{1}{2}m_{i}v_{i}^{2}\right)
+\]
+
+נחזור לביטוי שהתחלנו איתו:
+
+\[
+\sum\dot{\vec{p}}\cdot\delta\vec{r}_{i}=\sum\delta q_{j}\left(\frac{d}{dt}\frac{\partial T}{\partial\dot{q_{i}}}-\frac{\partial T}{\partial q_{i}}\right)
+\]
+
+ולכן:
+\[
+\sum\delta q_{j}\left(\frac{d}{dt}\frac{\partial T}{\partial\dot{q_{i}}}-\frac{\partial T}{\partial q_{i}}-Q_{j}\right)=0
+\]
+
+מאחר שההזזות הווירטואליות בלתי תלויות, הביטוי בסוגריים מתאפס לכל \LRE{$j$}, ומתקבלות משוואות התנועה בקואורדינטות מוכללות:
+
+\[
+\text{\fbox{\ensuremath{\frac{d}{dt}\frac{\partial T}{\partial\dot{q}_{j}}-\frac{\partial T}{\partial q_{j}}=Q_{j}}}}
+\]
+
+אם הכוחות משמרים, \LRE{$\vec{F}_{i}=-\nabla v_{i}$} אז:
+\[
+Q_{j}=\sum F_{i}\frac{\partial r_{i}}{\partial q_{j}}=-\sum\frac{\partial v}{\partial r_{i}}\frac{\partial r_{i}}{\partial q_{j}}=-\frac{\partial v}{\partial q_{j}}
+\]
+
+\[
+\frac{d}{dt}\frac{\partial T}{\partial\dot{q}_{j}}-\frac{\partial T}{\partial q_{j}}+\frac{\partial v}{\partial q_{j}}=0
+\]
+
+נניח ש-\LRE{$v$} אינו תלוי ב-\LRE{$\dot{q}$}, כלומר \LRE{$\frac{\partial v}{\partial\dot{q_{j}}}=0$},
+ואז נגדיר 
+\[
+\text{\fbox{\ensuremath{L=T-V}}}
+\]
+
+גודל זה, שישמש אותנו לאורך כל הקורס, נקרא הלגרנז'יאן, ובאמצעותו מתקבלת
+משוואת אוילר-לגראנז':
+\[
+\text{\fbox{\ensuremath{\frac{d}{dt}\frac{\partial L}{\partial\dot{q}_{j}}-\frac{\partial L}{\partial q_{j}}=0}}}
+\]
+
+\subsubsection{דוגמה}
+
+חרוז נע ללא חיכוך לאורך תיל מסתובב, כמתואר באיור:
+\begin{center}
+\LRE{\includegraphics[scale=0.5]{pasted2}}
+\par\end{center}
+
+האילוצים הם:
+
+\[
+\frac{y}{x}=tan\left(\omega t\right)
+\]
+
+\[
+\frac{x^{2}+y^{2}}{z^{2}}=tan^{2}\alpha
+\]
+
+הקואורדינטות החדשות הן:
+
+\[
+\vec{r}_{i}=\vec{r_{i}}\left(d,t\right)
+\]
+
+\[
+\begin{cases}
+z= & dcosa\\
+y= & dsin\alpha sin\omega t\\
+x= & dsin\alpha cos\omega t
+\end{cases}
+\]
+
+נמצא את הלגרנז'יאן:
+
+\[
+T=\sum\frac{1}{2}m_{i}\vec{r}_{i}^{2}=\sum_{j}\frac{1}{2}m_{i}\left(\frac{\partial r_{i}}{\partial q_{j}}\dot{q}_{j}+\frac{\partial r_{i}}{\partial t}\right)^{2}=\frac{1}{2}m_{i}\left(\left(\dot{d}sin\alpha cos\omega t-\omega dsin\alpha sin\omega t\right)^{2}+\left(...\right)^{2}+\left(...\right)^{2}\right)^{2}=\frac{m}{2}\left(\dot{d}^{2}+\omega^{2}d^{2}sin^{2}\alpha\right)
+\]
+
+\[
+V=mgdcos\alpha
+\]
+
+\[
+L=T-V=\frac{m}{2}\left(\dot{d}^{2}+\omega^{2}d^{2}sin^{2}\alpha\right)-mgdcos\alpha
+\]
+
+\[
+\frac{d}{dt}\frac{\partial L}{\partial\dot{d}}=m\ddot{d}=_{"EL"}\frac{\partial L}{\partial d}=m\omega^{2}dsin^{2}\alpha-mgcos\alpha
+\]
+
+\subsection{הערות על הלגרנז'יאן}
+
+\subsubsection{האם הוא יחיד?}
+
+לא. הוספת קבוע ל-\LRE{$L$} אינה משנה דבר, וגם הכפלה בקבוע מובילה
+לאותן משוואות. בנוסף, הוספת נגזרת שלמה לפי הזמן אינה משנה את המסלול, \LRE{$L'=L+\frac{d}{dt}F\left(\bar{q},t\right)$}:
+
+\[
+\frac{\partial L'}{\partial q_{j}}=\frac{\partial L}{\partial q_{j}}+\frac{\partial}{\partial q_{j}}\frac{dF}{dt}=\frac{\partial L}{\partial q_{j}}+\frac{d}{dt}\frac{\partial F}{\partial q_{j}}
+\]
+
+\[
+\frac{\partial L'}{\partial\dot{q_{j}}}=\frac{\partial L}{\partial\dot{q_{j}}}+\frac{\partial}{\partial\dot{q_{j}}}\frac{dF}{dt}=\frac{\partial L}{\partial\dot{q_{j}}}+\frac{\partial}{\partial dt}\frac{dF}{d\dot{q}_{j}}
+\]
+
+בהצבה במשוואת \LRE{$EL$} האיברים הנוספים מצטמצמים ומתקבלת אותה משוואה,
+ולכן המסלול המתקבל מ-\LRE{$L'$} זהה למסלול המתקבל מ-\LRE{$L$}.
+
+\section{חשבון ואריאציות ועקרון הפעולה}
+
+בשנת 1696 פרסם יוהאן ברנולי את בעיית הברכיסטוכרון: לאורך איזה מסלול יגיע
+כדור, המשוחרר ממנוחה בגובה מסוים, בזמן הקצר ביותר לגובה
+נמוך יותר? כדי לענות על שאלה זו פותח חשבון הוואריאציות.
+
+נתונה פונקציה \LRE{$f=f(y,y',x)$}, המוגדרת במונחי הפונקציה \LRE{$y(x)$}.
+\[
+I(y)=\int_{a}^{b}f(y,y',x)dx
+\]
+
+המטרה היא למצוא את נקודות הקיצון של \LRE{$I(y)$}, כאשר \LRE{$I(y)$}
+הוא פונקציונל, כלומר אופרטור המקבל פונקציה ומחזיר מספר. עבור פונקציה \LRE{$f(x)$},
+נקודת הקיצון \LRE{$x$} של \LRE{$f$} מקיימת \LRE{$f'(x_{0})=0$}.
+בדומה, פונקציה \LRE{$y_{0}$} הנותנת ערך קיצון של \LRE{$I(y)$} צריכה לקיים
+\LRE{$\frac{"\delta I"}{\delta y}=0$}, כלומר שינוי קטן ב-\LRE{$y$}
+גורם, בסדר ראשון, לשינוי אפס ב-\LRE{$I$}. נבחן את השפעתה של ואריאציה על \LRE{$I$}, כאשר קצות המסלול קבועים:
+
+\[
+\delta y(x_{0})=\delta y(x_{b})=0
+\]
+
+\LRE{
+\begin{align*}
+\delta I & =I(y+\delta y)-I(y)=\int_{a}^{b}\left(f(y+\delta y,y'+\delta y',x)-f(y,y',x)\right)dx=_{\text{taylor}}\\
+ & =\int_{a}^{b}\left(\frac{\partial f}{\partial y}\delta y+\frac{\partial f}{\partial y'}\delta y'\right)dx
+\end{align*}
+}
+
+את האיבר השני נחשב באינטגרציה בחלקים (איבר השפה מתאפס):
+\[
+\int_{a}^{b}\frac{\partial f}{\partial y'}\delta y'dx=\cancel{\frac{\partial f}{\partial y'}\delta y|_{a}^{b}}-\int_{a}^{b}\frac{d}{dx}\frac{df}{dy'}\delta y
+\]
+
+נציב בחזרה:
+\[
+\delta I=\int_{a}^{b}\left(\frac{\partial f}{\partial y}\delta y+\frac{\partial f}{\partial y'}\delta y'\right)dx=\int_{a}^{b}\left(\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{df}{dy'}\right)\delta ydx
+\]
+
+כדי שהוואריאציה תתאפס לכל \LRE{$\delta y$}, יש לדרוש
+\[
+\text{\fbox{\ensuremath{\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{df}{dy'}=0} }}
+\]
+
+זוהי משוואת אוילר.
+
+\subsection{דוגמה}
+
+מהי המסילה הקצרה ביותר בין \LRE{$A$} ל-\LRE{$B$}? אורכו של קטע אינפיניטסימלי
+הוא \LRE{$\sqrt{dx^{2}+dy^{2}}=dx\sqrt{1+y'^{2}}$}. נסמן את המסילה
+ב\LRE{$y(x)$}:
+\[
+I(y)=\int dx\sqrt{1+y'^{2}}
+\]
+
+נסמן \LRE{$f=\sqrt{1+y'^{2}}$}. ממשוואת אוילר:
+\[
+\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0\Rightarrow\frac{\partial f}{\partial y'}=const=\frac{y'}{\sqrt{1+y'^{2}}}
+\]
+
+\[
+y=ax+b
+\]
+
+ואכן, המסלול הקצר ביותר הוא קו ישר.
+
+\subsection{אוילר-לגראנז' (דרך שנייה)}
+
+נשים לב כי משוואת אוילר דומה מאוד למשוואת אוילר-לגראנז', ואין זה מקרי:
+ניתן להגיע למשוואת אוילר-לגראנז' גם בדרך זו.
+
+נגדיר \LRE{$S(q)=\int L(q,\dot{q},t)dt$}. הצבה במשוואת אוילר נותנת \LRE{$\frac{\partial L}{\partial q}-\frac{d}{dt}\frac{\partial L}{\partial\dot{q}}=0$}
+שהיא משוואת אוילר-לגראנז'. כלומר, משוואת אוילר-לגראנז' מתקבלת מהדרישה
+ש-\LRE{$\delta S$} תתאפס.
+
+\subsection{עקרון המילטון (עקרון הפעולה המינימלית)}
+
+התנועה של מערכת מכנית בין מצב ההתחלה \LRE{$q(t_{1})$} למצב הסיום
+\LRE{$q(t_{2})$} היא זו שעבורה ה\uline{פעולה}
+\[
+S=\int Ldt
+\]
+
+היא סטציונרית, כלומר \LRE{$\delta S=0$}. יש לשים לב שהשם מטעה: הפעולה אינה
+חייבת להיות מינימלית, והיא יכולה להיות גם נקודת אוכף או נקודת מקסימום. גם המונח
+”פעולה“ אינו מתאר את הגודל באופן מילולי.
+
+עקרון המילטון שקול לחוקי ניוטון עבור מערכת הולונומית משמרת. ניתן להכליל
+אותו ישירות למערכות נוספות, כגון מערכות אלקטרומגנטיות, ובלבד שנמצא \LRE{$L$}
+מתאים.
+
+\subsubsection{דוגמה: חלקיק חופשי (חד-ממדי)}
+
+הלגרנז'יאן הוא פשוט \LRE{$L=\frac{1}{2}m\dot{x}^{2}$}, \LRE{$x(0)=x_{0},x(T)=x_{T}$},
+והמהירות הממוצעת לאורך קו ישר היא \LRE{$U=U_{avg}=\frac{x(T)-x(0)}{T}=\frac{x_{T}-x_{0}}{T}$}
+
+\[
+S=\frac{1}{2}m\int U^{2}dt=\frac{1}{2}\frac{mx_{f}^{2}}{t_{f}}
+\]
+
+כדי שהמהירות תהיה מינימלית, עליה להיות קבועה.
+
+\section{פתרון בעיות באמצעות משוואות אוילר-לגראנז' בנוכחות אילוצים}
+
+\subsection{תזכורת: כופלי לגראנז'}
+
+נעסוק בחיפוש קיצון בנוכחות אילוצים. נתונה פונקציה \LRE{$f(x,y)$}, ואנו מחפשים
+את ערך הקיצון שלה תחת האילוץ \LRE{$g(x,y)=0$}. נגדיר \LRE{$f'=f(x,y)+\lambda g(x,y)$}
+ונחפש את נקודות הקיצון של \LRE{$f'$}, כלומר נדרוש \LRE{$\frac{\partial f'}{\partial x}=\frac{\partial f'}{\partial y}=\frac{\partial f'}{\partial\lambda}=0$}.
+
+לדוגמה, נתונה הפונקציה \LRE{$f=3x^{2}+2y^{2}$} תחת האילוץ \LRE{$g=cos(2y)-x=0$}.
+נגדיר \LRE{$f'=3x^{2}+y^{2}+\lambda\left(cos(2y)-x\right)$} ונדרוש
+שהנגזרות החלקיות יתאפסו:
+
+\[
+\frac{\partial f'}{\partial x}=6x-\lambda=0,\frac{\partial f'}{\partial y}=4y-2\lambda sin2y=0,\frac{\partial f'}{\partial\lambda}=cos2y-x=0
+\]
+
+קיבלנו שלוש משוואות בשלושה נעלמים, ונותר רק לפתור עבור \LRE{$x,y$} (ובאופן
+כללי יש גם לבדוק אם הנקודה היא מינימום, מקסימום או נקודת אוכף, אך
+שאלה זו אינה רלוונטית לנו כאן).
+במקרה הכללי של \LRE{$n$} משתנים ו-\LRE{$m$} אילוצים:
+
+\[
+f'=f+\sum_{i}^{m}\lambda_{i}g_{i}
+\]
+
+\[
+\frac{\partial f'}{\partial q_{i}}=\frac{\partial f'}{\partial\lambda_{i}}=0
+\]
+
+\subsection{אילוצים הולונומיים}
+
+ראינו כבר כי:
+
+\[
+\frac{d}{dt}\frac{\partial L}{\partial\dot{q_{i}}}-\frac{\partial T}{\partial q_{i}}=Q_{i}+Q_{c,i}
+\]
+
+את הקורס פתחנו בהנחה שכוחות האילוץ מאונכים. האילוצים יוצרים כוחות
+שאינם נובעים מפוטנציאל; נסמן אותם ב-\LRE{$Q_{c,i}$}. כוחות אלה אינם ידועים,
+אך ידוע שהם מאונכים לכל הזזה ”חוקית“ (הזזה המקיימת את האילוצים). כדי שהזזה
+תהיה חוקית ביחס לאילוץ \LRE{$G_{j}$}, נדרוש \LRE{$dG_{j}=\sum_{i}\frac{\partial G_{j}}{\partial q_{i}}\delta q_{i}=\sum_{i}\frac{\partial\vec{G_{j}}}{\partial q_{i}}\cdot\delta\vec{q_{i}}=0$}.
+כוחות האילוץ מאונכים לכל הזזה חוקית, ולכן \LRE{$\sum Q_{c,i}\cdot\delta q_{i}=0$},
+כלומר הם בכיוון \LRE{$\frac{\partial G_{j}}{\partial\bar{q}}$},
+ולכן הם מהצורה
+\[
+Q_{c,i}=\sum_{j}\lambda_{j}\frac{\partial G_{j}}{\partial q_{i}}
+\]
+
+ולכן
+\[
+\frac{d}{dt}\frac{\partial L}{\partial\dot{q}_{i}}-\frac{\partial L}{\partial q_{i}}=\sum_{j}\lambda_{j}\frac{\partial G_{j}}{\partial q_{i}}
+\]
+
+אלה הן בדיוק משוואות אוילר-לגראנז' עבור \LRE{$L'=L+\sum_{j}\delta_{j}G_{j}(q,t)$}.
+
+כלומר, ניתן לכלול אילוצים הולונומיים מפורשים באמצעות תוספת ללגרנז'יאן:
+\[
+\text{\fbox{\ensuremath{L'=L+\sum_{j}\lambda_{j}(t)G_{j}(q)}}}
+\]
+
+את האילוצים \LRE{$G_{j}$} עצמם ניתן לקבל כתנאי הנובע מוואריאציה ביחס
+ל-\LRE{$\lambda_{j}$}.
+
+לדוגמה, מכונת אטווד:
+
+\[
+L=\frac{1}{2}m_{1}\dot{x}_{1}^{2}+\frac{1}{2}m_{2}\dot{x}_{2}^{2}+m_{1}gx_{1}+m_{2}gx_{2}
+\]
+
+\[
+x_{1}+x_{2}=l
+\]
+
+במקרה זה אפשר פשוט להציב את האילוץ, אך לשם ההדגמה נשתמש בכופל לגראנז':
+\[
+L'=\frac{1}{2}m_{1}\dot{x}_{1}^{2}+\frac{1}{2}m_{2}\dot{x}_{2}^{2}+m_{1}gx_{1}+m_{2}gx_{2}+\lambda(x_{1}+x_{2}-l)
+\]
+
+משוואות אוילר-לגראנז' הן:
+\[
+m\ddot{x}_{1}=m_{1}g+\lambda
+\]
+
+\[
+m_{2}\ddot{x_{2}}=m_{2}g+\lambda
+\]
+
+\[
+x_{1}+x_{2}=l
+\]
+
+מכאן ש-\LRE{$\lambda$} הוא, עד כדי סימן, המתיחות בחוט.
+
+\subsection{אילוצים לא-הולונומיים}
+
+אילוצים לא-הולונומיים מסובכים יותר, ואף ספרי לימוד רבים אינם מציגים
+אותם באופן מדויק.
+
+\paragraph{אי-שוויונות}
+
+במקרים מסוימים, למשל בבעיות ניתוק, ניתן לפתור את הבעיה כאילו האילוץ הוא שוויון.
+
+לדוגמה, מסה קטנה המונחת על כדור גדול; ידוע כי \LRE{$r\geq R$}:
+\begin{center}
+\LRE{\includegraphics{pasted}}
+\par\end{center}
+
+נפתור בהנחה \LRE{$r=R$} (התקפה עד רגע הניתוק):
+\[
+L=\frac{1}{2}mR^{2}\dot{\theta}^{2}-mgRcos\theta
+\]
+
+\[
+mR^{2}\ddot{\theta}-mgRsin\theta=0
+\]
+
+\[
+\ddot{\theta}=\frac{g}{R}sin\theta
+\]
+
+משוואה זו תקפה כל עוד החלקיק לא התנתק. ברגע הניתוק כוח הנורמל מתאפס, והרכיב הרדיאלי
+של כוח הכבידה שווה לכוח הצנטריפוגלי:
+
+\[
+mgcos\theta=mR\dot{\theta}^{2}
+\]
+
+\paragraph{אילוצים לא-הולונומיים שניתן להפוך להולונומיים}
+
+לדוגמה, בגלגול ב\textbf{ממד אחד} מתקיים הקשר \LRE{$V=\omega R$}.
+זהו אילוץ לא-הולונומי, שכן הוא תלוי בנגזרות. אך את הקשר הזה ניתן לכתוב
+גם כ-\LRE{$\dot{x}=\dot{\theta}R$}, ולאחר אינטגרציה בזמן מתקבל האילוץ
+ההולונומי \LRE{$x=\theta R$}.
+
+לעומת זאת, עבור דסקה זקופה (ארבע דרגות חופש: נקודת המגע \LRE{$x,y$},
+זווית הסיבוב \LRE{$\varphi$} וזווית הכיוון של הדסקה \LRE{$\theta$}) מתקיים:\LRE{
+\begin{align*}
+\dot{x} & =\dot{r}sin\theta=Rsin\left(\theta\right)\dot{\varphi}\\
+\dot{y} & =\dot{r}cos\theta=-Rcos\left(\theta\right)\dot{\varphi}
+\end{align*}
+}
+
+נשאלת השאלה כיצד לדעת מתי ניתן להפוך אילוץ לא-הולונומי להולונומי. נתבונן
+באילוצים מהצורה
+\[
+\sum a_{k}\left(q,t\right)\dot{q}_{k}+b_{k}(q,t)=0
+\]
+
+אם קיימת פונקציה \LRE{$f(\bar{q},t)$} כך ש-
+\[
+\frac{\partial f}{\partial q_{k}}=a_{k}
+\]
+
+\[
+\frac{\partial f}{\partial t}=b
+\]
+
+\[
+\frac{df}{dt}=\frac{\partial f}{\partial q}\dot{q}+\frac{\partial f}{\partial t}=\bar{a}\cdot\dot{\bar{q}}+b=0
+\]
+
+אז מדובר באילוץ הולונומי \LRE{$f(q,t)=const.$} (הקבוע נקבע מתנאי
+ההתחלה). במקרה זה מתקיים
+\[
+\frac{\partial a_{k}}{\partial q_{j}}=\frac{\partial q_{j}}{\partial q_{k}}=\frac{\partial^{2}f}{\partial q_{k}q_{j}}
+\]
+
+\[
+\frac{\partial a_{k}}{\partial t}=\frac{\partial b}{\partial q_{k}}=\frac{\partial^{2}f}{\partial q_{k}\partial t}
+\]
+
+לאילוצים אלה קוראים ”סמי-הולונומיים“. בניגוד לאילוץ הולונומי,
+המצמצם את מרחב הקונפיגורציות (ומקטין את מספר דרגות החופש), באילוץ
+לא-הולונומי עדיין ניתן להגיע לכל \LRE{$\bar{q}$}.
+
+לדוגמה, נתבונן בחלקיק ב-\LRE{$\mathbb{R}^{3}$} (\LRE{$x,y,z$}) תחת האילוץ
+\LRE{$\dot{y}=\dot{x}z$}. נראה כי ניתן להגיע לכל נקודה במרחב: נתחיל
+בראשית ונמצא מסלול המגיע לנקודה כלשהי \LRE{$(x_{f},y_{f},z_{f})$}
+ומקיים את האילוץ. נגדיר את המסלול כך:
+\[
+\left(x,f(x),\frac{df}{dx}\right)
+\]
+
+\[
+\dot{y}=\dot{f}=\frac{\partial f}{\partial x}\dot{x}=z\dot{x}
+\]
+
+המסלול מתחיל בראשית, ולכן \LRE{$f(0)=0$}, \LRE{$f'(0)=0$}; בנוסף
+עליו לקיים \LRE{$f(x_{f})=y_{f}$}, \LRE{$f'(x_{f})=z_{f}$}.
+
+השאלה כעת היא כיצד לתקן את משוואות אוילר-לגראנז' כך שיביאו בחשבון אילוצים לא-הולונומיים.
+כדי ליישם כאן את עקרון העבודה הווירטואלית, עלינו לדעת מהם כוחות האילוץ.
+נניח ש-\LRE{$\dot{q},\dot{q}'$} הן שתי מהירויות ”חוקיות“ (המקיימות
+את האילוץ). אם \LRE{
+\begin{align*}
+\vec{a}\cdot\vec{\dot{q}}+b & =0\\
+\vec{a}\cdot\vec{\dot{q}'}+b & =0
+\end{align*}
+}
+\[
+\to\vec{a}\cdot\left(\vec{\dot{q}}-\vec{\dot{q}}'\right)=0
+\]
+
+השינוי הווירטואלי במסלול מאפשר תאוצות המאונכות ל-\LRE{$\vec{a}$}. לכן כוחות
+האילוץ הם מהצורה \LRE{$\sum_{j}^{m}\lambda\vec{a}$} עבור \LRE{$m$}
+אילוצים. נציב במשוואות \LRE{$EL$}:
+\[
+\frac{d}{dt}\frac{\partial L}{\partial\dot{q_{i}}}-\frac{\partial L}{\partial q_{i}}=\sum^{m}\lambda_{j}a_{ji}
+\]
+
+כאן \LRE{$a_{ji}$} הוא הרכיב של \LRE{$\vec{a_{j}}$} המתאים לאילוץ \LRE{$j$}.
+לא ניתן לקבל משוואות אלה בשיטת כופלי לגראנז', כלומר לא ניתן למצוא
+\[
+L'=L+\sum\lambda_{j}\left(\right)_{j}
+\]
+
+שממנו יתקבלו המשוואות הנ“ל:
+\[
+a_{2}(q,t)\dot{q}_{1}+a_{12}\dot{q}_{2}+a_{13}\dot{q}_{3}+b=0
+\]
+
+\subparagraph{דוגמה: מטבע (דסקה זקופה) על מדרון}
+
+כמו קודם, יש ארבע דרגות חופש \LRE{$x,y,\theta,\varphi$}:
+
+\LRE{
+\begin{align*}
+\dot{x} & =\dot{r}sin\theta=Rsin\left(\theta\right)\dot{\varphi}\\
+\dot{y} & =\dot{r}cos\theta=Rcos\left(\theta\right)\dot{\varphi}
+\end{align*}
+}
+
+אילוצים אלה לינאריים ב-\LRE{$\dot{q}$}:
+\[
+\vec{a_{1}}=\left(1,0,0,-Rsin\theta\right)
+\]
+
+\[
+\vec{a}_{2}=\left(0,1,0,-Rcos\theta\right)
+\]
+
+\[
+b_{1}=b_{2}=0
+\]
+
+נבדוק אם תנאי האינטגרביליות מתקיימים:
+\[
+\frac{\partial a_{1,\theta}}{\partial\varphi}\neq\frac{\partial a_{1,\varphi}}{\partial\theta}
+\]
+
+ולכן האילוץ אינו אינטגרבילי.
+
+אין להציב אילוצים לא-הולונומיים בלגרנז'יאן כדי להיפטר מהם; הדבר מוביל לתוצאות שגויות.
+
+נראה כעת מדוע שיטת כופלי לגראנז' אינה עובדת כאן. אילו ניסינו להשתמש בה, היינו כותבים
+\[
+L'=L+\lambda q(q,\dot{q},t)
+\]
+
+ובמשוואות אוילר-לגראנז' היה מתקבל
+\[
+\frac{d}{dt}\frac{\partial L'}{\partial\dot{q}}=\frac{d}{dt}\left(\lambda\frac{\partial q}{\partial\dot{q}}\right)\Rightarrow\text{terms with }\dot{\lambda}
+\]
+
+כך נקבל \LRE{$N+n$} משוואות דיפרנציאליות, מסדר שני ב-\LRE{$q$}
+ומסדר ראשון ב-\LRE{$\lambda$}. \LRE{$2N+n\Leftarrow$}
+
+\subsection{עקרון המילטון השגוי}
+
+הניסוח השגוי: למסלול הפיזיקלי יש פעולה סטציונרית ביחס לכל המסלולים ה”חוקיים“
+(המקיימים גם את האילוץ).
+
+העיקרון הנכון: המסלול הפיזיקלי סטציונרי ביחס להזזות המאונכות לכוחות
+האילוץ.
+
+\uline{נדגים:} חלקיק חופשי ב-\LRE{$\mathbb{R}^{3}$} עם האילוץ \LRE{$\dot{z}=x\dot{y}$}:
+\[
+\vec{a}=(0,-x,1),\vec{a}\cdot\vec{\dot{q}}=-x\dot{y}+\dot{z}=0
+\]
+
+\[
+L=\frac{1}{2}m\left(\dot{x}^{2}+\dot{y}^{2}+\dot{z}^{2}\right)
+\]
+
+\[
+\begin{cases}
+m\ddot{x} & =0\\
+m\ddot{y} & =\lambda x\\
+m\ddot{z} & =-\lambda
+\end{cases}
+\]
+
+נפתור עם תנאי התחלה \LRE{$x=y=z=0$}, \LRE{$\dot{x}=\dot{y}=1,\dot{z}=0$}.
+נקבל:
+\[
+\begin{cases}
+x & =t\\
+y & =ln\left(t+\sqrt{t^{2}+1}\right)\\
+z & =\sqrt{t^{2}+1}-1
+\end{cases}
+\]
+
+כוח האילוץ הוא הכוח היחיד הפועל כאן, ולכן \LRE{$F=ma=\frac{m}{(t^{2}+1)^{3/2}}(0,-t,1)$}.
+כוח האילוץ מקביל לווקטור \LRE{$\hat{z}-x\hat{y}$} (\LRE{$x=t$}), ולכן
+כל הזזה וירטואלית המאונכת לווקטור זה אפשרית, והפעולה סטציונרית ביחס
+אליה:
+\[
+\delta\vec{r}=\delta x\hat{x}+\delta y\hat{y}+x\delta y\hat{z}
+\]
+
+האם הזזה כזו מקיימת את האילוץ?
+\[
+\frac{d}{dt}\left(z+\delta z\right)=_{?}\left(x+\delta x\right)\frac{d}{dt}\left(y+\delta y\right)
+\]
+
+\[
+\dot{z}+\delta\dot{z}=_{?}x\dot{y}+\delta x\dot{y}+x\delta\dot{y}
+\]
+
+\[
+\frac{d}{dt}(x\delta y)=\dot{x}\delta y+x\delta\dot{y}=_{?}=\delta x\dot{y}+x\delta\dot{y}
+\]
+
+\subsection{המקרה הלא-הולונומי הכללי}
+
+\subsubsection{עקרון האילוץ המינימלי של גאוס (1829)}
+
+מבין כל התאוצות המקיימות את האילוצים, התאוצה הפיזיקלית היא זו ה”קרובה
+ביותר“ לתאוצה בהיעדר אילוצים, \LRE{$"F/m"$}; כלומר, התאוצות \LRE{$a_{k}$}
+ממזערות את הגודל:
+\[
+\sum m_{k}\left(a_{k}-\frac{F_{k}}{m_{k}}\right)^{2}
+\]
+
+לסיכום, בנוכחות אילוצים לא-הולונומיים לא ניתן לקבל את משוואות התנועה מתוך
+עיקרון דמוי עקרון המילטון, כלומר ממינימיזציה של פעולה כלשהי.
+
+\subsubsection{פישוט הלגרנז'יאן בנוכחות אילוצים לא-הולונומיים}
+
+לא ניתן להציב את האילוץ ב-\LRE{$L$}. לדוגמה:
+\[
+L=\frac{m}{2}\left(\dot{r}^{2}+r^{2}\dot{\theta}^{2}\right)+\frac{k}{r^{3}}
+\]
+
+\[
+m\ddot{r}=mr\dot{\theta}^{2}-\frac{3k}{r^{4}}
+\]
+
+\[
+\frac{d}{dt}\left(mr^{2}\dot{\theta}\right)=0\hspace{1em}L_{z}m\dot{r}^{2}\dot{\theta}=const.
+\]
+
+\[
+\dot{\theta}=\frac{L_{z}}{mr^{2}}\Rightarrow L=\frac{m}{2}\left(\dot{r}^{2}+r^{2}\cdot\left(\frac{L_{z}}{mr^{2}}\right)^{2}\right)+\frac{k}{r^{3}}
+\]
+
+מהצבה שגויה זו מתקבלת משוואת התנועה
+\[
+m\ddot{r}=-\frac{L_{z}^{2}}{mr^{3}}-\frac{3L}{r^{4}}
+\]
+
+דוגמה נוספת: \LRE{$L=\frac{1}{2}m\left(\dot{x}^{2}+\dot{y}^{2}\right)$}
+עם האילוץ \LRE{$v^{2}=v_{0}^{2}$}, כלומר \LRE{$\dot{x}^{2}+\dot{y}^{2}=v_{0}^{2}$}.
+אם נציב את האילוץ ב-\LRE{$L$}, נקבל \LRE{$L=\frac{1}{2}mv_{0}^{2}$}
+ולא יתקבלו משוואות תנועה כלל. הפתרון הנכון הוא:
+\[
+m\dot{x}=c_{x},\hspace{1em}m\dot{y}=c_{y}
+\]
+
+\[
+\begin{cases}
+x= & v_{0x}t+x_{0}\\
+y & v_{0y}t+y_{0}
+\end{cases}
+\]
+
+והאילוץ קובע \LRE{$v_{0x}^{2}+v_{0y}^{2}=v^{2}$}.
+
+\subsection{רותיאן}
+
+הרותיאן מאפשר להציב חוק שימור בלגרנז'יאן באופן נכון, ובכך להקטין את מספר דרגות החופש.
+יהי \LRE{$L(q,\dot{q},t)$}, ותהי \LRE{$q_{n}$} קואורדינטה ציקלית (עם הגודל השמור
+\LRE{$\frac{\partial L}{\partial\dot{q}_{l}}$}). נגדיר:
+
+\[
+R=L-\frac{\partial L}{\partial\dot{q}_{n}}\dot{q_{n}}
+\]
+
+ברותיאן מותר להציב את הגודל השמור, ולאחר מכן ממשיכים כרגיל עם משוואות אוילר-לגראנז', עם דרגת חופש אחת
+פחות.
+
+\subsubsection{דוגמה: שרשרת נחתכת}
+
+\LRE{\includegraphics{Mechanical/pasted7}}
+
+אורך השרשרת \LRE{$L$} ומסתה \LRE{$m$}. אורך הצד השמאלי \LRE{$\frac{L+y}{2}$},
+ואורך הצד הימני \LRE{$\frac{L-y}{2}$}.
+\[
+T=\frac{1}{2}M\frac{L-y}{2L}\dot{y}^{2}
+\]
+
+\[
+V=?
+\]
+
+נמצא את מרכז המסה:
+\[
+y_{cm}=\frac{1}{L}\left(\frac{L+y}{2}\frac{L-y}{2}+\frac{L-y}{2}\left(\frac{L-y}{4}+y\right)\right)
+\]
+
+\[
+V=-\frac{Mg}{4L}\left(L^{2}+2Ly-y^{2}\right)
+\]
+
+\[
+{\cal L}=\left(L-y\right)\dot{y}^{2}+\left(L^{2}+2Ly-y^{2}\right)g
+\]
+
+\[
+EL:\hspace{1em}2\left(L-y\right)\ddot{y}-\dot{y}^{2}-2g(L-y)=0
+\]
+
+בעזרת שימור האנרגיה נבטא את \LRE{$\dot{y}$} ונקבל משוואה חדשה:
+\[
+\ddot{y}=g+g\frac{2Ly-y^{2}}{2(L-y)^{2}}
+\]
+
+נשים לב לתוצאה מעניינת: \LRE{$\frac{2Ly-y^{2}}{2(L-y)^{2}}>0$}
+תמיד, ולכן תאוצת השרשרת גדולה תמיד מתאוצת הכובד.
+
+\section{חוקי שימור}
+
+\subsection{סימטריה}
+
+\textbf{פעולת סימטריה} היא טרנספורמציה של הקואורדינטות, התלויה בפרמטר
+רציף, שתחתיה ההתנהגות הפיזיקלית של המערכת נשארת זהה:
+\[
+q(t)\underbrace{\to}_{S}Q(s,t)
+\]
+
+\uline{לדוגמה}, במערכת חלקיקים שבה הכוחות הפנימיים תלויים רק ב-\LRE{$\vec{r_{i}}-\vec{r_{j}}$},
+קיימת סימטריה להזזה גלובלית \LRE{$\vec{r_{i}}\to\vec{r_{i}}+\vec{R}=\vec{r'_{i}}$}
+לכל \LRE{$i$}. זאת מאחר שהאנרגיה הקינטית אינה משתנה, \LRE{$\sum\frac{1}{2}m\dot{r}'^{2}=\sum\frac{1}{2}m\dot{r}'^{2}$},
+וכך גם האנרגיה הפוטנציאלית:
+\[
+V=\frac{1}{2}\sum_{ij}V\left(\vec{r_{i}}-\vec{r_{j}}\right)=\frac{1}{2}\sum_{ij}V\left(\vec{r_{i}}'-\vec{r_{j}}'\right)
+\]
+
+נניח שפעולת הסימטריה אינה משנה את הלגרנז'יאן \LRE{$L$}:
+\[
+L(Q(s),\dot{Q}(s),t)=L(q,\dot{q},t)
+\]
+
+נגזור לפי פרמטר הסימטריה ונשתמש במשוואות אוילר-לגראנז':
+
+\[
+\frac{\partial L}{\partial S}=\frac{\partial L}{\partial Q}\frac{dQ}{ds}+\frac{\partial L}{\partial\dot{Q}}\frac{d\dot{Q}}{ds}=\underbrace{\left(\frac{d}{dt}\frac{\partial L}{\partial\dot{Q}}\right)}_{E.L}\frac{dQ}{ds}+\frac{\partial L}{\partial\dot{Q}}\frac{d}{dt}\left(\frac{\partial Q}{\partial S}\right)=\frac{d}{dt}\left(\frac{\partial L}{\partial\dot{Q}}\frac{\partial Q}{\partial S}\right)=0
+\]
+
+מצאנו \uline{חוק שימור}: הגודל~\LRE{$\sum\frac{\partial L}{\partial\dot{Q}_{i}}\cdot\frac{dQ_{i}}{ds}$}
+שמור. בעזרת התנע הקנוני שהגדרנו, ניתן לכתוב זאת כך: הגודל \LRE{$I=\sum p_{i}\cdot\frac{dQ_{i}}{ds}$}
+שמור. אם יש יותר מפרמטר \LRE{$s$} אחד:
+\[
+I_{j}=\sum_{k}p_{k}\frac{dQ_{k}}{ds_{j}}
+\]
+
+\subsection{משפט נתר}
+
+אם הלגרנז'יאן \LRE{$L$} אינווריאנטי תחת פעולת סימטריה רציפה, קיים
+גודל שמור המתאים לסימטריה זו:
+
+\[
+I_{j}=\sum_{k}p_{k}\frac{dQ_{k}}{ds_{j}}|_{s=0}=const.
+\]
+
+\subsubsection{תנע קווי}
+
+נחזור לדוגמה הקודמת:
+\[
+L=\sum_{i}\frac{1}{2}m_{i}\dot{r}_{i}^{2}-\frac{1}{2}\sum_{ij}V(\vec{r}_{i}-\vec{r_{j}})
+\]
+ הלגרנז'יאן \LRE{$L$} אינווריאנטי תחת הטרנספורמציה \LRE{$r_{i}\to r_{i}+R$},
+שלה שלושה פרמטרים \LRE{$\vec{R}=(s_{1},s_{2},s_{3})$}, כלומר \LRE{$r_{i}'=\left(x_{i}+s_{1},y_{i}+s_{2},z_{i}+s_{3}\right)$}.
+התנע הקנוני הוא
+
+\[
+P_{i}=m_{i}\dot{r}_{i}
+\]
+
+ועבור הפרמטר השלישי, למשל:
+
+\[
+\frac{dr_{i}'}{ds_{3}}=\hat{z}
+\]
+
+\[
+\sum_{i}P_{i}\frac{dr_{i}'}{ds_{3}}=\sum_{i}P_{i}\hat{z}
+\]
+
+במכניקה הניוטונית ראינו שהתנע נשמר בהנחה שהחוק השלישי של ניוטון מתקיים.
+כאן הגענו למסקנה חזקה בהרבה: גם אם החוק השלישי \textbf{אינו מתקיים},
+התנע \textbf{הקווי} עדיין נשמר, כתוצאה מ\textbf{סימטריה להזזות}.
+
+\subsubsection{תנע זוויתי}
+
+נתבונן בחלקיק המתואר בקואורדינטות פולריות:
+
+\[
+L=\frac{1}{2}\mu\left(\dot{r}^{2}+r^{2}\dot{\theta}^{2}\right)-V(r)
+\]
+
+ונבחן סיבוב סביב הציר האנכי:
+
+\[
+\left(\begin{array}{c}
+x'\\
+y'\\
+z'
+\end{array}\right)=r'=\left(\begin{array}{ccc}
+coss & -sins & 0\\
+sins & coss & 0\\
+0 & 0 & 1
+\end{array}\right)\left(\begin{array}{c}
+x\\
+y\\
+z
+\end{array}\right)
+\]
+
+\[
+x'=xcos(s)-ysin(s)
+\]
+
+\[
+y'=x'sin(s)+ycos(s)
+\]
+
+\[
+z'=z
+\]
+
+הסיבוב משאיר את \LRE{$r$} ללא שינוי ומוסיף קבוע לזווית, \LRE{$\theta$}: \LRE{$\theta\to\theta+s$},
+ולכן \LRE{$L$} אינווריאנטי. כעת
+\[
+P_{i}=m\dot{r}_{i}=\left(P_{x},P_{y},P_{z}\right)
+\]
+
+ו-
+
+\[
+\frac{dr_{i}'}{ds}=\left(-y,x,0\right)
+\]
+
+ומכאן הגודל השמור:
+
+\[
+I=P_{y}x-P_{x}y=L_{z}
+\]
+
+קיבלנו אפוא את \textbf{חוק שימור התנע הזוויתי}, הנובע מ\textbf{סימטריה לסיבובים}.
+
+\subsubsection{הערות כלליות}
+
+1. המשפט תקף גם במצב של קוואזי-סימטריה, כלומר כאשר הסימטריה מתקיימת
+רק עבור \LRE{$s$} קטן (בסביבת האפס).
+
+2. אין הכרח לדרוש ש-\LRE{$L$} יהיה אינווריאנטי. הפיזיקה נשמרת גם אם \LRE{$L'(s)=L+\frac{dG(s)}{dt}$}.
+במקרה כזה \LRE{$\frac{d}{ds}(L'(s))=\frac{d}{ds}\left(\frac{dG}{dt}\right)$}, ולכן הגודל
+
+\[
+I=\left(\frac{\partial L'}{\partial\dot{Q}}\frac{dQ}{ds}-\frac{dG}{ds}\right)|_{s=0}
+\]
+
+שמור, שכן
+
+\[
+\frac{d}{dt}\left(\frac{\partial L}{\partial\dot{Q}}\frac{dQ}{ds}\right)=\frac{d}{dt}\frac{dG}{ds}
+\]
+
+\subsection{שימור המילטוניאן}
+
+נתבונן בסימטריה להזזה בזמן, \LRE{$t\to t+T$}, כלומר \LRE{$Q'(t)=q(t+T)$}:
+\[
+\frac{dQ'}{dT}=\dot{Q}
+\]
+
+במקרה זה הפונקציה \LRE{$\frac{dG}{ds}$} היא הלגרנז'יאן עצמו:
+\[
+\frac{dL}{dT}|_{T=0}=\frac{dL}{dt}
+\]
+
+ולכן הגודל
+
+\[
+\sum_{i}P_{i}\dot{Q}_{i}-L=H
+\]
+
+שמור, כלומר ההמילטוניאן הוא גודל שמור. ראינו בעבר כי אם \LRE{$r=r(q,t)$}
+כך ש-\LRE{$\frac{\partial r}{\partial t}=0$}, אז \LRE{$H$} הוא האנרגיה,
+ולכן גם האנרגיה נשמרת. תוצאה זו כבר הייתה מוכרת לנו, אך כעת היא נובעת
+ישירות מסימטריה.
+
+\subsection{המשפט הויריאלי}
+
+בקואורדינטות קרטזיות, \LRE{$T$} היא פונקציה הומוגנית מסדר \LRE{$n$} במהירויות:
+\[
+T=\sum^{n}\frac{1}{2}m_{i}v_{i}^{2}
+\]
+
+נניח שגם \LRE{$V$} היא פונקציה הומוגנית של \LRE{$\vec{r}$} מסדר \LRE{$n$}:
+\[
+V(r_{1},....,r_{n})\lambda^{n}=V\left(\lambda r_{1},...,\lambda r_{n}\right)
+\]
+
+לדוגמה, פוטנציאל קולון:
+
+\[
+V=\sum_{i\neq j}\frac{e^{2}}{\left|r_{i}-r_{j}\right|}
+\]
+
+נחשב:
+\[
+\frac{d}{dt}\left(\vec{p}\cdot\vec{q}\right)=\dot{\vec{p}}\cdot\vec{q}+\vec{p}\cdot\dot{\vec{q}}=\frac{\partial L}{\partial q}q+\frac{\partial L}{\partial\dot{q}}\dot{q}=-\frac{\partial V}{\partial q}q+\frac{\partial T}{\partial\dot{q}}\dot{q}
+\]
+
+כאשר השתמשנו בכך ש-\LRE{$T$} תלויה רק בנגזרת הקואורדינטה ו-\LRE{$V$}
+תלוי רק בקואורדינטה עצמה. נזכיר את משפט אוילר לפונקציות הומוגניות
+(המוכר מתרמודינמיקה): עבור פונקציה הומוגנית מסדר \LRE{$k$} מתקיים \LRE{$\sum\vec{x}\frac{\partial f}{\partial x}=kf$},
+ולכן:
+\[
+\frac{d}{dt}\left(\vec{p}\cdot\vec{q}\right)=-\frac{\partial V}{\partial q}q+\frac{\partial T}{\partial\dot{q}}\dot{q}=-nV+2T
+\]
+
+נבצע אינטגרציה ונחלק ב-\LRE{$T$} (כאן הסימון מציין את משך זמן המיצוע, ולא את האנרגיה הקינטית):
+\[
+\frac{1}{T}\int_{0}^{T}\frac{d}{dt}\left(\vec{p}\cdot\vec{q}\right)=\frac{\left(p\cdot q\right)(T)-(p\cdot q)(0)}{T}\to0
+\]
+
+(הערה: במונה מופיעים ערכי המכפלה בזמנים \LRE{$T,0$}, ולא מכפלה בזמן.)
+לאחר העברת אגפים נקבל את \textbf{המשפט הויריאלי}:
+\[
+\text{\fbox{\ensuremath{2\left\langle T\right\rangle =n\left\langle V\right\rangle }}}
+\]
+
+לדוגמה, במערכת גרביטציונית
+\[
+V=\sum_{i\neq j}\frac{-Gm_{i}m_{j}}{\left|r_{i}-r_{j}\right|}
+\]
+
+הפוטנציאל הומוגני מסדר מינוס אחת, ולכן
+
+\[
+2\left\langle T\right\rangle =-\left\langle V\right\rangle
+\]
+
+ומכאן
+
+\[
+\left\langle E\right\rangle =\left\langle T\right\rangle +\left\langle V\right\rangle =\left\langle -T\right\rangle =\frac{1}{2}\left\langle V\right\rangle 
+\]
+
+נניח שאנו צופים בצביר חלקיקים מרוחק, בעל צורה כדורית
+בקירוב ורדיוס \LRE{$R$}. האנרגיה העצמית של כדור טעון אחיד היא \LRE{$\frac{3}{5}\frac{Q^{2}}{R}$},
+ולכן באנלוגיה \LRE{$\left\langle V\right\rangle =\frac{-3Gm^{2}}{5R}$}. מהמשפט
+הויריאלי נובע \LRE{$\frac{1}{2}M\left\langle v^{2}\right\rangle =\left\langle T\right\rangle =-\frac{1}{2}\left\langle V\right\rangle $},
+ומכאן
+
+\[
+\Rightarrow M=\frac{5}{3}\left\langle v^{2}\right\rangle \frac{R}{G}
+\]
+
+קיימת שיטה נוספת למדידת המסה, שאינה תלויה בנוסחה זו, ולכן ניתן להשוות
+בין שתי המדידות. השוואה כזו אכן בוצעה, ונמצא פער של כמה סדרי גודל.
+מאחר שהפיזיקה שבבסיס החישוב פשוטה, ההסבר שהתקבל הוא שקיים חומר נוסף
+שלא נלקח בחשבון, המכונה ”חומר אפל“.
+
+\section{פתרון בעיות יסוד}
+
+\subsection{תנודות קטנות}
+
+תנועתו של חלקיק נקודתי הנע בהשפעת פוטנציאל \LRE{$V(x)$} בקרבת מינימום
+היא, בקירוב, הרמונית:
+\[
+x=x_{0}=Acos(\omega t+\varphi)
+\]
+נתבונן במערכת כלשהי המתוארת על ידי קואורדינטות מוכללות \LRE{$q$},
+ונניח שהאילוצים סקלרונומיים, \LRE{$r=r(q)$} (ללא תלות מפורשת ב-\LRE{$t$}),
+וכן ש-\LRE{$\frac{\partial L}{\partial t}=0$}, כלומר האנרגיה נשמרת.
+
+\textbf{מצב שיווי משקל} מוגדר על ידי \LRE{$F_{i}=-\frac{\partial V}{\partial q_{i}}=0$}
+לכל \LRE{$i$}, כלומר זוהי נקודה סטציונרית של \LRE{$V$}. שיווי המשקל
+יציב \LRE{$\leftrightarrow$} \LRE{$q_{0}$} היא נקודת מינימום מקומי של
+\LRE{$V$}. נבחן את הדינמיקה בסביבת נקודה סטציונרית \LRE{$q_{0}$},
+ונגדיר משתנים חדשים \LRE{$\vec{\eta}=\vec{q}-\vec{q}_{0}$} ונפתח את הפוטנציאל לטור טיילור:
+\[
+V(\vec{\eta})=V(\eta=0)+\sum\frac{\partial V_{i}}{\partial\eta_{i}}|_{\eta=0}\eta_{i}+\frac{1}{2}\sum\frac{\partial^{2}V}{\partial\eta_{i}\partial\eta_{j}}|_{\eta=0}\eta_{i}\eta_{j}+\mathcal{O}(\eta^{3})=\frac{1}{2}\sum V_{ij}\eta_{i}\eta_{j}
+\]
+
+במערכת סקלרונומית \LRE{$T=T_{2}$}, כלומר האנרגיה הקינטית ריבועית במהירויות:
+
+\[
+T=T_{2}
+\]
+
+\[
+T=\frac{1}{2}\sum_{ij}t_{ij}\dot{q}_{i}\dot{q}_{j}=\frac{1}{2}\sum_{ij}t_{ij}\dot{\eta}_{i}\dot{\eta}_{j}
+\]
+
+כאשר:
+
+\[
+t_{ij}=\sum m_{k}\frac{\partial r_{k}}{\partial q_{i}}\frac{\partial r_{k}}{\partial q_{j}}
+\]
+
+הלגרנז'יאן הוא אפוא
+
+\[
+L=\frac{1}{2}\sum_{ij}t_{ij}\dot{\eta}_{i}\dot{\eta}_{j}-\frac{1}{2}\sum V_{ij}\eta_{i}\eta_{j}
+\]
+
+\[
+\frac{\partial L}{\partial\dot{\eta_{k}}}=...=\sum_{j=1}^{n}t_{kj}\dot{\eta_{j}}\to\frac{d}{dt}\left(\frac{\partial L}{\partial\dot{\eta_{k}}}\right)=\sum_{j=1}^{n}t_{kj}\ddot{\eta_{j}}
+\]
+
+באותו אופן,
+\[
+\frac{\partial L}{\partial\eta_{k}}=-\sum V_{kj}\eta_{j}
+\]
+
+ממשוואות אוילר-לגראנז' \LRE{$EL$} נקבל \LRE{$n$} משוואות מצומדות:
+\[
+\text{\fbox{\ensuremath{\sum_{j}t_{jk}\ddot{\eta}_{j}+\sum_{j}V_{kj}\dot{\eta_{j}}=0}}}
+\]
+
+או, בכתיב מטריציוני:
+
+\[
+L=\frac{1}{2}\dot{\eta^{T}}T\dot{\eta}-\frac{1}{2}\eta^{T}V\eta
+\]
+
+\[
+\text{\fbox{\ensuremath{T\ddot{\eta}+V\eta=0}}}
+\]
+
+קיבלנו משוואה בעלת מבנה של מתנד הרמוני. ננחש פתרון מהצורה של וקטור
+קבוע כפול אקספוננט התלוי בזמן, \LRE{$\eta=\vec{a}e^{i\omega t}$}, ונקבל:
+
+\[
+-\omega^{2}\vec{a}T+\vec{a}V=0\to\left(V-\omega^{2}T\right)\vec{a}=0
+\]
+
+הפתרון הטריוויאלי \LRE{$\vec{a}=0$} אינו מעניין אותנו, ולכן נדרוש
+שהדטרמיננטה תתאפס (בדומה לבעיית לכסון):
+\[
+det\left(V-\omega^{2}T\right)=0
+\]
+
+זוהי משוואה אלגברית בנעלם יחיד \LRE{$\omega^{2}$}: פולינום ממעלה \LRE{$n$},
+ולכן יש לה \LRE{$n$} פתרונות עבור \LRE{$\omega^{2}$}.
+
+\subsubsection{דוגמאות}
+
+לפני שנמשיך בפיתוח התיאורטי, נדגים את השיטה. נתבונן בשתי מסות המחוברות
+בקפיצים זו לזו ולשני קירות:
+
+\LRE{\includegraphics{pasted8}}
+
+המרחק בין הקירות שווה לסכום אורכי המנוחה של הקפיצים. האנרגיה הקינטית:
+\[
+T=\frac{m}{2}\left(\dot{x}_{1}^{2}+\dot{x_{2}}^{2}\right)
+\]
+
+ומטריצות האנרגיה הקינטית והפוטנציאלית:
+
+\[
+T=\left(\begin{array}{cc}
+m & 0\\
+0 & m
+\end{array}\right)\hspace{1em}V=\left(\begin{array}{cc}
+k_{1}+k_{2} & -k_{2}\\
+-k_{2} & k_{1}+k_{2}
+\end{array}\right)
+\]
+
+המתקבלות מהפוטנציאל
+
+\[
+V=\frac{1}{2}k_{1}x_{1}^{2}+\frac{1}{2}k_{1}x_{2}^{2}+\frac{1}{2}k_{2}\left(x_{2}-x_{1}\right)^{2}
+\]
+
+משוואת הדטרמיננטה:
+
+\[
+\left|V-\omega^{2}T\right|=\left|\begin{array}{cc}
+k_{1}+k_{2}-m\omega^{2} & -k_{2}\\
+-k_{2} & k_{1}+k_{2}-m\omega^{2}
+\end{array}\right|=0
+\]
+
+נסמן \LRE{$\lambda_{1}=k_{1}+k_{2}-m\omega^{2}$}:
+\[
+\left|\begin{array}{cc}
+\lambda & -k_{2}\\
+-k_{2} & \lambda
+\end{array}\right|=0\to\lambda=\pm k_{2}
+\]
+
+\[
+\omega^{2}=\frac{k_{1}+k_{2}\pm k_{2}}{m}\to\begin{cases}
+\omega_{1}^{2}= & \frac{k_{1}}{m}\\
+\omega_{2}^{2}= & \frac{k_{1}+2k_{2}}{m}
+\end{cases}
+\]
+
+אלו הן התדירויות ה\uline{עצמיות} של המערכת. נמצא את \LRE{$\vec{a}$}
+עבור \LRE{$\omega_{1}$}:
+\[
+\left(\begin{array}{cc}
+k_{2} & -k_{2}\\
+-k_{2} & k_{2}
+\end{array}\right)\vec{a}=0\to\vec{a}=\left(\begin{array}{c}
+1\\
+1
+\end{array}\right)
+\]
+
+ועבור \LRE{$\omega_{2}$}:
+\[
+\left(\begin{array}{cc}
+-k_{2} & -k_{2}\\
+-k_{2} & -k_{2}
+\end{array}\right)\vec{a}=0\to a=\left(\begin{array}{c}
+1\\
+-1
+\end{array}\right)
+\]
+
+קיבלנו שני פתרונות הרמוניים:
+\[
+\left(\begin{array}{c}
+x_{1}\\
+x_{2}
+\end{array}\right)=Re\left(C_{1}e^{i\omega t}\left(\begin{array}{c}
+1\\
+1
+\end{array}\right)\right)
+\]
+
+\[
+\left(\begin{array}{c}
+x_{1}\\
+x_{2}
+\end{array}\right)=Re\left(C_{2}e^{i\omega_{2}t}\left(\begin{array}{c}
+1\\
+-1
+\end{array}\right)\right)
+\]
+
+והפתרון הכללי הוא צירוף לינארי שלהם:
+\[
+\left(\begin{array}{c}
+x_{1}\\
+x_{2}
+\end{array}\right)=C_{1}e^{i\omega_{1}t}\left(\begin{array}{c}
+1\\
+1
+\end{array}\right)+C_{2}e^{i\omega_{2}t}\left(\begin{array}{c}
+1\\
+-1
+\end{array}\right)
+\]
+
+נעבור לקואורדינטות חדשות \LRE{$y_{1}=\frac{1}{2}\left(x_{1}+x_{2}\right)$}, \LRE{$y_{2}=\frac{1}{2}\left(x_{1}-x_{2}\right)$},
+כך ש-\LRE{$x_{1}=y_{1}+y_{2},x_{2}=y_{1}-y_{2}$}. הלגרנז'יאן בקואורדינטות אלו:\LRE{
+\begin{align*}
+L & =\frac{1}{2}m\left(\dot{x}_{2}^{2}+\dot{x}_{1}^{2}\right)-\frac{1}{2}k_{1}\left(x_{1}^{2}+x_{2}^{2}\right)-\frac{1}{2}k_{2}\left(x_{1}-x_{2}\right)^{2}=\\
+ & =\frac{1}{2}m\left(\dot{y}_{2}^{2}+\dot{y}_{1}^{2}\right)-\frac{1}{2}k_{1}\left(y_{1}^{2}+y_{2}^{2}\right)-\frac{1}{2}k_{2}\left(2y_{2}\right)^{2}
+\end{align*}
+}
+
+כלומר, עד כדי קבוע כפלי:
+\[
+L=\left(m\dot{y}_{1}^{2}-k_{1}y_{1}^{2}\right)+\left(m\dot{y}_{2}^{2}-\left(k_{1}+2k_{2}\right)y_{2}^{2}\right)
+\]
+
+הלגרנז'יאן התפרק לסכום של שני לגרנז'יאנים בלתי תלויים, שכל אחד מהם
+תלוי בקואורדינטה משלו (נזכיר כי הכפלת לגרנז'יאן בסקלר אינה משנה את
+משוואות התנועה). קואורדינטות אלו מתארות את האופנים הנורמליים של המערכת.
+
+\paragraph{דוגמה נוספת - \LRE{$n$} מסות מחוברות בקפיצים}
+
+נתבונן במערכת דומה לקודמת, אלא שבמקום שתי מסות יש \LRE{$n$} מסות.
+\[
+Nl_{0}>lN
+\]
+
+\[
+T=\sum_{i=1}^{N}\frac{1}{2}m\dot{z}_{i}^{2}-\sum_{i=0}^{N}\frac{1}{2}k\left(\sqrt{l^{2}+\left(z_{i+1}-z_{i}\right)^{2}}-l_{0}\right)
+\]
+
+נגדיר \LRE{$z_{0}=z_{N+1}=0$}. נפתח את \LRE{$V$} בהנחת תנודות קטנות:
+
+\[
+z_{i+1}-z_{i}\ll l
+\]
+
+\[
+\sqrt{l^{2}+\left(z_{i+1}-z_{i}\right)^{2}}\backsimeq l+\frac{1}{2l}\left(z_{i+1}-z_{i}\right)^{2}
+\]
+
+\[
+V=\frac{k}{2}\sum_{i=0}^{N}\left(l-l_{0}+\frac{1}{2l}\left(z_{i+1}-z_{i}\right)^{2}\right)=...=\frac{k}{2}\sum_{i=0}^{N}\frac{l-l_{0}}{l}\left(z_{i+1}-z_{i}\right)^{2}
+\]
+
+\[
+L=\sum_{i=1}^{N}\frac{1}{2}m\dot{z}_{i}^{2}-\frac{k}{2}\sum_{i=0}^{N}\frac{\Delta l}{l}\left(z_{i+1}-z_{i}\right)^{2}
+\]
+ 
+\[
+V_{kl}=\frac{\partial^{2}V}{\partial z_{k}z_{l}}
+\]
+
+\[
+\frac{\partial V}{\partial z_{k}}=\frac{k\Delta l}{2l}\frac{\partial}{\partial z_{k}}\left(\left(z_{k+1}-z_{k}\right)^{2}+\left(z_{k}-z_{k-1}\right)^{2}\right)=2z_{k}-z_{k+1}-z_{k-1}
+\]
+
+\[
+\frac{\partial^{2}V}{\partial z_{k}z_{l}}=\frac{k\Delta l}{l}\begin{cases}
+2 & l=k\\
+-1 & l=k\pm1\\
+0 & else
+\end{cases}
+\]
+
+ומכאן שמטריצת הפוטנציאל היא
+\[
+V=\frac{k\Delta l}{l}\left(\begin{array}{cccccc}
+2 & -1 & 0 & 0 & ... & ...\\
+-1 & 2 & -1 & 0 & 0 & ...\\
+0 & -1 & 2 & -1 & 0 & 0\\
+0 & 0 & -1 & 2 & -1 & 0\\
+... & 0 & 0 & -1 & 2 & -1\\
+... & ... & 0 & 0 & -1 & 2
+\end{array}\right)
+\]
+
+קיבלנו בעיית ערכים עצמיים.
+
+בהשראת פתרון נומרי, ננחש פתרון מהצורה \LRE{$z_{n}=Asin(qn)e^{i\omega t}$}
+ונציב במשוואת התנועה:
+\[
+m\ddot{z}_{i}+\frac{k\Delta l}{l}\left(2z_{i}-z_{i+1}-z_{i-1}\right)=0
+\]
+
+\[
+-m\omega^{2}+\frac{k\Delta l}{l}\left(2sin(qj)-sin(q(j+1))-sin(q(j-1))\right)=0
+\]
+
+\[
+-m\omega^{2}+\frac{k\Delta l}{l}\left(2sin(qj)-sin(q(j+1))-sin(q(j-1))\right)=0
+\]
+
+\[
+\omega=\sqrt{\frac{k}{m}\frac{\Delta l}{l}}\cdot2sin\left|\frac{q}{2}\right|
+\]
+
+תנאי השפה \LRE{$z_{0}=z_{N+1}=0$} מגבילים את ערכי \LRE{$q$} המותרים:
+\[
+z_{N+1}=Asin\left((N+1)q\right)e^{i\omega t}=0
+\]
+
+\[
+q=\frac{\pi}{N+1}l
+\]
+
+כאשר \LRE{$l=1,2,...,N$}.
+
+\uline{בחזרה לתיאוריה}
+
+ראינו כי \LRE{$\left|V-\omega^{2}T\right|=0$} וכי \LRE{$V\vec{a}=\omega^{2}T\vec{a}$}.
+נוכיח כי:
+\begin{enumerate}
+\item הערכים העצמיים מקיימים \LRE{$\omega^{2}\geq0$}.
+\item הווקטורים \LRE{$\vec{a}$} אורתוגונליים (במובן מסוים שנגדיר).
+\item בבסיס הווקטורים העצמיים \LRE{$T$} היא מטריצת היחידה ו-\LRE{$V$} אלכסונית.
+\item \LRE{$\vec{a}$} הוא וקטור ממשי (עד כדי כפל בקבוע).
+\end{enumerate}
+%
+\LRE{$V=V^{\dagger},T=T^{\dagger}$}: מהגדרתן, \LRE{$T,V$} ממשיות
+וסימטריות.
+
+\[
+\begin{cases}
+aV & =\lambda Ta\\
+a^{\dagger}V^{\dagger} & =\lambda^{*}a^{\dagger}T^{\dagger}
+\end{cases}
+\]
+
+\[
+\begin{cases}
+aV & =\lambda Ta\\
+a^{\dagger}V & =\lambda^{*}a^{\dagger}T
+\end{cases}\to\left(\lambda-\lambda^{*}\right)a^{\dagger}Ta=0
+\]
+
+נתבונן בתבנית הריבועית \LRE{$a^{\dagger}Ta$} ונפרק \LRE{$a=\alpha+i\beta$},
+כאשר \LRE{$\alpha,b\in\mathbb{R}$}:
+\[
+a^{\dagger}Ta=a^{T}T\alpha+b^{T}Tb+i\left(a^{T}Tb-\beta^{T}T\alpha\right)
+\]
+
+המטריצה \LRE{$T$} סימטרית ולכן המקדם של החלק המדומה מתאפס: \LRE{$a^{T}Tb-\beta^{T}T\alpha=\sum_{ij}\alpha_{i}T_{ij}b_{j}-\sum_{ij}\alpha_{j}T_{ij}b_{i}=0$}.
+האנרגיה הקינטית של מצב שעבורו \LRE{$\dot{\eta}=\alpha$} היא \LRE{$\alpha^{T}T\alpha$},
+ולכן \LRE{$\alpha^{T}T\alpha\geq0$}, ומאותה סיבה \LRE{$b^{T}T\beta\geq0$}.
+מכאן ש-\LRE{$\left(\lambda-\lambda^{*}\right)a^{\dagger}Ta=\left(\lambda-\lambda^{*}\right)=0$}.
+במשוואה \LRE{$Va=\lambda Ta$} כל הגדלים ממשיים פרט ל-\LRE{$a$}, ולכן
+ניתן לבחור את \LRE{$a$} ממשי (הוא נקבע עד כדי כפל בקבוע, שעשוי להיות
+גם \LRE{$i$}; את פרטי ההוכחה נשאיר כתרגיל). בכך הוכחנו את טענה 4.
+\[
+a^{T}Va=\lambda a^{\dagger}Ta
+\]
+
+\[
+\lambda=\frac{a^{T}Va}{a^{\dagger}Ta}\geq0
+\]
+
+ובכך הוכחנו את טענה 1. נגדיר מטריצה \LRE{$A$} שעמודותיה
+הן הווקטורים \LRE{$\vec{a}$}:
+\[
+A^{T}TA=1
+\]
+
+זוהי חפיפת מטריצות. נגדיר מכפלה פנימית \LRE{$\vec{x}\cdot\vec{y}=x^{T}Ty$};
+במובן זה הווקטורים \LRE{$\left\{ a_{k}\right\} $} אורתונורמליים, ובכך
+הוכחנו את טענה 2.
+
+\subsubsection{דוגמה נוספת - מולקולה טריאטומית לינארית (\LRE{$CO_{2}$})}
+
+\[
+T=\frac{1}{2}m\left(\dot{x}_{1}^{2}+\dot{x}_{3}^{2}\right)+\frac{1}{2}M\dot{x}_{2}^{2}
+\]
+
+\[
+V=\frac{1}{2}k\left(\left(x_{2}-x_{1}-l_{0}\right)^{2}+\left(x_{3}-x_{2}-l_{0}\right)^{2}\right)
+\]
+
+המטריצות המתאימות הן:
+\[
+T=\left(\begin{array}{ccc}
+m & 0 & 0\\
+0 & M & 0\\
+0 & 0 & m
+\end{array}\right),V=\left(\begin{array}{ccc}
+1 & -1 & 0\\
+-1 & 1 & -1\\
+0 & -1 & 0
+\end{array}\right)
+\]
+
+נגדיר \LRE{$r=M/m$} ו-\LRE{$\lambda=\omega^{2}/\omega_{0}^{2}=\omega^{2}m/k$},
+ונלכסן:
+\[
+\left|V-\omega^{2}T\right|=0
+\]
+
+\[
+\left|\begin{array}{ccc}
+1-\lambda & -1 & 0\\
+-1 & 2-\lambda r & -1\\
+0 & -1 & 1-\lambda
+\end{array}\right|=\lambda\left(1-\lambda\right)\left(r\lambda-(r+2)\right)=0\to\lambda=0,1,\frac{r+2}{r}
+\]
+
+א. עבור \LRE{$\omega^{2}=0$} הווקטור העצמי הוא \LRE{$\left(\begin{array}{c}
+1\\
+1\\
+1
+\end{array}\right)$}.
+
+ב. עבור \LRE{$\omega^{2}=\frac{k}{m}$} הווקטור העצמי הוא \LRE{$\left(\begin{array}{c}
+1\\
+0\\
+-1
+\end{array}\right)$}.
+
+ג. עבור \LRE{$\omega^{2}=\frac{k}{m}\frac{r+2}{r}$} הווקטור העצמי הוא \LRE{$\left(\begin{array}{c}
+1\\
+-2/r\\
+1
+\end{array}\right)$}.
+
+הווקטורים העצמיים אינם אורתוגונליים במובן הרגיל, אך הם אורתוגונליים
+במובן המכפלה הפנימית החדשה:
+\[
+\left(\begin{array}{c}
+1\\
+1\\
+1
+\end{array}\right)\left(\begin{array}{ccc}
+m & 0 & 0\\
+0 & M & 0\\
+0 & 0 & m
+\end{array}\right)\left(\begin{array}{c}
+1\\
+-2/r\\
+1
+\end{array}\right)
+\]
+
+כדי לקבל בסיס אורתונורמלי ננרמל את הווקטורים, כלומר נדרוש:
+\[
+a_{1}^{T}Ta_{1}=1
+\]
+ 
+\[
+\left(\begin{array}{c}
+1\\
+1\\
+1
+\end{array}\right)^{T}\left(\begin{array}{ccc}
+m & 0 & 0\\
+0 & M & 0\\
+0 & 0 & m
+\end{array}\right)\left(\begin{array}{c}
+1\\
+1\\
+1
+\end{array}\right)=m+M+m=m(2+r)
+\]
+
+\[
+a_{1,N}=\left(\begin{array}{c}
+1\\
+1\\
+1
+\end{array}\right)\frac{1}{\sqrt{r+2}}
+\]
+
+\[
+a_{1,N}=\left(\begin{array}{c}
+1\\
+1\\
+1
+\end{array}\right)\frac{1}{\sqrt{r+2}}
+\]
+
+\[
+a_{1,N}=\left(\begin{array}{c}
+1\\
+1\\
+1
+\end{array}\right)\frac{\sqrt{r}}{\sqrt{(r+2)2}}
+\]
+
+\[
+A=\left(\begin{array}{ccc}
+\frac{1}{\sqrt{r+2}} & \frac{1}{\sqrt{2}} & \sqrt{\frac{r}{2(r+2)}}\\
+\frac{1}{\sqrt{r+2}} & 0 & -\sqrt{\frac{2}{r(r+2)}}\\
+\frac{1}{\sqrt{r+2}} & -\frac{1}{\sqrt{2}} & \sqrt{\frac{r}{2(r+2)}}
+\end{array}\right)
+\]
+
+כיצד כל זה מסייע במציאת הפתרון הכללי והמסלול המפורש? הפתרון הכללי
+הוא סכום של כל הפתרונות הנורמליים:
+\[
+\eta_{i}=\sum_{k}c_{k}a_{ik}e^{i\omega_{k}t}
+\]
+
+די לכלול את התדירות החיובית בלבד (אין צורך בתדירות השלילית), שכן
+ממילא הכוונה לחלק הממשי: הן מ-\LRE{$Re(Ce^{i\omega t})$} והן מ-\LRE{$Re(c_{1}e^{i\omega t}+c_{2}e^{-i\omega t})$}
+מתקבל \LRE{$Acos(\omega t+\varphi)$}, עם שני פרמטרים חופשיים. המקדמים \LRE{$C_{k}$}
+נקבעים מתנאי ההתחלה:
+\[
+\eta(0)=Re\sum_{k}c_{k}A_{ik}
+\]
+
+\[
+\dot{\eta}(0)=Im\sum_{k}(-c_{k}A_{ik}\omega_{k})
+\]
+
+בעיה זו פשוטה יחסית, אך באופן כללי נרצה דרך נוחה יותר למציאת הפתרון.
+משתי המשוואות שלעיל:
+
+\[
+A^{T}T\vec{\eta}(0)=Re(\vec{c})
+\]
+
+\[
+\vec{\eta}=A\vec{\xi}
+\]
+
+באופן כללי התדירויות \LRE{$\omega_{k}$} אינן כפולות שלמות של תדירות בסיסית
+\LRE{$\omega_{0}$}, ולכן התנועה אינה מחזורית. תנועה כזו נקראת קוואזי-מחזורית.
+
+ג. מה קורה בהשפעת כוח חיצוני?
+
+נתרגם את הכוח לקואורדינטות \LRE{$\vec{\zeta}$}: הכוח המוכלל הוא \LRE{$Q_{j}=\sum A_{ij}F_{i}$},
+וממשוואות אוילר-לגראנז' נקבל \LRE{$\ddot{\eta_{i}}+\omega_{i}^{2}\zeta_{i}=Q_{i}(t)$}.
+נניח \LRE{$Q_{i}=Q_{0i}cos(\omega t+\delta)$}. הפתרון הכללי הוא סכום של
+פתרון הומוגני, שנניח כי הוא דועך כתוצאה מחיכוך, ושל פתרון פרטי \LRE{$\zeta_{i}=B_{i}cos(\omega t+\delta_{i})$},
+כאשר
+
+\[
+B_{i}=\frac{Q_{0i}}{\omega_{i}^{2}-\omega^{2}}
+\]
+
+ובחזרה לקואורדינטות \LRE{$\eta=q-q_{0}$}:
+\[
+\eta_{j}=\sum a_{ji}\zeta_{i}=\sum_{i}\frac{aj_{i}Q_{0i}cos(\omega^{2}+\delta_{ji})}{\omega_{i}^{2}-\omega^{2}}
+\]
+
+כדי לקבל מודל מציאותי יותר נהוג להוסיף חיכוך. החיכוך אינו כוח משמר,
+ולכן אינו כלול ב-\LRE{$L$}. אם החיכוך הוא מהצורה \LRE{$\vec{F}=-k\vec{v}$}, אז
+\[
+\vec{F}=-k\vec{v}=-\nabla\left(\frac{1}{2}kv^{2}\right)
+\]
+
+\[
+Q_{j}=\sum F_{i}\frac{\partial r_{i}}{\partial q_{j}}=-\sum\frac{\partial G}{\partial\dot{r}_{i}}\frac{\partial r_{i}}{\partial q_{j}}=-\sum\frac{\partial G}{\partial\dot{r_{i}}}\frac{\partial r_{i}}{\partial q_{j}}=-\sum\frac{\partial G}{\partial\dot{r_{i}}}\frac{\partial\dot{r}_{i}}{\partial\dot{q_{j}}}=-\frac{\partial G}{\partial\dot{q}_{j}}
+\]
+
+\[
+G=\frac{1}{2}\sum q_{ij}\dot{q_{i}}\dot{q_{j}}
+\]
+
+\[
+\frac{d}{dt}\frac{\partial L}{\partial\dot{q_{j}}}-\frac{\partial L}{\partial q_{j}}+\frac{\partial G}{\partial\dot{q}_{j}}=0
+\]
+
+בדרך כלל לא ניתן ללכסן בו-זמנית את \LRE{$T,G,V$}, אך במקרים פשוטים
+הדבר אפשרי, ומתקבל
+\[
+\ddot{\zeta}_{i}+\omega_{i}^{2}\zeta_{i}+F_{i}\dot{\zeta_{i}}=0
+\]
+
+\[
+\omega_{i}'=\sqrt{\omega_{i}^{2}-\frac{F_{i}^{2}}{4}}-i\frac{F_{i}}{2}
+\]
+
+\section{פתרון בעזרת קבועי תנועה}
+
+\textbf{מערכות אינטגרביליות.} כאשר מספר קבועי התנועה שווה למספר
+דרגות החופש, המערכת נקראת אינטגרבילית, וניתן לבטא את המסלול באמצעות
+אינטגרלים.
+
+\subsection{מימד אחד}
+
+אם \LRE{$L\neq L(t)$}, ההמילטוניאן \LRE{$H$} הוא גודל שמור (לשם פשטות
+נסמן \LRE{$E=H$}):
+\[
+H=E=\frac{1}{2}m\dot{q}^{2}+V(q)
+\]
+
+מכאן
+\[
+\frac{dq}{dt}=\dot{q}=\sqrt{\frac{2}{m}\left(E-V(q)\right)}
+\]
+
+ולכן
+\[
+t(q)=\int_{q_{0}}^{q}\frac{dq'}{\sqrt{\frac{2}{m}\left(E-V(q')\right)}}
+\]
+
+בכך פתרנו, עד כדי חישוב אינטגרל, כל בעיה חד-ממדית.
+
+\subsubsection{דוגמה: מטוטלת מתמטית}
+
+\[
+L=\frac{1}{2}ml^{2}\dot{\theta}^{2}-mgl(1-cos\theta)
+\]
+
+נבחר יחידות שבהן \LRE{$m=g=l=1$}:
+\[
+E=\frac{1}{2}\dot{\theta}^{2}+(1-cos\theta)=\frac{1}{2}\dot{\theta}^{2}+2sin^{2}\frac{\theta}{2}
+\]
+
+\[
+\frac{d\theta}{dt}=\dot{\theta}=\sqrt{2E-4sin^{2}\frac{\theta}{2}}
+\]
+
+נגדיר \LRE{$k^{2}=2/E$} ו\LRE{$\varphi=\frac{\theta}{2}$}:
+\[
+\dot{\varphi}=\frac{1}{2}\sqrt{\frac{4}{k^{2}}-4sin^{2}\varphi}\Rightarrow k\dot{\varphi}=\sqrt{1-k^{2}sin^{2}\varphi}
+\]
+
+\[
+\frac{t-t_{0}}{k}=\int_{0}^{\varphi}\frac{d\varphi'}{\sqrt{1-k^{2}sin^{2}\varphi'}}=F(\varphi,k)
+\]
+
+זהו \uline{האינטגרל האליפטי הלא-שלם מהסוג הראשון}.
+
+הפונקציה ההופכית לו נקראת האמפליטודה של יעקובי:
+\[
+\varphi=am\left(\frac{t-t_{0}}{k},k^{2}\right)
+\]
+
+ולכן
+\[
+\theta=2am\left(\sqrt{\frac{E}{2}}(t-t_{0}),\frac{2}{E}\right)
+\]
+
+\uline{זמן מחזור}: נסמן ב\LRE{$\theta_{M}$} את הזווית המקסימלית
+במסלול, כך ש\LRE{$E=2sin^{2}\frac{\theta_{M}}{2}$}. נבחר \LRE{$t_{0}=0$},
+ואז \LRE{$k=\frac{1}{sin^{2}\frac{\theta_{M}}{2}}$}, ולכן
+
+\[
+\frac{T}{4}=k\int_{0}^{\varphi}\frac{d\varphi}{\sqrt{1-k^{2}sin^{2}\varphi}}=\frac{1}{sin\frac{\theta_{M}}{2}}\int_{0}^{\theta_{m}/2}\frac{1}{\sqrt{1-\frac{sin^{2}\varphi}{sin^{2}\left(\theta/2\right)}}}
+\]
+
+נחליף משתנים כך ש\LRE{$sina=\frac{sin\varphi}{sin(\theta_{m}/2)}$}:
+
+\[
+T=4\int_{0}^{\varphi_{m}}\frac{d\varphi}{sin\frac{\theta_{M}}{2}cos\alpha}=4\int_{0}^{\varphi_{m}}\frac{d\alpha}{\sqrt{1-sin^{2}\varphi_{m}sin^{2}\alpha}}\to T=4F(\frac{\pi}{2},sin\varphi_{m})
+\]
+ ביטוי זה הוא האינטגרל האליפטי השלם מהסוג הראשון.
+
+\subsection{כוח מרכזי}
+
+\subsubsection{חוקי קפלר}
+
+א. כוכבי הלכת נעים במסלולים אליפטיים, והשמש נמצאת באחד ממוקדי האליפסה.
+
+ב. הווקטור מהשמש לכוכב הלכת מכסה שטחים שווים בזמנים שווים.
+
+ג. זמן המחזור פרופורציונלי לציר הראשי בחזקת \LRE{$3/2$}.
+
+\subsubsection{שני גופים עם כוח מרכזי}
+
+למערכת שש דרגות חופש:
+\[
+L=\frac{1}{2}\left(m_{1}\dot{r_{1}}^{2}+m_{2}\dot{r_{2}}^{2}\right)-V(\vec{r_{1}}-\vec{r_{2}})
+\]
+
+נבחר קואורדינטות חדשות, \LRE{$\vec{r}=\vec{r_{1}}-\vec{r_{2}}$} ו\LRE{$R_{cm}$},
+כאשר
+
+\[
+R_{cm}=\frac{m_{1}\vec{r_{1}}+m_{2}\vec{r_{2}}}{m_{1}+m_{2}}
+\]
+
+ונקבל
+\[
+L=\frac{1}{2}(m_{1}+m_{2})\dot{R}_{cm}^{2}+\frac{1}{2}\underbrace{\frac{m_{1}m_{2}}{m_{1}+m_{2}}}_{\mu}\dot{\bar{r}}^{2}-V(\bar{r})
+\]
+
+כך הצטמצמה הבעיה משש דרגות חופש לשלוש. נניח כעת כוח מרכזי, \LRE{$V(\bar{r})=V(|\vec{r}|)$};
+אז קיימת סימטריה לסיבובים \LRE{$\leftarrow$} התנע הזוויתי נשמר:
+\[
+\vec{l}=\vec{r}\times\vec{p}
+\]
+
+נבחר את כיוונו להיות \LRE{$\hat{z}$}. הווקטור \LRE{$\vec{l}$}
+מאונך ל\LRE{$\vec{r},\vec{p}$}, ולכן שניהם נמצאים במישור \LRE{$xy$}
+בכל עת, ונותרנו עם \LRE{$2$} דרגות חופש:
+
+\[
+L=\frac{1}{2}\mu\left(\dot{r}^{2}+r^{2}\dot{\theta}^{2}\right)-V(r)
+\]
+
+הקואורדינטה \LRE{$\theta$} ציקלית \LRE{$\leftarrow$} התנע הצמוד לה שמור:
+\LRE{$P_{\theta}=\mu r^{2}\dot{\theta}$}, וזהו גודל התנע הזוויתי, \LRE{$l_{z}$}.
+קצב כיסוי השטח על ידי הווקטור הוא \LRE{$\vec{r}(\theta)=\frac{1}{2}r^{2}\dot{\theta}$},
+ולכן
+\[
+\frac{1}{2\mu}P_{\theta}=\frac{1}{2}r^{2}\dot{\theta}
+\]
+
+משוואת התנועה הרדיאלית היא:
+\[
+\mu\ddot{r}=\mu r\dot{\theta}^{2}-\frac{dv}{dr}
+\]
+
+קיבלנו בעיה חד-ממדית אפקטיבית, שמשוואת התנועה שלה היא:
+\[
+\text{\fbox{\ensuremath{\mu\ddot{r}=\frac{l^{2}}{\mu r^{2}}-\frac{dv}{dr}}}}
+\]
+
+בעיקרון איננו זקוקים למשוואת התנועה, אך כדאי לראות שהיא תלויה במשתנה
+אחד בלבד. נשתמש בגודל השמור:
+
+\[
+H=P_{\theta}\dot{\theta}+P_{r}\dot{r}-L=\frac{1}{2}\mu\dot{r}^{2}+\frac{l^{2}}{2\mu r^{2}}+V(r)=E
+\]
+
+מכאן
+\[
+\dot{r}=\pm\sqrt{\frac{2}{\mu}\left(E-\frac{l^{2}}{2\mu r^{2}}-V(r)\right)}
+\]
+
+ולכן
+\[
+t-t_{0}=\int_{r_{0}}^{r}\frac{dr}{\sqrt{\frac{2E}{\mu}-\frac{l^{2}}{\mu^{2}r^{2}-\frac{2V'}{\mu}}}}\Rightarrow\theta-\theta_{0}=l\int_{0}^{t}\frac{dt'}{\sqrt{\mu r^{2}(t)}}
+\]
+
+כדי למצוא את המסלול \LRE{$r(\theta)$}, נשתמש בקשר
+\[
+\dot{\theta}=\frac{l}{\mu r^{2}},\hspace{1em}d\theta=\frac{l}{\mu r^{2}}dt
+\]
+
+\[
+\frac{d}{dt}=\frac{l}{\mu r^{2}}\frac{d}{d\theta},\hspace{1em}dt=\frac{dr}{\sqrt{\frac{2E}{\mu}-\frac{l^{2}}{\mu^{2}r^{2}-\frac{2V'}{\mu}}}}
+\]
+
+\[
+d\theta=\frac{l}{\mu r^{2}}\frac{dr}{\sqrt{\frac{2}{\mu}\left(E-V_{eff}\right)}}
+\]
+
+כדי שהמסלול יהיה מחזורי במישור, הוספת \LRE{$2\pi$} ל\LRE{$\theta$}
+צריכה להחזיר אותנו לאותו ערך של \LRE{$r$}. קיימים שני פוטנציאלים
+מיוחדים \LRE{$V(r)$} שעבורם \uline{כל המסלולים} מחזוריים (משפט ברטראן):
+\LRE{$V\propto r^{2}$} (מתנד הרמוני) ו\LRE{$V\propto\frac{1}{r}$} (קפלר).
+
+נעבור כעת לבעיית קפלר. ידוע כי \LRE{$V=\frac{Gm_{1}m_{2}}{r}\hat{r}$},
+ונאחד את \LRE{$Gm_{1}m_{2}$} לקבוע יחיד. נסמן ב\LRE{$\rho$}
+את המרחק שבו \LRE{$V_{eff}$} מינימלי:
+\[
+\frac{d}{dr}(\frac{l^{2}}{2\mu r^{2}}-\frac{k}{r})=0\Rightarrow\rho=r_{min}=\frac{l^{2}}{k\mu}
+\]
+
+בסימונים אלה האינטגרל הוא
+\[
+\theta-\theta_{0}=\int_{\mu_{0}=\frac{1}{r_{0}}}^{\mu=\frac{1}{r}}\frac{d\mu}{\sqrt{\frac{2\mu E}{l^{2}}+\frac{2\mu k}{l^{2}}\mu-\mu^{2}}}=-\int_{\mu_{0}}^{\mu}\frac{d\mu}{\sqrt{\frac{2\mu E}{l^{2}}+\frac{2\mu k}{l^{2}}\mu-\mu^{2}}}
+\]
+
+נשתמש בתוצאה הידועה:
+\[
+\int\frac{dx}{\sqrt{\alpha x^{2}+\beta x+\gamma}}=-\frac{1}{\sqrt{-\alpha}}arcos\left(-\frac{\beta+2\alpha x}{\sqrt{\beta^{2}-4\alpha\gamma}}\right)
+\]
+
+במקרה שלנו \LRE{$\alpha=-1$}, \LRE{$\beta=\frac{2}{\rho}$}
+ו\LRE{$\gamma=\frac{2E}{k\rho}$}, ולכן
+\[
+\theta-\theta_{0}=\theta_{1}-arcos\left(-\frac{\frac{2}{\rho}-2\mu}{\sqrt{(\frac{2}{\rho})^{2}-8\frac{E}{k\rho}}}\right)
+\]
+
+\[
+cos(\theta-\theta_{0}-\theta_{1})=\frac{\frac{2}{\rho}-2\mu}{\sqrt{(\frac{2}{\rho})^{2}-8\frac{E}{k\rho}}}=\frac{\mu\rho-1}{\sqrt{1+\frac{2E\rho}{k}}}
+\]
+
+נגדיר \LRE{$E_{0}=\frac{k}{2\rho}$} ו\LRE{$\epsilon=\sqrt{1+\frac{E}{E_{0}}}=\sqrt{1+\frac{2E\rho}{k}}$}, ונקבל
+\[
+\frac{\rho}{r}=1+\epsilon cos(\theta-\theta')
+\]
+
+נבחר את ציר \LRE{$x$} כך ש\LRE{$\theta'=0$}, ואז
+\[
+\rho=r(1+\epsilon cos\theta)
+\]
+
+משוואה זו מתארת חתכי חרוט: עבור \LRE{$\epsilon>1$} נקבל היפרבולה,
+עבור \LRE{$\epsilon=1$} פרבולה, עבור \LRE{$0<\epsilon<1$} אליפסה,
+ועבור \LRE{$\epsilon=0$} מעגל.
+
+\uline{זמן מחזור}: לפי החוק השני, בזמן \LRE{$t$} מכוסה שטח \LRE{$\frac{l}{2\mu}t$},
+ולכן במחזור שלם \LRE{$\frac{l}{2\mu}T=\pi ab\to T=\frac{2\mu\pi ab}{l}$}.
+
+\uline{מסלולים בקואורדינטות קרטזיות}:
+\[
+\rho=r+\epsilon rcos\theta=\sqrt{x^{2}+y^{2}}+\epsilon x
+\]
+
+\[
+\rho^{2}-2\rho\epsilon x+\epsilon^{2}x^{2}=x^{2}+y^{2}
+\]
+
+\[
+\left(1-\epsilon^{2}\right)\left(x+\frac{\epsilon\rho}{1-\epsilon^{2}}\right)^{2}+y^{2}=\frac{\rho^{2}}{1-\epsilon^{2}}
+\]
+
+כאן מתקבלת פרבולה עם \LRE{$b=\sqrt{la}$}, ולכן
+\[
+T=\frac{2\mu\pi}{l}\sqrt{l}a^{3/2}=2\pi\sqrt{\frac{\mu}{Gm_{1}m_{2}}}a^{3/2}=\frac{1}{\sqrt{G(M_{sun}+m_{planet})}}\approx\frac{1}{GM_{sun}}
+\]
+
+\subsection{פיזור}
+
+נעבוד במערכת מרכז המסה: חלקיק אפקטיבי בעל מסה מצומצמת \LRE{$\mu$}
+מתפזר מפוטנציאל מרכזי \LRE{$V(r)$}. הקרן הפוגעת מאופיינת על ידי
+עוצמתה, או צפיפות השטף: מספר החלקיקים הנכנסים ליחידת שטח ליחידת זמן.
+
+\textbf{חתך הפעולה הדיפרנציאלי} עבור כיוון מרחבי \LRE{$\Omega$} כלשהו
+מוגדר כך:
+\[
+\sigma(\Omega)=\frac{\text{Number of particles}}{\text{density}\cdot d\Omega}
+\]
+
+כאשר \LRE{$V$} סימטרי כדורית, כלומר תלוי רק ב\LRE{$\left|r\right|$},
+\LRE{$\sigma$} תלוי רק ב\LRE{$\theta$}, ואז
+\[
+d\Omega=sin\theta d\theta d\varphi\to2\pi sin\theta d\theta
+\]
+
+במקרה כזה נכתוב \LRE{$\sigma(\theta)$}, כאשר \LRE{$\theta$} היא זווית
+הפיזור, כמתואר באיור:
+
+\LRE{\includegraphics[scale=0.5]{pasted9}}
+
+כל מסלול כניסה, המאופיין על ידי אנרגיה ותנע זוויתי, מתפזר לזווית
+\LRE{$\theta$} אחת ויחידה. במקום התנע הזוויתי מגדירים את פרמטר הפגיעה
+\LRE{$s$}, שהוא מרחק המסלול הפוגע מהראשית:
+\[
+l=mv_{0}s=s\sqrt{2mE}=\left|\vec{r}\times\vec{p}\right|
+\]
+
+נניח לשם פשטות שלכל \LRE{$\theta$} מתאים ערך יחיד של \LRE{$s$}.
+אם \LRE{$\theta(s)$} ידועה, מספר החלקיקים המגיעים לתחום \LRE{$\left(\theta,\theta+d\theta\right)$}
+שווה למספר החלקיקים הנכנסים עם פרמטר פגיעה בתחום \LRE{$\left(s,s+ds\right)$},
+כלומר \LRE{$2\pi s\left|ds\right|\cdot I$} (כאשר \LRE{$I$} היא העוצמה,
+או צפיפות השטף). לכן
+\[
+\sigma(\theta)=\frac{2\pi s\left|ds\right|I}{2\pi sin\theta d\theta I}=\text{\fbox{\ensuremath{\frac{s}{sin\theta}\left|\frac{ds}{d\theta}\right|}}}
+\]
+
+נותר לחשב את \LRE{$\theta(s,E)$}. נזכיר את הפתרון הכללי עבור כוח מרכזי:
+\[
+\varphi(r)-\varphi_{0}=\int_{1/r_{0}}^{1/r}\frac{du}{\sqrt{\frac{2\mu E}{l^{2}}-\frac{2mV}{l^{2}}-u^{2}}}
+\]
+
+\LRE{\includegraphics{pasted11}}
+
+\[
+\varphi=\int_{0}^{1/r_{m}}\frac{du}{\sqrt{\frac{2\mu E}{l^{2}}-\frac{2mV}{l^{2}}-u^{2}}}
+\]
+
+כאשר \LRE{$r_{m}$} הוא המרחק הקטן ביותר של המסלול מהראשית. נציב \LRE{$l^{2}=s^{2}2\mu E$}:
+\[
+\varphi=\int_{0}^{\mu_{m}}\frac{Sdu}{\sqrt{1-\frac{V(u)}{E}-s^{2}u^{2}}}
+\]
+
+נחשב כעת את פיזור קפלר: פיזור של חלקיק בעל מטען \LRE{$+ze$} ממטרה
+בעלת מטען \LRE{$+z'e$}. במקרה זה המסלול ידוע:
+\[
+\epsilon=\sqrt{1+\frac{2El^{2}}{\mu\left(zz'e^{2}\right)^{2}}}=\sqrt{1+\left(\frac{2Es}{zz'e^{2}}\right)^{2}}
+\]
+
+\[
+\rho=\frac{l^{2}}{\mu zz'e^{2}}
+\]
+
+משוואת המסלול היא \LRE{$\rho=r(\epsilon cos\varphi-1)$} (סימן המינוס
+נובע מכך שסימן הפוטנציאל האלקטרוסטטי כאן הפוך), ומכאן \LRE{$r_{min}=\frac{\rho}{\epsilon-1}$}.
+בגבול \LRE{$r\to\infty$} מתקבל
+
+\[
+cos\varphi=\frac{1}{\epsilon}
+\]
+
+ולכן
+\[
+sin\frac{\theta}{2}=sin\left(\frac{\pi}{2}-\varphi\right)=cos\varphi=\frac{1}{\epsilon}
+\]
+
+\[
+cot^{2}\frac{\theta}{2}=\frac{1}{sin^{2}\frac{\theta}{2}}-1=\left(\frac{2Es}{zz'e^{2}}\right)^{2}\Rightarrow\text{\fbox{\ensuremath{s=\frac{zz'e^{2}}{2E}cot\frac{\theta}{2}}}}
+\]
+
+\[
+\left|\frac{ds}{d\theta}\right|=\frac{zz'e^{2}}{2E}\cdot\frac{1}{2sin^{2}\frac{\theta}{2}}
+\]
+
+\[
+\sigma(\theta)=\frac{s}{sin\theta}\left|\frac{ds}{d\theta}\right|=\left(\frac{zz'e^{2}}{2E}\right)^{2}\frac{cot\frac{\theta}{2}}{2sin\theta sin^{2}\frac{\theta}{2}}
+\]
+
+וקיבלנו את נוסחת רתרפורד:
+\[
+\text{\fbox{\ensuremath{\sigma(\theta)=\frac{1}{4}\left(\frac{zz'e^{2}}{2E}\right)^{2}\frac{1}{sin^{4}\frac{\theta}{2}}}}}
+\]
+
+\section{מכניקה המילטוניאנית}
+
+בקורס זה לא נגיע ליתרונות של הגישה ההמילטוניאנית, אך חשוב לדעת שהיא
+יעילה מאוד בתורת ההפרעות ובחקר דינמיקה לא-לינארית וכאוס, נמצאת בשימוש
+רב במכניקה סטטיסטית, ומהווה את התשתית למעבר למכניקה קוונטית ולתורת
+השדות באמצעות קוונטיזציה קנונית (קיימת גם גישה אחרת, דרך הפעולה
+הלגרנז'יאנית, אך היא חורגת מהיקף התואר הראשון). מהלגרנז'יאן מתקבלות
+משוואות דיפרנציאליות מסדר שני, ואילו מההמילטוניאן מתקבלות משוואות
+מסדר ראשון במספר כפול של משתנים.
+
+\subsection{טרנספורמציית לז'נדר}
+
+נתונה פונקציה \LRE{$f(x)$}; המידע המקודד בה הוא ערכה של \LRE{$f$}
+לכל \LRE{$x$}. נניח כעת שברצוננו לבטא את אותו מידע באמצעות המשתנה
+\LRE{$y=\frac{df}{dx}=f'(x)$}, כלומר נחפש פונקציה \LRE{$h(y)$} המכילה
+את אותו מידע. אפשר לנסות החלפת משתנים פשוטה, \LRE{$h(y)=f(x(y))$},
+אך זה אינו עובד: הפונקציות \LRE{$f(x)$} ו\LRE{$f(x+c)$} זהות עד
+כדי הזזה, ולכן גם נגזרותיהן זהות עד כדי הזזה, ושתיהן יועתקו לאותה
+\LRE{$h$}. לדוגמה, עבור \LRE{$f_{1}=x^{2},f_{2}=\left(x+c\right)^{2}$}:\LRE{
+\begin{align*}
+\frac{df_{1}}{dx}=2x\hspace{1em}\hspace{1em}\hspace{1em} & \frac{df_{2}}{dx}=2(x+c)\\
+x_{1}(y)=\frac{y}{2}\hspace{1em}\hspace{1em}\hspace{1em} & x_{2}=\frac{y}{2}-c\\
+h_{1}(y)=\left(\frac{y}{2}\right)^{2}\hspace{1em}\hspace{1em}\hspace{1em} & h(y)=\left(\frac{y}{2}\right)^{2}
+\end{align*}
+}
+
+\textbf{\uline{הפתרון}}: לכל ערך של הנגזרת, \LRE{$h$} תיתן את נקודת
+החיתוך של המשיק ל-\LRE{$f$} עם ציר \LRE{$y$}. מקובל להגדיר את \LRE{$z_{0}$}
+כחיובי מתחת לציר \LRE{$x$}:
+\[
+h(f'(x_{0}))=z_{0}
+\]
+
+\LRE{\includegraphics[scale=0.6]{pasted12}}
+
+משוואת המשיק דרך \LRE{$x_{0}$} היא \LRE{$g(x)=f'(x_{0})x-z_{0}$}.
+מכיוון ש\LRE{$g(x_{0})=f(x_{0})=f'(x_{0})x_{0}-z_{0}$}, נקבל \LRE{$z_{0}=h(f'(x_{0}))=f'(x_{0})x_{0}-f(x_{0})$},
+ולכן:
+\[
+\text{\fbox{\ensuremath{h(y)=xf'(x)-f(x)}}}
+\]
+
+\uline{טענה:} \LRE{$\mathcal{L}^{-1}(\mathcal{L}f)=f$} (כלומר,
+לא אובד מידע בטרנספורמציה). ההוכחה מושארת כתרגיל. \uline{לדוגמה},
+עבור \LRE{$f=x^{3}$} מתקיים \LRE{$y=f'=3x^{2}$}, ולכן
+\[
+h=xf'-f=2x^{3}=2\left(\frac{y}{3}\right)^{3/2}=\frac{2y^{3/2}}{3\sqrt{3}}
+\]
+
+נבצע את הטרנספורמציה ההפוכה:
+\[
+z=\frac{dh}{dy}=\frac{2}{3\sqrt{3}}\frac{3}{2}y^{\frac{1}{2}}=\sqrt{\frac{y}{3}}
+\]
+
+ונקבל בחזרה את הפונקציה המקורית:
+\[
+g(z)=y\frac{dh}{dy}-h=3z^{2}z-\frac{2}{3\sqrt{3}}\left(3z^{2}\right)^{3/2}=z^{3}
+\]
+
+\subsubsection{הכללה ראשונה}
+
+נניח ש\LRE{$f$} תלויה במשתנים נוספים (“משתנים פסיביים“):
+\[
+A(x,y)\to B(x,y)=y\underbrace{\frac{\partial A}{\partial y}}_{z}-A
+\]
+
+\[
+dB=ydz+zdy-dA=ydz+\cancel{zdy}-\frac{\partial A}{\partial x}dx-\cancel{\frac{\partial A}{\partial y}dy}
+\]
+
+ולכן
+\[
+\frac{\partial B}{\partial x}=-\frac{\partial A}{\partial x}
+\]
+
+{*} בתרמודינמיקה ראינו את \LRE{$u(S,V)$}; מאחר שהאנטרופיה אינה גודל
+מדיד, ביצענו את הטרנספורמציה \LRE{$u(S,V)\to F=u-S\frac{u}{\partial S}=U-ST$}.
+
+\subsubsection{הכללה שנייה}
+
+טרנספורמציה במספר משתנים אקטיביים:
+\[
+A\left(x_{1},...,x_{n};y_{1},...,y_{n}\right)\to B=\sum_{k=1}^{n}y_{k}z_{k}-A
+\]
+
+כאשר \LRE{$z_{k}=\frac{\partial A}{\partial y_{k}}$}. גם כאן הפונקציה
+החדשה \LRE{$B$} תלויה ב\LRE{$x,z$} כמשתנים בלתי תלויים. המשתנים
+הישנים נתונים על ידי \LRE{$y_{k}=\frac{\partial B}{\partial z_{k}}$},
+ומתקיים \LRE{$\frac{\partial B}{\partial x_{i}}=-\frac{\partial A}{\partial x_{i}}$}.
+הפונקציה \LRE{$A$} קמורה ביחס לכל המשתנים האקטיביים.
+
+\subsection{המילטוניאן}
+
+כעת נפעיל את הטרנספורמציה כדי להיפטר מ\LRE{$\dot{\vec{q}}$} ולהחליפם
+ב\LRE{$P=\frac{\partial\mathcal{L}}{\partial\dot{q}}$}:
+\[
+\mathcal{L}(q,\dot{q})\to\mathcal{H}(q,p)
+\]
+
+\[
+\mathcal{H}=\left(\sum_{k=1}^{n}\dot{q}_{k}p_{k}\right)-\mathcal{L}=\mathcal{H}(q,p)
+\]
+
+נבחן את הנגזרות החלקיות:
+\[
+\frac{\partial H}{Pq_{i}}=-\frac{\partial\mathcal{L}}{\partial q_{i}}=-\frac{d}{dt}\frac{\partial}{\partial\dot{q}_{i}}
+\]
+
+\[
+\text{\fbox{\ensuremath{\frac{\partial\mathcal{H}}{\partial t}=-\frac{\partial\mathcal{L}}{\partial t}}}\hspace{1em}\fbox{\ensuremath{\frac{d\mathcal{H}}{dt}=-\frac{\partial\mathcal{L}}{\partial t}}}}
+\]
+
+ומשוואות המילטון:
+\[
+\text{\fbox{\ensuremath{\frac{\partial\mathcal{H}}{\partial p_{i}}=\dot{q}_{i}}}\ensuremath{\hspace{1em}\text{\fbox{\ensuremath{\frac{\partial\mathcal{H}}{\partial q_{i}}=-\dot{p}_{i}}}}}}
+\]
+
+\uline{דוגמה:} מתנד הרמוני.
+\[
+L=\frac{1}{2}m\dot{x}^{2}-\frac{1}{2}kx^{2}\to P=\frac{\partial L}{\partial\dot{x}}=m\dot{x}
+\]
+
+ההמילטוניאן הוא
+\[
+{\cal H}=\dot{x}p-L=\frac{p}{m}p-\frac{1}{2}m\left(\frac{p}{m}\right)^{2}+\frac{1}{2}kx^{2}=\frac{p^{2}}{2m}+\frac{1}{2}kx^{2}
+\]
+
+ומשוואות המילטון נותנות
+\[
+\dot{x}=\frac{p}{m}\hspace{1em}-kx
+\]
+
+\uline{דוגמה:} מטוטלת כדורית.
+\[
+L=\frac{1}{2}mR^{2}\left(\dot{\theta}^{2}+sin^{2}\theta\dot{\varphi}^{2}\right)-mgR\left(1-cos\theta\right)
+\]
+
+\[
+P_{\theta}=\frac{\partial L}{\partial\dot{\theta}}=mR^{2}\dot{\theta}\hspace{1em}P_{\varphi}=\frac{\partial L}{\partial\dot{\varphi}}=mR^{2}sin\theta\dot{\varphi}
+\]
+
+\[
+{\cal H}=\frac{P_{\theta}^{2}}{2mR^{2}}+\frac{P_{\varphi}^{2}}{2mR^{2}sin\theta}-mgcos\theta
+\]
+
+התנע \LRE{$P_{\varphi}$} הוא קבוע תנועה, וממשוואות המילטון:\LRE{
+\begin{align*}
+\ensuremath{\dot{\varphi}} & =\frac{P_{\varphi}}{mR^{2}sin^{2}\theta}\\
+\dot{\theta} & =\frac{P_{\theta}}{mR^{2}}\\
+\dot{P}_{\theta} & =\frac{P_{\varphi}^{2}cos\theta}{mR^{2}sin^{2}\theta}-mgRsin\theta\\
+\dot{P}_{\varphi} & =0
+\end{align*}
+}
+
+\subsection{משפט ליוביל}
+
+נתונה פונקציית התפלגות \LRE{$\rho(q,p)$} על מרחב הפאזה, המתארת צבר
+של מערכות. מספר המערכות נשמר (הדינמיקה ההמילטוניאנית אינה מאפשרת
+יצירה\LRE{$/$}הריסה של מערכות) \LRE{$\Leftarrow$} משוואת הרציפות:
+\[
+\frac{\partial\rho}{\partial t}+\nabla\cdot j=0\hspace{1em}\vec{j}=\rho\vec{v}
+\]
+
+כאשר \LRE{$\vec{v}=\left(\dot{q},\dot{p}\right)$}.
+\[
+\nabla\cdot j=\nabla\left(\rho v\right)=....=\frac{\partial\rho}{\partial q}\dot{q}+\frac{\partial\rho}{\partial p}\dot{p}
+\]
+
+נציב במשוואת הרציפות:
+\[
+\frac{\partial\rho}{\partial t}+\frac{\partial\rho}{\partial q}\dot{q}+\frac{\partial\rho}{\partial p}\dot{p}=0
+\]
+
+כלומר
+\[
+\text{\fbox{\ensuremath{\frac{d\rho}{dt}=0}}}
+\]
+
+{*} \textbf{תוצאה זו נכונה רק עבור מערכות המילטוניאניות}: במערכת
+עם חיכוך, האזור במרחב הפאזה אכן יכול להתכווץ.
+
+\subsection{עקרון הווריאציה במערכת המילטוניאנית}
+
+\LRE{
+\begin{align*}
+\delta s & =0=\delta\int Ldt\\
+L & =\sum_{k}P_{k}\dot{q}_{k}-{\cal H}\\
+\delta L & =\sum p_{k}\delta\dot{q}_{k}+\dot{q}_{k}\delta p_{k}-\frac{\partial{\cal H}}{\partial q_{k}}\delta q_{k}-\frac{\partial{\cal H}}{\partial p_{k}}\delta p_{k}
+\end{align*}
+}
+
+נבצע אינטגרציה בחלקים באיבר הראשון:
+
+\[
+\int p_{k}\delta\dot{q}_{k}dt=\cancel{p_{k}\delta q_{k}}-\int\dot{p}_{k}\delta q_{k}dt
+\]
+
+ולכן
+\[
+\delta s=\int dt\left[-\underbrace{\left(\dot{p}_{k}+\frac{\partial H}{\partial q_{k}}\right)}_{=0}\delta q_{k}+\underbrace{\left(\dot{q}_{k}-\frac{\partial{\cal H}}{\partial p_{k}}\right)}_{=0}\delta p_{k}\right]=_{!}0
+\]
+
+כלומר, קיבלנו את משוואות המילטון מעקרון הפעולה המינימלית בלבד. לשם
+כך הנחנו ש\LRE{$\delta q_{k}$} מתאפס בקצוות, אך בניתוח מעמיק יותר
+מתברר שהתוצאה מתקבלת גם ללא הנחה זו.
+
+\subsection{טרנספורמציה קנונית}
+
+במכניקה הלגרנז'יאנית הקואורדינטה היא \LRE{$q$}, והטרנס\LRE{$'$} היא
+\LRE{$\vec{Q}=\vec{Q}(\vec{q},t)$} (טרנספורמציית ”נקודה“). כעת הקואורדינטות
+הן \LRE{$\vec{q},\vec{p}$}, והטרנספורמציה היא \LRE{$Q=Q(q,p,t)$},
+\LRE{$P=P(q,p,t)$} (טרנספורמציית ”מגע“). \uline{טרנספורמציה
+קנונית} היא טרנספורמציית מגע המשמרת את מבנה משוואות המילטון לכל
+מערכת דינמית. כלומר, ניתן למצוא המילטוניאן חדש \LRE{$\vec{H}$} שביחס
+אליו מתקיימות משוואות המילטון:
+\[
+\dot{Q}=\frac{\partial\vec{H}}{\partial P}\hspace{1em}\dot{P}=\frac{\partial\vec{H}}{\partial Q}
+\]
+
+\subsubsection{פונקציה יוצרת}
+
+משוואות התנועה נובעות מעקרון המילטון (\LRE{$\delta s=0$}):
+\[
+\delta\int\left(\sum p_{i}\dot{q_{i}}-H\right)dt=0
+\]
+
+ובאופן דומה, בקואורדינטות החדשות:
+\[
+\delta\int\left(\sum P_{i}\dot{Q}_{i}-H'\right)dt=0
+\]
+
+כבר ראינו שאם ההפרש בין שני האינטגרנדים הוא נגזרת שלמה לפי הזמן,
+שתי הדרישות שקולות. לפיכך נדרוש:
+\[
+\text{\fbox{\ensuremath{\sum p_{i}\dot{q_{i}}-H=\sum P_{i}\dot{Q}_{i}-H'+\frac{dF}{dt}}}}
+\]
+
+באופן כללי \LRE{$F(q,p,Q,P,t)$}, אך למעשה משתמשים באחת מארבע אפשרויות:
+\LRE{$F_{1}(q,Q,t),F_{2}\left(q,P,t\right),F_{3}\left(Q,p,t\right),F_{4}\left(p,P,t\right)$}.
+עבור \LRE{$F_{1}$}:
+\[
+\frac{dF_{1}}{dt}=\frac{\partial F_{1}}{\partial q}\dot{q}+\frac{\partial F_{1}}{\partial Q}\dot{Q}+\frac{\partial F_{1}}{\partial t}
+\]
+
+נדרוש:
+\[
+p\dot{q}-\vec{H}=P\dot{Q}-\vec{H}'+\frac{\partial F_{1}}{\partial q}\dot{q}+\frac{\partial F_{1}}{\partial Q}\dot{Q}+\frac{\partial F_{1}}{\partial t}
+\]
+
+ומהשוואת המקדמים:
+\[
+\text{\fbox{\ensuremath{p=\frac{\partial F_{1}}{\partial q}\hspace{1em}H'=H+\frac{\partial F_{1}}{\partial t}\hspace{1em}P=-\frac{\partial F_{1}}{\partial Q}}}}
+\]
+
+\uline{דוגמה:} עבור \LRE{$F_{1}=qQ$} נקבל \LRE{$p=Q$}, \LRE{$P=-q$}
+ו\LRE{$H'=H$}.
+
+\uline{דוגמה:} עבור מתנד הרמוני, \LRE{${\cal H}=\frac{p^{2}}{2m}+\frac{1}{2}m\omega^{2}q^{2}$},
+נחפש טרנספורמציה מהצורה \LRE{$P=f(P)cosQ$}, \LRE{$q=f(P)sinQ/(\omega m)$}:
+\[
+\frac{p}{q}=m\omega cot(Q)\hspace{1em}p=m\omega qcot(Q)=\frac{PF_{1}}{\partial q}
+\]
+
+ולכן
+\[
+F_{1}=\frac{1}{2}m\omega q^{2}cot(Q)
+\]
+
+ומכאן
+\[
+P=-\frac{\partial F_{1}}{PQ}=\frac{1}{2}\frac{m\omega q^{2}}{sin^{2}Q}
+\]
+
+\LRE{
+\begin{align*}
+\Rightarrow & q=\sqrt{\frac{2P}{m\omega}}sinQ\\
+ & p=\sqrt{2Pm\omega}cosQ
+\end{align*}
+}
+
+נציב בהמילטוניאן:
+\[
+{\cal H}'={\cal H}=\frac{1}{2m}p^{2}+\frac{1}{2}m\omega^{2}q^{2}=\frac{1}{2m}2m\omega Pcos^{2}Q+\frac{1}{2}m\omega^{2}\frac{2P}{m\omega}sin^{2}Q=\omega P
+\]
+
+ולכן ממשוואות המילטון נקבל ישירות \LRE{$Q=\omega t+Q_{0}$}, \LRE{$P=P_{0}$}.
+
+שימוש ב\LRE{$F_{1}$} גורר ש\LRE{$P=\frac{-\partial F_{1}(q,Q)}{\partial Q}$},
+ולכן \LRE{$P$} אינו תלוי ב\LRE{$p$} (ישירות, אלא רק דרך \LRE{$Q$}).
+ל-\LRE{$F_{1}$} שני משתנים, ושני המשתנים האחרים חסרים ומוגדרים דרך
+נגזרות. טרנספורמציית לז'נדר מייצרת את הפונ\LRE{$'$} החדשות. נבצע
+טרנספורמציית לז'נדר מ-\LRE{$Q$} ל-\LRE{$P$}:
+\[
+F_{2}=F_{1}-Q\frac{\partial F_{1}}{\partial Q}=F_{1}+QP
+\]
+
+עבור \LRE{$F_{2}(q,Q,t)$} נקבל:
+
+\[
+\underbrace{Q=\frac{\partial F_{2}}{\partial P}}_{\text{properties of legendre}}\hspace{1em}\underbrace{P=\frac{\partial F_{2}}{\partial q}}_{\text{Passive variable of legendre}}
+\]
+
+טרנספורמציה \LRE{$\leftarrow q$}\LRE{$p$} נותנת את \LRE{$F_{3}$}:
+\[
+q=-\frac{\partial F_{3}}{\partial p}\hspace{1em}P=-\frac{\partial F_{3}}{\partial Q}
+\]
+
+טרנספורמציה על שני הזוגות \LRE{$p\leftarrow q$}, \LRE{$P\leftarrow Q$}
+נותנת את \LRE{$F_{4}$}:
+\[
+q=-\frac{\partial F_{4}}{\partial p}\hspace{1em}Q=\frac{\partial F_{4}}{\partial P}
+\]
+
+\subsection{סוגרי פואסון}
+
+יהי \LRE{$F$} גודל פיזיקלי (המוגדר באופן ”אובייקטיבי“, בלתי תלוי
+במערכת הקואורדינטות). בקואורדינטות \LRE{$q,p$} נכתוב \LRE{$F(q,p)$},
+ואז
+\[
+\frac{d}{dt}F=\sum\left(\frac{\partial F}{\partial q_{i}}\dot{q_{i}}+\frac{\partial F}{\partial p_{i}}\dot{p}_{i}\right)+\frac{\partial F}{\partial t}=\sum\left(\frac{\partial F}{\partial q_{i}}\frac{\partial H}{\partial p_{i}}-\frac{\partial F}{\partial p_{i}}\frac{\partial H}{\partial q_{i}}\right)+\frac{\partial F}{\partial t}
+\]
+
+לכל שתי פונקציות \LRE{$g(q,p,t)$}, \LRE{$f(q,p,t)$} נגדיר את סוגרי
+פואסון:
+\[
+\text{\fbox{\ensuremath{\left[f,g\right]=\sum\left(\frac{\partial f}{\partial q_{i}}\frac{\partial g}{\partial p_{i}}-\frac{\partial f}{\partial p_{i}}\frac{\partial g}{\partial q_{i}}\right)}}}
+\]
+
+ולכן:
+
+\[
+\frac{dF}{dt}=\left[F,H\right]+\frac{\partial F}{\partial t}
+\]
+
+לא נוכיח זאת, אך סוגרי פואסון אינווריאנטיים: בהינתן קואורדינטות קנוניות
+\LRE{$q,p$} וקואורדינטות קנוניות \LRE{$Q,P$}, מתקיים
+\[
+\left[f,g\right]_{qp}=\left[f,g\right]_{QP}
+\]
+
+בפרט, עבור הקואורדינטות עצמן:
+\[
+\left[q_{i},q_{i}\right]=\sum_{k}\left(\frac{\partial q_{i}}{\partial q_{k}}\frac{\partial q_{j}}{\partial q_{k}}-\frac{\partial q_{i}}{\partial q_{k}}\frac{\partial q_{j}}{\partial q_{k}}\right)=0=\left[p_{i},p_{j}\right]
+\]
+
+\[
+\left[q_{i},p_{j}\right]=\delta_{ij}
+\]
+
+קיום תנאים אלה הכרחי לכך ש\LRE{$Q,P$} יהיו קואורדינטות קנוניות, ומסתבר
+שהתנאי האחרון הוא גם תנאי מספיק. לדוגמה, את המתנד ההרמוני פתרנו באמצעות
+הטרנספורמציה
+\[
+q=\sqrt{\frac{2P}{m\omega}}sinQ\hspace{1em}p=\sqrt{2m\omega P}cosQ
+\]
+
+ואכן
+\[
+\left[q,p\right]=\frac{\partial q}{\partial Q}\frac{\partial p}{\partial P}-\frac{\partial q}{\partial P}\frac{\partial p}{\partial Q}=1
+\]
+
+יש לבדוק גם ש\LRE{$\left[q,q\right]=\left[p,p\right]=0$}, אך במקרה
+זה הדבר מיידי.
+
+\subsubsection{תכונות אלגבריות}
+
+א. אנטי-סימטריות: \LRE{$\left[f,g\right]=-\left[g,f\right]$}.
+
+ב. לינאריות: \LRE{$\left[aF+bG,k\right]=a\left[F,k\right]+b\left[G,k\right]$}.
+
+ג. סוגרי פואסון של מכפלה: \LRE{$\left[FG,K\right]=\left[F,K\right]G+F\left[G,K\right]$}.
+
+ד. זהות יעקובי: \LRE{$\left[F,\left[G,K\right]\right]+\left[G,\left[K,F\right]\right]+\left[K,\left[F,G\right]\right]$}.
+
+ה. הפעולה אינה אסוציאטיבית: \LRE{$\left(f*g\right)*k=f*\left(g*k\right)$}.
+
+נשים לב שזוהי פעולה לא-אסוציאטיבית, בניגוד לרוב הפעולות שפגשנו עד
+כה.
+
+\subsubsection{תלות בזמן}
+
+\[
+\frac{d}{dt}\left[F,G\right]=\left[\left[F,G\right],H\right]+\frac{\partial}{\partial t}\left[F,G\right]
+\]
+
+נבחן את האיבר הראשון:
+
+\LRE{
+\begin{align*}
+\left[\left[F,G\right],H\right] & =-\left[\left[G,H\right],F\right]-\left[\left[H,F\right],G\right]=\\
+ & =\left[F,\left[G,H\right]\right]+\left[\left[F,H\right],G\right]=\\
+ & =\left[F,\frac{dG}{dt}-\frac{\partial G}{\partial t}\right]+\left[\frac{dF}{dt}-\frac{\partial F}{\partial t},G\right]=\\
+ & =\left[F,\frac{dG}{dt}\right]+\left[\frac{dF}{dt},G\right]-\left[F,\frac{\partial G}{\partial t}\right]-\left[\frac{\partial F}{\partial t},G\right]=
+\end{align*}
+}
+
+ואת האיבר השני:
+\[
+\frac{\partial}{\partial t}\left[F,G\right]=\left[\frac{\partial F}{\partial t},G\right]+\left[F,\frac{\partial G}{\partial t}\right]
+\]
+
+בסך הכול:
+\[
+\text{\fbox{\ensuremath{\frac{d}{dt}\left[F,G\right]=\left[\frac{dF}{dt},G\right]+\left[F,\frac{dG}{dt}\right]}}}
+\]
+
+לדוגמה, אם \LRE{$F,G$} קבועי תנועה \LRE{$\leftarrow$} גם \LRE{$\left[F,G\right]$}
+קבוע תנועה.
+
+\subsubsection{פתרון בטור חזקות}
+
+עבור \LRE{$F$} שאינה תלויה במפורש בזמן:
+\[
+\frac{dF}{dt}=\left[F,H\right]\hspace{1em}\frac{d^{2}F}{dt^{2}}=\left[\left[F,H\right],H\right]\hspace{1em}\frac{d^{3}F}{dt^{2}}=\left[\left[\left[F,H\right],H\right],H\right]
+\]
+
+על פי טור טיילור:
+\[
+F(t)=F(0)+t\left[F,H\right]+\frac{t^{2}}{2}\left[\left[F,H\right],H\right]+.....
+\]
+
+\textbf{בכך קיבלנו, באופן עקרוני, פתרון לכל בעיה מכנית.}
+
+\uline{דוגמה:} גוף בשדה כבידה, \LRE{${\cal H}=\frac{P^{2}}{2m}+mgz$},
+עם \LRE{$F=z$}:
+\[
+\left[F,{\cal H}\right]=\frac{P}{m}
+\]
+
+\[
+\left[\left[F,{\cal H}\right],{\cal H}\right]=-g
+\]
+
+ולכן 
+\[
+z(t)=z(0)+\frac{P(0)}{m}t-\frac{1}{2}t^{2}g
+\]
+
+\uline{דוגמה 2:} מתנד הרמוני, \LRE{${\cal H}=\frac{1}{2}\left(p^{2}+q^{2}\right)$},
+עם \LRE{$F=q$}:
+\[
+\left[q,{\cal H}\right]=P
+\]
+
+\[
+\left[\left[q,{\cal H}\right],{\cal H}\right]=\left[P,{\cal H}\right]=-q
+\]
+
+\[
+\left[\left[\left[q,{\cal H}\right],{\cal H}\right],{\cal H}\right]=-P
+\]
+
+\[
+...
+\]
+
+קיבלנו מחזוריות באורך 4, ולכן
+\[
+q(t)=q(0)\left(1-\frac{t^{2}}{2}+\frac{t^{4}}{4!}-\frac{t^{6}}{6!}+...\right)+P(0)\left(t-\frac{t^{3}}{3!}+\frac{t^{5}}{5!}+...\right)=q_{0}cos\theta+p_{0}sin\theta
+\]
+
+\subsection{משתני פעולה-זווית}
+
+ראינו שעבור מתנד הרמוני, בחירה נבונה של הקואורדינטות נותנת \LRE{${\cal H}=\omega P$}.
+האם ניתן למצוא עבור כל מערכת קואורדינטות שבהן \LRE{${\cal H}={\cal H}(P_{1},P_{2},...P_{n})$}?
+כאשר הדבר אפשרי, נקרא למשתנים \LRE{$P_{i}$} משתני פעולה, ולמשתנים
+הצמודים להם משתני זווית. במסגרת קורס זה נדון רק בבעיות חד-ממדיות
+מחזוריות.
+
+\uline{מחזוריות}: המסלול במישור \LRE{$q,p$} סגור, כלומר חוזר
+לעצמו לאחר זמן \LRE{$T$}, ו\LRE{$P$} היא פונקציה מחזורית של \LRE{$q$}.
+
+נחפש פונקציה יוצרת \LRE{$W(q,\varphi)$} (מסוג \LRE{$F_{1}$}),
+ונניח ש\LRE{$W$} מחזורית ב-\LRE{$q$}. הפונקציה מעבירה אותנו מ\LRE{$(q,p)$}
+ל\LRE{$(\varphi,J)$}:
+\[
+dW=\frac{\partial W}{\partial q}dq+\frac{\partial W}{\partial\varphi}d\varphi=Pdq-Jd\varphi
+\]
+
+נבצע אינטגרציה על מחזור שלם:
+\[
+0=\oint dW=\oint Pdq-\oint Jd\varphi\Rightarrow\oint Pdq=\oint Jd\varphi
+\]
+
+\LRE{$J$} המבוקש הוא משתנה הפעולה. מאחר ש\LRE{$J$} קבוע תנועה, נבחר
+את \LRE{$\varphi$} כך שבמחזור שלם הוא גדל ב-\LRE{$2\pi$}:
+\[
+\oint Pdq=2\pi J
+\]
+
+ולכן
+\[
+J=\frac{1}{2\pi}\oint Pdq
+\]
+
+א. מצאנו קבוע תנועה, \LRE{$J$}.
+
+ב. ניתן לחשב את תדירות התנועה: זמן המחזור הוא \LRE{$\frac{2\pi}{\omega}$},
+כאשר \LRE{$\dot{\varphi}=\frac{\partial{\cal H}}{\partial J}=\omega(J)$}.
+
+ג. כדי להשלים את הטרנספורמציה ולמצוא את \LRE{$\varphi$}, ניתן
+לחזור ל\LRE{$dW$} ולבצע אינטגרציה (במימד אחד הדבר תמיד אפשרי; במימדים
+גבוהים יותר, רק במערכות אינטגרביליות).
+
+ד. \LRE{$J$} הוא אינווריאנט אדיאבטי: אם \LRE{${\cal H}$} תלוי
+בזמן באופן איטי, \LRE{$J$} נשמר עד סדר ראשון:
+\[
+J(t)=J_{0}+{\cal O}\left(\left(\frac{\partial{\cal H}}{\partial t}\right)^{2}\right)
+\]
+
+נכתוב את ההמילטוניאן בצורה
+\[
+{\cal H}(q,P,\alpha(t))
+\]
+
+כאשר \LRE{$\alpha$} משתנה לאט, כלומר נזניח את \LRE{$\ddot{\alpha}$} ו\LRE{$\dot{\alpha}^{2}$}.
+בכל רגע קיימת פונקציה יוצרת \LRE{$W$} המעבירה את \LRE{${\cal H}$}
+למשתני פעולה-זווית רגעיים, ו\LRE{$W$} תלויה ב-\LRE{$\alpha$}:
+\[
+H'=H+\frac{\partial W}{\partial t}=H+\frac{\partial W}{\partial\alpha}\dot{\alpha}
+\]
+
+משוואת המילטון במשתני פעולה-זווית:
+\[
+-\dot{J}=\frac{\partial{\cal H}}{\partial\varphi}=\underbrace{\frac{\partial{\cal H}}{\partial p}\frac{\partial p}{\partial\varphi}+\frac{\partial{\cal H}}{\partial q}\frac{\partial q}{\partial\varphi}}_{=0}+\frac{\partial^{2}W}{\partial\varphi\partial\alpha}\dot{\alpha}
+\]
+
+האיברים השמאליים מתאפסים, שכן אם \LRE{$\dot{\alpha}=0$} אז \LRE{$J$}
+קבוע תנועה. נבחן את השינוי הממוצע של \LRE{$J$} במחזור שלם:
+\[
+\left\langle \dot{J}\right\rangle =-\frac{1}{2\pi}\int_{0}^{2\pi}d\varphi\dot{\alpha}\frac{\partial^{2}W}{\partial\varphi\partial\alpha}\simeq-\frac{\dot{\alpha}}{2\pi}\int_{0}^{2\pi}\delta\varphi\frac{\partial^{2}W}{\partial\varphi\partial\alpha}=
+\]
+
+\LRE{$\dot{\alpha}$} קטן, ולכן נניח שהוא קבוע לאורך מחזור:
+\[
+=-\frac{\dot{\alpha}}{2\pi}\left[\frac{\partial W}{\partial\alpha}\left(q,\varphi=2\pi,\alpha(T)\right)-\frac{\partial W}{\partial\alpha}\left(q,\varphi=0,\alpha(0)\right)\right]\simeq-\frac{\dot{\alpha}^{2}}{2\pi}T\frac{\partial^{2}W}{\partial\alpha^{2}}
+\]
+
+\uline{דוגמה}: מטוטלת מתמטית (בזוויות קטנות) שאורך החוט שלה משתנה.
+
+\[
+L=\frac{1}{2}ml^{2}\dot{\theta}^{2}-mgl(1-cos\theta)\simeq\frac{1}{2}ml^{2}\dot{\theta}+mgl\frac{\theta^{2}}{2}\to P=ml^{2}\dot{\theta}\hspace{1em}{\cal H}=\frac{P^{2}}{2ml^{2}}+\frac{mgl\theta^{2}}{2}
+\]
+
+נמצא את משתנה הפעולה \LRE{$J$}:
+\[
+\frac{P^{2}}{2ml^{2}}+\frac{mgl\theta^{2}}{2}=E
+\]
+
+זוהי אליפסה במרחב הפאזה, ולכן
+\[
+J=\frac{1}{2\pi}\oint Pdq=\frac{1}{2\pi}\pi ab=\frac{1}{2}2E\sqrt{\frac{ml^{2}}{mgl}}=E\sqrt{\frac{l}{g}}=\frac{E}{w}
+\]
+
+לפי האמור לעיל, אם נשנה את \LRE{$l$} באיטיות, \LRE{$J$} יישאר קבוע
+בקירוב:
+\[
+\frac{E(l(0))}{\omega(l(0))}\simeq\frac{E(l(t))}{\omega(l(t))}
+\]
+
+ולכן
+\[
+E(t)\simeq E(0)\frac{\omega(t)}{\omega(0)}=E(0)\sqrt{\frac{l(0)}{l(t)}}
+\]
+
+ומכאן
+\[
+\theta_{max}\sim\sqrt{\frac{E}{l}}\sim l^{-3/4}(t)
+\]
+
+משתני פעולה-זווית היוו את הבסיס לגרסאות המוקדמות ביותר של תורת הקוונטים:
+כלל הקוונטיזציה של בוהר-זומרפלד, שלפיו האינווריאנטים \LRE{$J$} יכולים
+לקבל ערכים בדידים בלבד:
+\[
+J=\frac{1}{2\pi}\oint pdq=(m+\gamma)\hbar
+\]
+
+מכאן פותח מודל האטום של בוהר (המודל שהחליף את המודל הקלאסי).
+
+\subsection{משוואת המילטון-יעקובי}
+
+נחפש כעת קואורדינטות \LRE{$P,Q$} שעבורן \LRE{$H'=0$}, ולכן \LRE{$\dot{P}=0$}
+ו\LRE{$\dot{Q}=0$}. לשם כך נחפש פונקציה יוצרת מסוג \LRE{$F_{2}$}, \LRE{$S(q,P,t)$},
+המקיימת \LRE{$H'=H+\frac{\partial S}{\partial t}=0$}. זוהי משוואת המילטון-יעקובי:
+
+\[
+\boxed{{\cal H}\left(q,\frac{\partial S}{\partial q},t\right)+\frac{\partial S}{\partial t}=0}
+\]
+
+זוהי משוואה דיפרנציאלית חלקית ב-\LRE{$n+1$} משתנים \LRE{$\leftarrow$}
+לפתרונה \LRE{$n+1$} קבועים, שאחד מהם, תוספת קבוע ל\LRE{$S$}, חסר
+חשיבות. לכן הפתרון \LRE{$S$} תלוי ב-\LRE{$n$} פרמטרים \LRE{$\alpha_{1},...,\alpha_{n}$},
+ואפשר לבחור אותם להיות \LRE{$\vec{P}$} (או כל פונקציה הפיכה \LRE{$\vec{P}=\vec{P}(\vec{\alpha})$}),
+ואז \LRE{$Q=\frac{\partial S}{\partial t}$}. אם \LRE{${\cal H}$}
+אינו תלוי בזמן, אפשר לבצע הפרדת משתנים \LRE{$S=W-\alpha t$}:
+\[
+{\cal H}+\frac{\partial S}{\partial t}=0\Rightarrow{\cal H}(q,\frac{\partial W}{\partial q})=\alpha
+\]
+
+\uline{דוגמה:}
+\[
+{\cal H}=\frac{P_{x}^{2}+P_{y}^{2}+P_{z}^{2}}{2m}+mgz
+\]
+
+משוואת המילטון-יעקובי (\LRE{${\cal H}J$}):
+\[
+\frac{1}{2m}\left(\left(\frac{\partial S}{\partial x}\right)^{2}+\left(\frac{\partial S}{\partial y}\right)^{2}+\left(\frac{\partial S}{\partial z}\right)^{2}\right)^{2}+mgz+\frac{\partial S}{\partial t}=0
+\]
+
+נבצע הפרדת משתנים:\LRE{
+\begin{align*}
+S & =W_{1}(x)+W_{2}(y)+W_{3}(z)-Et=\\
+ & =\underbrace{\frac{1}{2m}\left(\frac{\partial W_{1}}{\partial x}\right)^{2}}_{\alpha_{1}}+\underbrace{\frac{1}{2m}\left(\frac{\partial W_{2}}{\partial y}\right)^{2}}_{\alpha_{2}}+\underbrace{\frac{1}{2m}\left(\frac{\partial W_{3}}{\partial z}\right)^{2}+mgz}_{\alpha_{3}}-E=0
+\end{align*}
+}
+
+ומכאן
+\[
+W_{1}=\pm\sqrt{2m\alpha_{1}}x\hspace{1em}W_{2}=.....
+\]
+
+נבחר את \LRE{$\alpha_{i}$} להיות משתני התנע החדשים, \LRE{$P_{i}=\alpha_{i}$}.
+השלמת הפתרון מושארת כתרגיל.
+
+\subsubsection{פתרון}
+
+\[
+\frac{dS}{dt}=\sum\frac{\partial S}{\partial q_{i}}\dot{q}_{i}+\frac{\partial S}{\partial t}=\sum P_{i}\dot{q}_{i}-{\cal H}=L
+\]
+
+\[
+\boxed{S=\int Ldt}
+\]
+
+הפתרון של משוואת המילטון-יעקובי הוא ה\uline{פעולה}. במכניקת הקוונטים,
+המשוואה המתארת חלקיק במימד אחד היא:
+\[
+-\frac{\hbar^{2}}{2m}\frac{\partial^{2}\varphi}{\partial x^{2}}+V(x)\varphi=i\hbar\frac{\partial\varphi}{\partial t}
+\]
+
+כאשר \LRE{$\varphi(x,t)$} היא פונקציית הגל. ננחש פתרון מהצורה \LRE{$\varphi=e^{iS(x,t)/\hbar}$}:
+\[
+\frac{\partial\varphi}{\partial x}=\frac{i}{\hbar}S'\varphi
+\]
+
+\[
+\frac{\partial^{2}\varphi}{\partial x^{2}}=\left(\left(\frac{i}{\hbar}S'\right)^{2}+\frac{i}{\hbar}S''\right)\varphi
+\]
+
+וכן
+\[
+\frac{\partial\varphi}{\partial t}=\frac{i}{\hbar}\frac{\partial S}{\partial t}\cdot\varphi
+\]
+
+נציב ונקבל:
+\[
+\underbrace{\frac{1}{2m}\left(\frac{\partial S}{\partial x}\right)^{2}+V(x)+\frac{\partial S}{\partial t}}_{\text{HJ equation }}-\frac{i\hbar}{2m}S''=0
+\]
+
+קיבלנו, אם כן, את משוואת המילטון-יעקובי עם תיקון קטן, המתאים אותה
+למכניקת הקוונטים.
+
+\subsection{סיכום}
+
+נסכם את הפרק:
+
+\LRE{\includegraphics[scale=0.5]{pasted13}}
+
+\section{מערכות מסתובבות}
+
+תהי \LRE{$O$} מערכת אינרציאלית ו-\LRE{$O'$} מערכת לא אינרציאלית. במערכת
+הלא אינרציאלית:
+
+א. הראשית של \LRE{$O'$} נמצאת, ביחס למערכת האינרציאלית, במקום \LRE{$R$}. אם \LRE{$\ddot{R}\neq0$},
+המערכת \LRE{$O'$} מאיצה.
+
+ב. כיווני הצירים \LRE{$\hat{x}',\hat{y}',\hat{z}'$} עשויים להשתנות בזמן ביחס למערכת האינרציאלית, כלומר המערכת מסתובבת.
+
+\[
+\left(\begin{array}{c}
+a_{x}'\\
+a_{y}'\\
+a_{z}'
+\end{array}\right)=\left(\begin{array}{ccc}
+\hat{x}\cdot\hat{x}' & \hat{y}\cdot\hat{x}' & \hat{z}\cdot\hat{x}'\\
+\hat{x}\cdot\hat{y}' & \cdots & \cdots\\
+\hat{x}\cdot\hat{z}' & \cdots & \cdots
+\end{array}\right)\left(\begin{array}{c}
+a_{x}\\
+a_{y}\\
+a_{z}
+\end{array}\right)
+\]
+
+עבור \LRE{$a_{x}=1$}, \LRE{$a_{y}=a_{z}=0$}, כלומר עבור הווקטור \LRE{$\hat{x}$},
+נקבל
+\[
+\left(\begin{array}{c}
+\hat{x}\cdot\hat{x}'\\
+\hat{x}\cdot\hat{y}'\\
+\hat{x}\cdot\hat{y}'
+\end{array}\right)
+\]
+
+שהוא בדיוק \LRE{$\hat{x}$} בהצגה קרטזית ב-\LRE{$O'$}.
+
+נסמן את המטריצה הזו ב-\LRE{$u$}. השורות של המטריצה הן ההצגות
+הקרטזיות ב-\LRE{$O$} של וקטורי היחידה של \LRE{$O'$}, ולכן הן אורתוגונליות: \LRE{$u^{t}u=uu^{t}=1$}
+(מטריצה אורתונורמלית).
+
+\uline{וקטור קרטזי} -- שלושה גדלים העוברים תחת החלפת
+כיווני הצירים את אותה טרנספורמציה כמו \LRE{$\vec{r}$}, כלומר \LRE{$a'_{\alpha}=u_{a\beta}a_{\beta}$}.
+לדוגמה, השלשה \LRE{$\left(T,m,x\right)$} אינה וקטור במובן הפיזיקלי.
+
+\uline{טנזור קרטזי} -- \LRE{$3^{n}$} גדלים המקיימים \LRE{$T'_{\alpha\beta r...}=u_{\alpha p}u_{\beta\sigma}u_{\gamma\tau}\cdots T_{\rho\sigma\tau}$}.
+
+לכל \LRE{$u$} אורתוגונלית: אם \LRE{$det(u)-\left|u\right|=1$}, אז \LRE{$u$}
+מתאימה לסיבוב בודד. אם \LRE{$\left|u\right|=-1$}, אין סיבוב כזה (וגם
+לא סדרת סיבובים), ודרוש היפוך.
+
+\uline{משפט הסיבוב של אוילר} -- כל \LRE{$u$} עם \LRE{$\left|u\right|=1$}
+ניתנת לקבלה על ידי סיבוב בודד סביב ציר \LRE{$\hat{n}$} בזווית \LRE{$\theta$}.
+
+\[
+r\to r'\Longleftrightarrow\left(\begin{array}{ccc}
+-1 & 0 & 0\\
+0 & -1 & 0\\
+0 & 0 & -1
+\end{array}\right)\hspace{1em}\left|u\right|=-1
+\]
+
+\uline{פסאודו-וקטור} -- גודל המתנהג כמו וקטור תחת סיבובים, אך מחליף סימן תחת היפוכים:
+\[
+a'_{\alpha}=\left|u\right|u_{\alpha\beta}a_{\beta}
+\]
+
+לדוגמה, \LRE{$\vec{L}=\vec{r}\times\vec{P}$} הוא פסאודו-וקטור: מסמנים
+אותו בסימון וקטורי, אך למעשה זהו פסאודו-וקטור.
+
+\subsection{טרנספורמציית סיבוב אינפיניטסימלית}
+
+נבחר את ציר הסיבוב להיות \LRE{$\hat{z}$}:
+\[
+u=\left(\begin{array}{ccc}
+cos\left(\delta\varphi\right) & sin\left(\delta\varphi\right) & 0\\
+-sin\left(\delta\varphi\right) & cos\left(\varphi\right) & 0\\
+0 & 0 & 1
+\end{array}\right)
+\]
+
+זו אינה מטריצת סיבוב רגילה: המערכת \LRE{$O'$} מסובבת ב-\LRE{$-\delta\varphi$}
+ביחס ל-\LRE{$O$}, כפי שניתן לוודא בעזרת זהויות טריגונומטריות.
+אם \LRE{$\varphi$} תלוי בזמן ו-\LRE{$r'=ur$}, אז:
+\[
+\dot{r}'=\dot{u}r+u\dot{r}=u\left(u^{-1}\dot{u}+\mathds{1}\right)\dot{r}\neq u\dot{r}
+\]
+
+כדי לחשב כמותית את ההבדל בין \LRE{$\dot{\vec{r}}$} ל-\LRE{$\dot{\vec{r}}'$},
+נחשב את \LRE{$u^{-1}\dot{u}$}. בסיבוב אינפיניטסימלי \LRE{$\varphi=0$},
+ולכן \LRE{$u^{-1}=\mathds{1}$}:
+
+\[
+\dot{u}=\left(\begin{array}{ccc}
+0 & 1 & 0\\
+-1 & 0 & 0\\
+0 & 0 & 0
+\end{array}\right)\dot{\varphi}
+\]
+
+נסמן \LRE{$\omega=\dot{\varphi}$} ונגדיר את הפסאודו-וקטור \LRE{$\vec{\omega}=\omega\hat{z}$}. אז
+\[
+u^{-1}\dot{u}\left(\begin{array}{c}
+x\\
+y\\
+z
+\end{array}\right)=\left(\begin{array}{c}
+y\\
+-x\\
+0
+\end{array}\right)\dot{\varphi}
+\]
+
+\[
+u^{-1}\dot{r}'=u^{-1}\dot{u}r+\dot{r}=\dot{\vec{r}}-\vec{\omega}\times\vec{r}
+\]
+
+\[
+\vec{r}=x\hat{x}+y\hat{y}+z\hat{z}
+\]
+
+\[
+\vec{\omega}\times\vec{r}=x\hat{y}-y\hat{x}
+\]
+
+ולכן
+
+\[
+\boxed{\dot{r}'=\dot{r}-\omega\times\vec{r}}
+\]
+
+ועבור וקטור כללי:
+
+\[
+\text{\fbox{\ensuremath{\dot{A}}'=\ensuremath{\dot{A}}-\ensuremath{\omega\times\vec{A}}}}
+\]
+
+\subsection{גוף קשיח}
+
+גוף קשיח \LRE{$\text{(ridig)}$} הוא גוף המורכב ממסות נקודתיות כך
+שהמרחק בין כל שתיים מהן קבוע:
+\[
+\left(r_{i}-r_{j}\right)^{2}=c_{ij}^{2}
+\]
+ מערכת הגוף (מערכת מרכז המסה) נעה, מאיצה ומסתובבת ביחס למערכת האינרציאלית.
+המהירות של אלמנט מסה בגוף הקשיח, במערכת \LRE{$O$}, מקיימת
+\[
+0=\vec{V}'_{i}=\vec{V}_{i}-\vec{\omega}\times\vec{r}_{i}\Rightarrow\vec{V}_{i}=\vec{\omega}\times\vec{r}_{i}
+\]
+
+\[
+\frac{dA'}{dt}=\frac{dA}{dt}-\omega\times A
+\]
+
+(במערכת שבה ראשית הצירים של \LRE{$O'$} נמצאת במנוחה). אם הראשית נעה, 
+\[
+u_{i}|_{space}=\dot{\vec{R}}_{CM}+\vec{\omega}\times\vec{r}_{i}
+\]
+
+\subsubsection{אנרגיה קינטית}
+
+\[
+T=\frac{1}{2}\sum m_{i}\dot{r}_{i}^{2}|_{space}=\frac{1}{2}\sum m_{i}R_{cm}^{2}+\dot{R}_{cm}\cdot\left(\vec{\omega}\times\sum m_{i}r_{i}\right)+\frac{1}{2}\sum m_{i}\left(\omega\times r_{i}\right)^{2}
+\]
+
+אבל \LRE{$\sum m_{i}=M$} ו\LRE{$\sum m_{i}r_{i}=0$} ולכן
+\[
+=\frac{1}{2}M\dot{R}_{cm}^{2}+\frac{1}{2}\sum m_{i}\left(\omega\times r_{i}\right)^{2}
+\]
+
+נעבור לכתיב טנזורי:
+\[
+\left(\omega\times r_{i}\right)^{2}=\epsilon_{\alpha\beta\gamma}\omega_{\beta}r_{\gamma}\epsilon_{\alpha\delta\sigma}\omega_{\delta}r_{\sigma}=\omega^{2}r_{i}^{2}-\left(\omega\cdot r_{i}\right)^{2}
+\]
+
+מכאן שאפשר לכתוב את האנרגיה הקינטית בצורה:
+\[
+T=\underbrace{\frac{1}{2}M\dot{R}_{cm}^{2}}_{\text{Kinetic Energy of CM}}+\underbrace{\frac{1}{2}\sum_{\alpha\beta}\omega_{\alpha}\omega_{\beta}\boldsymbol{I_{\alpha\beta}}}_{\text{Angular Kinetic Energy}}
+\]
+
+כאשר
+
+\[
+\boldsymbol{I_{\alpha\beta}}=\sum_{i}m_{i}\left(r_{i}^{2}\delta_{\alpha\beta}-r_{i\alpha}r_{i\beta}\right)
+\]
+ הוא טנזור ההתמד. בכתיב מטריציוני:
+\[
+\boldsymbol{I}=\left(\begin{array}{ccc}
+\sum_{i}m_{i}\left(y_{i}^{2}+z_{i}^{2}\right) & -\sum m_{i}x_{i}y_{i} & -\sum m_{i}x_{i}z_{i}\\
+-\sum m_{i}x_{i}y_{i} & \sum m_{i}\left(x_{i}^{2}+z_{i}^{2}\right) & -\sum m_{i}y_{i}z_{i}\\
+-\sum m_{i}x_{i}z_{i} & -\sum m_{i}y_{i}z_{i} & \sum m_{i}\left(x_{i}^{2}+y_{i}^{2}\right)
+\end{array}\right)
+\]
+
+\LRE{$I$} הוא טנזור מסדר 2, והוא עובר את הטרנספורמציה:
+\[
+I'=uIu^{T}
+\]
+
+בכתיב מטריציוני:
+\[
+T_{rot}=\frac{1}{2}\vec{\omega}^{T}I\vec{\omega}
+\]
+
+{*} אם התפלגות המסה רציפה, עוברים לאינטגרל: \LRE{$I_{xx}=\int\rho(r)\left(y^{2}+z^{2}\right)dr$},
+וכן הלאה.
+
+\subsection{צירים ראשיים}
+
+ניתן ללכסן את \LRE{$I$} ולמצוא את הצירים הראשיים. במערכת הצירים הראשיים
+\[
+\boldsymbol{I}=\left(\begin{array}{ccc}
+I_{1} & 0 & 0\\
+0 & I_{2} & 0\\
+0 & 0 & I_{3}
+\end{array}\right)
+\]
+
+על פי ערכי ההתמד הראשיים מבחינים בין סוגי הסביבונים:
+
+סביבון אסימטרי: \LRE{$I_{1}<I_{2}<I_{3}$}.
+
+סביבון סימטרי פחוס: \LRE{$I_{1}=I_{2}<I_{3}$} (סופגנייה, כדור הארץ).
+
+סביבון סימטרי מוארך: \LRE{$I_{1}<I_{2}=I_{3}$} (עיפרון, ביצה).
+
+סביבון כדורי: \LRE{$I_{1}=I_{2}=I_{3}$} (כדור, קובייה).
+
+\subsection{תנע זוויתי}
+
+\[
+L=\sum r_{i}|_{sp}\times p_{i}|_{sp}=\sum m_{i}r_{i}|_{sp}\times\dot{r}_{i}|_{sp}
+\]
+
+\[
+\dot{r}_{i}|_{sp}=\dot{R}_{cm}+\omega\times r_{i}|_{body}
+\]
+
+\[
+r_{i}|_{sp}=R_{cm}+r_{i}|_{body}
+\]
+
+\[
+L=\sum m_{i}\left(R_{cm}+r_{i}\right)\times\left(\dot{R}_{cm}+\omega\times r_{i}\right)=\cdots=\sum m_{i}R_{cm}\times\dot{R}_{cm}+R_{cm}\times\left(\sum m_{i}\left(r_{i}\times\left(\omega\times r\right)\right)\right)
+\]
+
+\[
+L=L_{cm}+L_{rot}
+\]
+
+כאשר 
+\[
+L_{cm}=\sum m_{i}R_{cm}\times\dot{R}_{cm}
+\]
+
+נתבונן בתנע הזוויתי הסיבובי:\LRE{
+\begin{align*}
+r\times\left(\omega\times r\right) & =\epsilon_{\alpha\beta\gamma}r_{\beta}\epsilon_{r\delta\tau}\omega_{d}r_{\tau}=\left(\delta_{\alpha\delta}\delta_{\beta\tau}-\delta_{\alpha\tau}\delta_{\beta\delta}\right)=\\
+ & =r^{2}\vec{\omega}-\vec{r}\left(\vec{r}\cdot\vec{\omega}\right)
+\end{align*}
+}
+
+ונקבל
+\[
+\text{\fbox{\ensuremath{\vec{L_{rot}}}=\ensuremath{\boldsymbol{I}\vec{\omega}}}}
+\]
+
+תוצאה זו מוכרת מהקורס במכניקה קלאסית 1; ההבדל היחיד הוא שכעת מומנט ההתמד הוא
+טנזור מסדר שני. נזכיר כי עדיין מדובר במכניקה ניוטונית, ועוד לא עברנו
+למכניקה אנליטית.
+
+\subsection{משוואות אוילר}
+
+במערכת האינרציאלית \LRE{$\vec{N}=\frac{d\vec{L}}{dt}$} (מומנט הכוח).
+נעבוד במערכת הגוף, סביב מרכז המסה שלו (\LRE{$R=0$}):
+\[
+\frac{dL}{dt}|_{sp}=\frac{dL}{dt}|_{body}+\vec{\omega}\times\vec{L}=\vec{N}=\frac{d}{dt}\left(\boldsymbol{I}\omega\right)+\omega\times\left(\boldsymbol{I}\omega\right)
+\]
+
+נעבוד בצירים הראשיים של הגוף:
+
+\[
+L|_{body}=\left(\begin{array}{c}
+I_{1}\omega_{1}\\
+I_{2}\omega_{2}\\
+I_{3}\omega_{3}
+\end{array}\right)
+\]
+ ונקבל את \textbf{משוואות אוילר}:
+
+\[
+\boxed{\begin{array}{c}
+I_{1}\dot{\omega_{1}}+\omega_{2}\omega_{3}(I_{3}-I_{2})=N_{1}\\
+I_{2}\dot{\omega_{2}}+\omega_{3}\omega_{1}(I_{1}-I_{3})=N_{2}\\
+I_{3}\dot{\omega_{3}}+\omega_{1}\omega_{2}(I_{2}-I_{1})=N_{3}
+\end{array}}
+\]
+
+\subsection{סביבונים}
+
+\subsubsection{סביבון חופשי אסימטרי}
+
+כאשר \LRE{$N=0$} ו-\LRE{$I_{1}<I_{2}<I_{3}$}, פתרונות פשוטים הם \LRE{$\omega_{1}=\Omega,\omega_{2}=\omega_{3}=0$},
+וכן \LRE{$\omega_{2}=\Omega,\omega_{1}=\omega_{2}=0$} או \LRE{$\omega_{3}=\Omega,\omega_{1}=\omega_{2}=0$}.
+האם פתרונות אלה יציבים? נוסיף הפרעה קטנה:
+\[
+\omega_{1}=\Omega+\delta\omega_{1}\hspace{1em}\omega_{2}=\delta\omega_{2}\hspace{1em}\omega_{3}=\delta\omega_{3}
+\]
+
+\LRE{
+\begin{align*}
+I_{1}\delta\dot{\omega_{1}}+\delta\omega_{2}\delta\omega_{3}\left(I_{3}-I_{2}\right) & =0\\
+I_{2}\delta\dot{\omega_{2}}+\left(\Omega+\delta\omega_{1}\right)\delta\omega_{3}\left(I_{1}-I_{2}\right) & =0\\
+I_{3}\delta\dot{\omega_{3}}+\left(\Omega+\delta\omega_{1}\right)\delta\omega_{3}\left(I_{1}-I_{3}\right) & =0
+\end{align*}
+}
+
+נזניח איברים מסדר שני:\LRE{
+\begin{align*}
+I_{1}\delta\dot{\omega_{1}}+\cancel{\delta\omega_{2}\delta\omega_{3}}\left(I_{3}-I_{2}\right) & =0\\
+I_{2}\delta\dot{\omega_{2}}+\left(\Omega+\cancel{\delta\omega_{1}}\right)\delta\omega_{3}\left(I_{1}-I_{2}\right) & =0\\
+I_{3}\delta\dot{\omega_{3}}+\left(\Omega+\cancel{\delta\omega_{1}}\right)\delta\omega_{3}\left(I_{1}-I_{3}\right) & =0
+\end{align*}
+}
+
+\[
+\Downarrow
+\]
+
+\LRE{
+\begin{align*}
+\delta\dot{\omega_{2}} & =-\Omega\frac{\left(I_{1}-I_{3}\right)}{I_{2}}\delta\omega_{3}\\
+\delta\dot{\omega_{3}} & =-\Omega\frac{\left(I_{2}-I_{1}\right)\delta\omega_{2}}{I_{3}}
+\end{align*}
+}
+
+נסמן:
+\[
+\alpha_{1}=\frac{I_{2}-I_{3}}{I_{1}}\hspace{1em}0<\alpha_{2}=\frac{I_{3}-I_{1}}{I_{2}}\hspace{1em}0>\alpha_{3}=\frac{I_{1}-I_{2}}{I_{3}}
+\]
+
+\[
+\delta\ddot{\omega}_{2}=+\Omega^{2}\alpha_{2}\alpha_{3}\delta\omega_{2}
+\]
+
+תנאי היציבות: \LRE{$\Leftarrow\alpha_{2}\alpha_{3}<0$} התנועה יציבה.
+
+\subsubsection{סביבון סימטרי חופשי}
+
+\LRE{$I_{2}=I_{3}\neq I_{3}$}\LRE{
+\begin{align*}
+\dot{\omega}_{1} & =\omega_{1}\omega_{2}\frac{I_{1}-I_{3}}{I_{1}}=\omega_{2}\Omega\\
+\dot{\omega}_{2} & =\omega_{1}\omega_{3}\frac{I_{3}-I_{1}}{I_{1}}=-\omega_{1}\Omega\\
+\dot{\omega}_{3} & =0\\
+ & \Downarrow\\
+\ddot{\omega_{1}} & =-\Omega^{2}\omega_{1}
+\end{align*}
+}
+
+\uline{דוגמה} -- עבור כדור הארץ:\LRE{
+\begin{align*}
+\frac{I_{3}-I_{1}}{I_{1}} & =0.00327\\
+\omega_{3} & =\frac{2\pi}{24\cdot3600}
+\end{align*}
+}
+
+מכאן נובע שזמן המחזור הצפוי שבו כדור הארץ יתהפך הוא
+\LRE{$306d$}. תחזית זו אינה מתאימה לתצפיות, מאחר שכדור הארץ אינו גוף קשיח. התנועה
+הנצפית מוסברת על ידי אפקט אחר, הנקרא \LRE{$\text{Chandler's Wobble}$}, שהתדר המוביל שלו
+\LRE{$\sim$} \LRE{$420d$}; מקורו עדיין אינו מובן במלואו.
+
+\uline{דוגמה} -- כדור מתגלגל על דיסקה מסתובבת (\LRE{$\vec{\Omega}$}
+הוא ציר הסיבוב), ומרחקו ממרכז הדיסקה הוא \LRE{$r$}. מתנאי גלגול ללא החלקה:
+\LRE{$V_{d}=\vec{\Omega}\times\vec{r}$}, \LRE{$V_{b}=\dot{r}_{b}+\vec{\omega}\times\vec{R}$},
+כאשר \LRE{$R$} הוא המרחק ממרכז הכדור לנקודת המגע. לכן \LRE{$\vec{\omega}\times\vec{R}=\vec{\Omega}\times\vec{r}=-\dot{\vec{r}}$},
+ומגזירה לפי הזמן \LRE{$\dot{\omega}\times R=\Omega\times\dot{r}-\ddot{r}$}.
+התנע הזוויתי סביב מרכז הכדור הוא \LRE{$L=I\omega$}, ומתקיים \LRE{$\dot{L}=I\dot{\omega}=R\times F$}
+עם \LRE{$F=m\ddot{r}$}:
+\[
+\dot{L}=I\dot{\omega}=R\times\left(m\ddot{r}\right)\to\dot{\omega}=\frac{m}{I}R\times\ddot{r}
+\]
+
+\[
+\underbrace{\frac{m}{I}\left(R\times\ddot{r}\right)\times R}_{-R\cancel{\left(\ddot{r}\cdot R\right)}+\ddot{r}R^{2}}=\Omega\times\dot{r}-\ddot{r}
+\]
+
+בסך הכול קיבלנו\LRE{
+\begin{align*}
+\frac{mR^{2}}{I}\ddot{r} & =\Omega\times\dot{r}-\ddot{r}\\
+\ddot{r} & =\frac{\Omega\times\dot{r}}{1+\frac{mR^{2}}{I}}
+\end{align*}
+}
+
+הכוח מאונך למהירות ואינו מבצע עבודה (בדומה לכוח לורנץ) \LRE{$\leftarrow$}
+התנועה מעגלית. נמצא את תדירות התנועה:
+\[
+m\omega\rho^{2}=\frac{m}{1+\frac{mR^{2}}{I}}\Omega\omega\rho
+\]
+
+\[
+\omega=\frac{\Omega}{1+\frac{mR^{2}}{I}}
+\]
+
+\subsection{טיפול לגרנז'יאני במערכות מסתובבות}
+
+את הלגרנז'יאן \LRE{$L=T-V$} יש לכתוב ב\uline{מערכת האינרציאלית}.
+לשם פשטות נניח \LRE{$V=V(q)$} (בלתי תלוי במהירות), ולכן הוא אינו מושפע ממעבר בין
+מערכות ייחוס.
+\[
+\dot{r}|_{k}=\dot{r}'|_{k'}+v(t)
+\]
+
+כאשר \LRE{$\vec{v}(t)$} היא המהירות של \LRE{$o'$} ביחס ל-\LRE{$k$}.
+
+\[
+T=\frac{1}{2}m\dot{r}^{2}=\frac{1}{2}m\left(\dot{r}'+v\right)^{2}=\underbrace{\frac{1}{2}m\dot{r}'^{2}}_{(3)}+\underbrace{m\dot{r}'\cdot v}_{(2)}+\underbrace{\frac{1}{2}mv^{2}}_{(1)}
+\]
+
+האיבר \LRE{$(1)$} אינו תלוי בקואורדינטות, ולכן אינו משפיע על משוואות אוילר-לגרנז'.
+את האיבר \LRE{$(2)$} נכתוב כך:
+\[
+m\dot{r}'v=\frac{d}{dt}(mr'\cdot v)-mr'\cdot\frac{dv}{dt}
+\]
+
+\[
+T=\frac{1}{2}m\dot{r}'-mr'\cdot\frac{dv}{dt}=\frac{1}{2}m\dot{r}'-mr'\cdot W(t)
+\]
+
+\[
+\boxed{L=\frac{1}{2}m\dot{r}'-mr'\cdot W(t)-V}
+\]
+
+משוואות אוילר-לגרנז':
+\[
+m\ddot{r}=-\frac{\partial V}{\partial q}-\underbrace{mW(t)}_{\text{d'Alembert force}}
+\]
+
+התנע הקנוני \LRE{$P=\frac{\partial L}{\partial\dot{r}'}=m\dot{r}'$}
+\textbf{אינו} נשמר, גם אם \LRE{$V$} אינווריאנטי להזזות, מאחר שהאיבר \LRE{$m\dot{r}'\cdot W$}
+אינו אינווריאנטי.
+
+ההמילטוניאן:
+\[
+{\cal H}=\frac{P^{2}}{2m}+V(r')+mr'\cdot W
+\]
+
+כעת נעבור למערכת \LRE{$k''$}, שראשית הצירים שלה מתלכדת עם זו של \LRE{$k'$}
+אך היא מסתובבת ביחס ל-\LRE{$k'$} במהירות זוויתית רגעית \LRE{$\vec{\Omega}$}:
+\[
+\boldsymbol{\dot{r}}=\boldsymbol{\dot{r}''}+\vec{\Omega}\times\boldsymbol{r''}
+\]
+\LRE{
+\begin{align*}
+L & =\frac{1}{2}m\left(\dot{r}''+\Omega\times r''\right)^{2}-mr''\cdot W-V=\\
+ & =\frac{1}{2}m\dot{r}''^{2}+m\dot{r}''\left(\Omega\times r''\right)+\frac{1}{2}m\left(\Omega\times r''\right)^{2}-mr''\cdot W-V
+\end{align*}
+}
+
+משוואות התנועה:
+\[
+\frac{\partial L}{\partial r''}=m\dot{r}''\times\Omega+m(\Omega\times r)\times\Omega-mW-\nabla V
+\]
+
+\LRE{
+\begin{align*}
+\frac{\partial L}{\partial\dot{r}''} & =m\dot{r}''+m(\Omega\times r'')\\
+\to\frac{d}{dt}\frac{\partial L}{\partial\dot{r}''} & =m\ddot{r}''+m\Omega\times\dot{r}''+m\dot{\Omega}\times r''
+\end{align*}
+}
+
+ומכאן:
+\[
+\boxed{m\ddot{r}''=-\nabla V-\underbrace{mW}_{\text{d'Alembert force}}-\underbrace{m\Omega\times(\Omega\times r'')}_{\text{centrifugal force}}-\underbrace{m\Omega\times\dot{r}''}_{\text{Coriolis force}}-\underbrace{m\dot{\Omega}\times r''}_{\text{Euler force}}}
+\]
+
+וכך שחזרנו את התוצאות מהקורס הקודם.
+
+ההמילטוניאן:
+\[
+P=m\dot{r}''+m\Omega\times r''
+\]
+
+\[
+{\cal H}=P\dot{r}''=P\left(P/m-\Omega\times r''\right)-L
+\]
+
+לאחר צמצום מתקבל:
+
+\[
+\boxed{{\cal H}=\frac{P^{^{2}}}{2m}-P\cdot\left(\Omega\times r''\right)+mr''\cdot W+V}
+\]
+
+\uline{דוגמה:} מערכת מסתובבת עם \LRE{$\vec{\Omega}=\omega\hat{z}$} ו-\LRE{$O'=O$},
+כלומר מהירות זוויתית קבועה ללא הזזת הראשית (\LRE{$W=0$}):
+\[
+{\cal H}_{rot}={\cal H}(w=0)-\vec{P}\cdot(\vec{\Omega}\times\vec{r})={\cal H}(w=0)-\vec{P}\cdot\left(\omega\left(x''\hat{y}''-y''\hat{x}''\right)\right)={\cal H}(w=0)\omega l_{z}
+\]
+
+\subsection{אנרגיה במערכות מסתובבות}
+
+\[
+\frac{d{\cal H}}{dt}=\frac{\partial H}{\partial t}=-mr''\cdot\dot{W}+P\cdot\left(\dot{\Omega}\times r''\right)
+\]
+
+האנרגיה \textbf{אינה} נשמרת: כאשר תאוצת \LRE{$k''$} או מהירות הסיבוב
+תלויות בזמן, פועלים כוחות מדומים (ממשיים לחלוטין מנקודת מבטה של \LRE{$k''$})
+המבצעים עבודה.
+
+\subsection{לגרנז'יאן לגוף קשיח}
+
+עד כה כתבנו משוואות ניוטוניות. כעת נרצה לכתוב לגרנז'יאן לגוף
+הקשיח, ולשם כך דרושות קואורדינטות מוכללות לתיאור הסיבוב. כדי לתאר
+שלושה צירים במרחב (ביחס למערכת אינרציאלית כלשהי) דרושים שלושה וקטורים,
+כלומר תשעה רכיבים; אולם ברור שאין צורך במספר כה רב של דרגות חופש. למשל, לפי
+משפט אוילר די לבחור ציר ולסובב סביבו -- כלומר שלוש דרגות חופש.
+
+האנרגיה הקינטית היא \LRE{$T=\frac{1}{2}\vec{\omega}\boldsymbol{I}\vec{\omega}$},
+ולכן היה טבעי לבחור כקואורדינטות מוכללות את הפסאודו-וקטור שהנגזרת
+שלו היא \LRE{$\omega$}. אך הדבר אינו אפשרי, משום ש-\LRE{$\omega$} אינו אינטגרבילי.
+
+נדגים זאת: נניח ש-\LRE{$\vec{\omega}$} הוא הנגזרת הזמנית של שלוש קואורדינטות
+\LRE{$\vec{q}$}, \LRE{$\vec{\omega}=\dot{\vec{q}}$}. אם כך, \LRE{$\int_{t}^{t_{0}}\omega dt$}
+שווה ל-\LRE{$q(t_{1})-q(t_{0})$}, ותלוי רק בנקודות ההתחלה והסיום ולא במסלול
+ביניהן. כלומר, המצב הסופי נקבע אך ורק על ידי האינטגרל על \LRE{$\vec{\omega}$}
+ואינו תלוי בסדר הפעולות. אולם עבור סיבובים זה אינו נכון: סיבוב ב-\LRE{$\frac{\pi}{2}$}
+סביב ציר \LRE{$\hat{z}$} ואחריו סיבוב ב-\LRE{$\frac{\pi}{2}$} סביב ציר
+\LRE{$\hat{x}$} מביא למצב סופי שונה מזה המתקבל בסדר ההפוך -- סיבובים
+אינם חילופיים.
+
+\subsubsection{זוויות אוילר}
+
+ניתן לבצע סיבוב כללי בשלושה שלבים:
+
+1. סיבוב בזווית \LRE{$\phi$} סביב ציר \LRE{$z$}.
+
+2. סיבוב בזווית \LRE{$\theta$} סביב ציר \LRE{$x$} \uline{החדש}.
+
+3. סיבוב בזווית \LRE{$\varphi$} סביב ציר \LRE{$z$} \uline{החדש}.
+
+מכפלת שלוש מטריצות הסיבוב המתאימות נותנת:
+
+\LRE{\includegraphics[scale=0.7]{pasted14}}
+
+מטריצה זו נותנת את הטרנספורמציה מהמערכת הקרטזית למערכת הגוף:
+\[
+r|_{body}=ur|_{space}
+\]
+
+\[
+\frac{dA}{dt}|_{sp}=\frac{dA}{dt}|_{rot}+\vec{\omega}\times\vec{A}
+\]
+
+אם \LRE{$A$} קבוע במערכת הגוף, אז
+\[
+\frac{dA}{dt}|_{sp}=\vec{\omega}\times\vec{A}
+\]
+ ובכתיבה לפי רכיבים
+\[
+A|_{space}=u^{-1}A|_{body}
+\]
+
+\[
+\frac{dA}{dt}|_{space}=\dot{u}^{-1}A_{body}=\dot{u^{-1}}u=A|_{sp}=\vec{\omega}_{sp}\times\vec{A}_{sp}
+\]
+
+כדי שזה יתקיים, דרוש 
+\[
+\dot{u^{-1}}u=\left(\begin{array}{ccc}
+0 & -\omega_{z} & +\omega_{y}\\
++\omega_{z} & 0 & -\omega_{x}\\
+-\omega_{y} & +\omega_{x} & 0
+\end{array}\right)
+\]
+
+לאחר חישוב אלגברי נגיע ל:
+\[
+\vec{\omega}|_{space}=\left(\begin{array}{c}
+\dot{\theta}cos\phi+\dot{\varphi}sin\phi sin\theta\\
+\dot{\theta}sin\phi+\dot{\varphi}cos\phi sin\theta\\
+\dot{\phi}+\dot{\varphi}cos\theta
+\end{array}\right)
+\]
+
+\subsection{סביבון סימטרי חופשי}
+
+בעיה זו כבר נפתרה לעיל בעזרת משוואות אוילר. כעת נפתור אותה בגישה לגרנז'יאנית, עם \LRE{$L=T=\frac{1}{2}\vec{\omega}\boldsymbol{I}\vec{\omega}$}.
+נוח לעבוד במערכת הגוף, שבה \LRE{$I$} קבוע, ובצירים הראשיים. נבחר את הצירים
+כך ש-\LRE{$I_{1}=I_{2}$}:\LRE{
+\begin{align*}
+L & =\frac{1}{2}I_{1}\left(\left(\dot{\phi}sin\theta sin\varphi+\dot{\theta}cos\varphi\right)^{2}+\left(\dot{\phi}sin\theta cps\varphi-\dot{\theta}sin\varphi\right)^{2}\right)+\frac{1}{2}I_{3}\left(\dot{\varphi}+\dot{\phi}cos\theta\right)^{2}=\\
+ & =\boxed{\frac{1}{2}I_{1}\left(\dot{\phi}^{2}sin^{2}\theta+\dot{\theta}^{2}\right)+\frac{1}{2}I_{3}\left(\dot{\varphi}+\dot{\phi}cos\theta\right)^{2}}
+\end{align*}
+}
+
+יש כאן שתי קואורדינטות ציקליות: \LRE{$\varphi,\phi$}. שני גדלים שמורים
+\[
+P_{\varphi}=I_{3}\left(\dot{\varphi}+\dot{\phi}cos\theta\right)
+\]
+
+\[
+P_{\phi}=I_{1}\phi sin^{2}\theta+I_{3}\left(\dot{\varphi}+\dot{\phi}cos\theta\right)cos\theta
+\]
+
+ההמילטוניאן:
+\[
+{\cal H}=\frac{P_{\theta}^{2}}{2I_{1}}+\underbrace{\frac{1}{2I_{1}}\frac{\left(P_{\phi}-P_{\varphi}cos\theta\right)^{2}}{sin^{2}\theta}+\frac{P_{\varphi}^{2}}{2I_{3}}}_{V_{eff}}
+\]
+
+מאחר שיש כאן גדלים שמורים, קיבלנו בעיה חד-ממדית עם פוטנציאל אפקטיבי
+שיש לו מינימום, ו-\LRE{$\theta$} יתנדנד סביב מינימום זה. מהי משמעות
+הגדלים השמורים? נתבונן שוב בביטוי ל-\LRE{$\vec{\omega}$} ונראה כי
+\[
+P_{\varphi}=I_{3}\left(\dot{\varphi}+\dot{\phi}cos\theta\right)=I_{3}\omega_{3}|_{body}
+\]
+
+כלומר זהו רכיב התנע הזוויתי לאורך הציר \LRE{$\hat{3}$} של מערכת הגוף. ומהו \LRE{$P_{\phi}=?$}
+מתוך משפט נתר ניתן לראות כי זהו רכיב התנע הזוויתי בכיוון \LRE{$\hat{z}$} של
+המעבדה. כדי לפתח אינטואיציה לתנועת הגוף, רצוי לבחור מערכת צירים
+מתאימה במעבדה: נבחר את \LRE{$\hat{z}$} בכיוון \LRE{$\vec{L}$}.
+
+\uline{טענה} -- במערכת זו \LRE{$\theta$} קבועה בזמן. הוכחה:
+\[
+u\vec{L}|_{space}=u\left(\begin{array}{c}
+0\\
+0\\
+L
+\end{array}\right)
+\]
+
+\subsection{סביבון סימטרי בהשפעת כבידה}
+
+\LRE{\includegraphics{pasted15}}
+
+הסביבון סימטרי, כלומר \LRE{$I_{1}=I_{2}$}, והאנרגיה הקינטית היא
+
+\[
+T=\frac{1}{2}\left(I_{1}\omega_{1}^{2}+I_{2}\omega_{2}^{2}+I_{3}\omega_{3}^{2}\right)=\frac{I_{1}}{2}\left(\dot{\theta}^{2}+sin^{2}\theta\dot{\phi}^{2}\right)+\frac{I_{3}}{2}\left(\dot{\varphi}+\dot{\phi}cos\theta\right)
+\]
+
+יש לשים לב שמומנט ההתמד מחושב ביחס לנקודה הקבועה. האנרגיה הפוטנציאלית:
+\[
+\hat{3}\cdot\hat{z}=cos\theta\hspace{1em}V=mglcos\theta
+\]
+
+\[
+L=T-V
+\]
+
+גם כאן התנעים \LRE{$P_{\varphi},P_{\phi}$} שמורים עבור הלגרנז'יאן \LRE{$L=T-V$}:\LRE{
+\begin{align*}
+P_{\varphi} & =I_{3}\left(\dot{\varphi}+\dot{\phi}cos\theta\right)=I_{3}\omega=I_{1}a\\
+P_{\phi} & =I_{1}\left(\dot{\phi_{1}}sin^{2}\theta\right)+\underbrace{I_{3}\left(\dot{\varphi}+\dot{\phi}cos\theta\right)}_{P_{\varphi}}cos\theta=I_{1}b
+\end{align*}
+}
+
+מכאן
+
+\[
+P_{\phi}-P_{\varphi}cos\theta=I_{1}\dot{\phi}sin^{2}\theta=I_{1}\left(b-acos\theta\right)
+\]
+
+ולכן
+
+\[
+\text{\fbox{\ensuremath{\dot{\phi}=\frac{b-acos\theta}{sin^{2}\theta}}}}
+\]
+
+\[
+\dot{\varphi}=\frac{I_{1}a}{I_{3}}-\dot{\phi}cos\theta\Rightarrow\text{\fbox{\ensuremath{\dot{\varphi}=\frac{I_{1}}{I_{3}}a-cos\theta\frac{b-acos\theta}{sin^{2}\theta}}}}
+\]
+
+כעת נשתמש בשימור האנרגיה:
+\[
+E=T+V=\frac{I_{1}}{2}\left(\dot{\theta}^{2}+\dot{\varphi}^{2}sin^{2}\theta\right)+\underbrace{\frac{I_{3}\omega_{3}^{2}}{2}}_{const=\frac{P_{\varphi}^{2}}{2I_{3}}}+Mglcos\theta
+\]
+
+נגדיר אנרגיה מתוקנת, ללא האיבר הקבוע:
+
+\[
+E'=E-I_{3}\frac{\omega_{3}^{2}}{2}=T+V=\frac{1}{2}I_{1}\dot{\theta}_{1}^{2}+\underbrace{\frac{I_{1}}{2}\frac{\left(b-acos\theta\right)^{2}}{sin^{2}\theta}+Mglcos\theta}_{V_{eff}(\theta)}
+\]
+
+ומכאן, על ידי הפרדת משתנים,
+
+\[
+\boxed{t=\int\frac{d\theta}{\sqrt{\frac{2}{I_{1}}\left(E'-V_{eff}(\theta)\right)}}}
+\]
+
+דרך אחרת להגיע לאותה תוצאה היא להשתמש בהצבה \LRE{$u=cos\theta$}, שעבורה \LRE{$\dot{u}=-sin\theta\dot{\theta}$}
+ו-\LRE{$1-u^{2}=sin^{2}\theta$}. מתקבל\LRE{
+\begin{align*}
+E'(1-u^{2}) & =\frac{I_{1}}{2}\dot{u}^{2}+\frac{I_{1}}{2}\left(b-au\right)^{2}+Mglu(1-u^{2})\\
+\dot{u}^{2} & =(1-u^{2})(\alpha-\beta u)-(b-au)^{2}=f(u)
+\end{align*}
+}
+
+הפונקציה \LRE{$f$} היא פולינום ממעלה שלישית, ואנו דורשים שתהיה חיובית בתחום \LRE{$-1\leq u\leq1$};
+לכן הגרף שלה חייב להיות מהצורה:
+
+\LRE{\includegraphics[scale=0.5]{pasted16}}
+
+השינוי המחזורי של \LRE{$\theta$} בתחום \LRE{$\left(\theta_{min},\theta_{max}\right)$}
+נקרא \uline{נוטציה}. בנוסף, גם \LRE{$\dot{\phi},\dot{\varphi}$} משתנים
+בהתאם.
+
+\end{document}

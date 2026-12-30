@@ -1,0 +1,241 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{dashrule}
+\usepackage{polyglossia}
+
+\setdefaultlanguage{hebrew}
+\setotherlanguages{english}
+
+\newfontfamily\hebrewfont[Script=Hebrew]{David CLM}
+
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\title{דף נוסחאות בפיזיקה}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{multicols}{2}
+
+\section*{אלקטרוסטטיקה}
+\hdashrule[0.5ex]{\linewidth}{1pt}{3mm 2mm}
+\vspace{0.5em}
+
+\subsection*{חוק קולון}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+F = k_e \frac{q_1 q_2}{r^2}
+\end{equation}
+\textbf{שימוש:} כוח בין שני מטענים נקודתיים.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{חוק גאוס}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+\oint \vec{E} \cdot d\vec{A} = \frac{Q_{\text{enc}}}{\epsilon_0}
+\end{equation}
+\textbf{שימוש:} שטף חשמלי דרך משטח סגור.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{אנרגיה פוטנציאלית חשמלית}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+U = k_e \frac{q_1 q_2}{r}
+\end{equation}
+\textbf{שימוש:} אנרגיה פוטנציאלית בין שני מטענים נקודתיים.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{שדה חשמלי}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+\vec{E} = k_e \frac{q}{r^2} \hat{r}
+\end{equation}
+\textbf{שימוש:} שדה חשמלי בשל מטען נקודתי.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{הפרש פוטנציאלים}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+V = - \int \vec{E} \cdot d\vec{l}
+\end{equation}
+\textbf{שימוש:} הפרש פוטנציאלים בין שתי נקודות.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{קיבול}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+C = \frac{Q}{V}
+\end{equation}
+\textbf{שימוש:} קיבול של קבל.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{אנרגיה מאוחסנת בקבל}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+U = \frac{1}{2}CV^2
+\end{equation}
+\textbf{שימוש:} אנרגיה מאוחסנת בקבל.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{חוק גאוס למגנטיות}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+\oint \vec{B} \cdot d\vec{A} = 0
+\end{equation}
+\textbf{שימוש:} שטף מגנטי דרך משטח סגור.
+\end{minipage}
+
+\vspace{1em}
+\section*{אלקטרודינמיקה}
+\hdashrule[0.5ex]{\linewidth}{1pt}{3mm 2mm}
+\vspace{0.5em}
+
+\subsection*{כוח מגנטי על מטען נע}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+\vec{F} = q\vec{v} \times \vec{B}
+\end{equation}
+\textbf{שימוש:} כוח על מטען שנע בשדה מגנטי.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{חוק פרדי להשראה}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+\mathcal{E} = -\frac{d\Phi_B}{dt}
+\end{equation}
+\textbf{שימוש:} כא"מ מושרה כתוצאה משינוי בשטף מגנטי.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{חוק לנץ}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+\mathcal{E} = -\frac{d\Phi}{dt}
+\end{equation}
+\textbf{שימוש:} כיוון כא"מ מושרה.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{חוק אמפר}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+\oint \vec{B} \cdot d\vec{l} = \mu_0 I_{\text{enc}}
+\end{equation}
+\textbf{שימוש:} שדה מגנטי במונחי זרם.
+\end{minipage}
+
+\vspace{1em}
+\section*{מעגלים חשמליים}
+\hdashrule[0.5ex]{\linewidth}{1pt}{3mm 2mm}
+\vspace{0.5em}
+
+\subsection*{חוק אוהם}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+V = IR
+\end{equation}
+\textbf{שימוש:} קשר בין מתח, זרם והתנגדות.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{נגדים בטור}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+R_{\text{eq}} = R_1 + R_2 + \cdots + R_n
+\end{equation}
+\textbf{שימוש:} התנגדות שקולה של נגדים בטור.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{נגדים במקביל}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+\frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots + \frac{1}{R_n}
+\end{equation}
+\textbf{שימוש:} התנגדות שקולה של נגדים במקביל.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{הספק במעגלים חשמליים}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+P = IV
+\end{equation}
+\textbf{שימוש:} הספק מתפזר במעגל חשמלי.
+\end{minipage}
+\vspace{1em}
+\hdashrule[0.5ex]{\linewidth}{0.5pt}{2mm 1mm}
+\vspace{0.5em}
+
+\subsection*{יחס מתח-זרם בסליל}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{נוסחה:}
+\begin{equation}
+V_L = L \frac{dI}{dt}
+\end{equation}
+\textbf{שימוש:} מתח בסליל.
+\end{minipage}
+
+\end{multicols}
+
+\end{document}

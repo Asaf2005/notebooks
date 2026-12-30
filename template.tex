@@ -1,0 +1,318 @@
+% Packages imports
+\usepackage{float}
+\usepackage{ifthen}
+\usepackage{esint}
+\usepackage{bm}
+\usepackage{setspace}
+\usepackage{amsthm}
+\usepackage{fancyhdr}
+\usepackage{thmtools}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{etexcmds}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{amsmath}
+%\usepackage{hyperref}
+\usepackage{lmodern}
+%\usepackage{tcolorbox}
+\usepackage{bookmark}
+\usepackage{varwidth}
+\usepackage{tikz, pgfplots}
+\usepackage[skins, most]{tcolorbox}%
+\usepackage{xparse}
+\usepackage[a4paper,margin=1in,footskip=0.25in]{geometry}
+\usepackage[dvipsnames,table,xcdraw]{xcolor}
+\usepackage{circuitikz}
+
+
+\tcbuselibrary{listings,breakable,positioning, trees, arrows}
+\usetikzlibrary{decorations.markings,intersections,calc}
+
+
+% hebrew support
+\setmainlanguage{hebrew}
+\setmainfont{Times New Roman}
+% \newfontfamily{\hebrewfont}{New Peninim MT}
+\newfontfamily\hebrewfont[Language=Hebrew,Script=Hebrew]{David CLM} %<--- notice David
+\newfontfamily\hebrewfontsf[Language=Hebrew,Script=Hebrew]{DejaVu Sans}%<--- notice Sans
+\newfontfamily\DejaSans{DejaVu Sans}
+
+\newtcolorbox{mybox}[2][]{enhanced,colback=white,colframe=green!65!black,
+enlarge top by=10mm,
+title={\textbf{#2}} , coltitle=green!65!black, colbacktitle=red!65!black
+, overlay={ \path[fill=blue!65,line width=.4mm] (frame.north west)--++(17mm,0)coordinate(n2)--++(0,8mm)--++(-20mm,0) arc (-90:90:-4mm)--cycle;
+\node at ([shift={(5mm,4mm)}]frame.north west){\color{white}{\textbf{\sffamily EXAMPLE}}}}
+
+#1 }
+
+
+
+
+% GRAPHS
+% graph xy plot, maximum of 5(changeable) functions
+\def\maxFunc{3}
+%\newcommand{\plotxy}[3][0]{
+\NewDocumentCommand{\plotxy}{O{0} O{0} O{0}}{%
+\begin{tikzpicture}[>=latex]
+    \begin{axis}[
+      axis x line=center,
+      axis y line=center,
+      xtick={-20,-19,...,20},
+      ytick={-20,-19,...,20},
+      xlabel={$x$},
+      ylabel={$y$},
+      xlabel style={below right},
+      ylabel style={above left},
+      xmin=-5.5,
+      xmax=5.5,
+      ymin=-5.5,
+      ymax=5.5]
+      \addplot [mark=none,domain=-4:4] {#1};
+      \addplot [mark=none,domain=-4:4] {#2};
+      \addplot [mark=none,domain=-4:4] {#3};
+
+
+
+    \end{axis}
+    \end{tikzpicture}
+}
+
+
+% Definitions Theorm
+\tcbuselibrary{theorems}
+\tcbset {
+  base/.style={
+    arc=0mm, 
+    bottomtitle=0.5mm,
+    boxrule=0mm,
+    colbacktitle=black!10!white, 
+    coltitle=black, 
+    fonttitle=\bfseries, 
+    right=2.5mm,
+    rightrule=1mm,
+    left=3.5mm,
+    title={#1},
+    toptitle=0.75mm, 
+  }
+}
+
+% theorems
+\makeatother
+
+
+\declaretheoremstyle[
+	headfont=\bfseries\sffamily\color{gray!70!black}, bodyfont=\normalfont,
+	mdframed={
+			linewidth=2pt,
+			leftline=false, topline=false, bottomline=false,
+			linecolor=green!50!black, backgroundcolor=green!5,
+			nobreak=false
+		}
+]{thmgreenbox}
+
+\declaretheoremstyle[
+	headfont=\bfseries\sffamily\color{green!70!black}, bodyfont=\normalfont,
+	mdframed={
+			linewidth=2pt,
+			leftline=false, topline=false, bottomline=false,
+			linecolor=ForestGreen, backgroundcolor=green!8,
+			nobreak=false
+		}
+]{thmgreen2box}
+
+\declaretheoremstyle[
+	headfont=\bfseries\sffamily\color{magenta!70!black}, bodyfont=\normalfont,
+	mdframed={
+			linewidth=2pt,
+			leftline=false, topline=false, bottomline=false,
+			linecolor=magenta, backgroundcolor=magenta!5,
+			nobreak=false
+		}
+]{thmpinkbox}
+
+
+
+% \newtheorem{definition}{הגדרה}
+\declaretheorem[style=thmgreenbox, name=הגדרה, numberwithin=section]{definition}
+\declaretheorem[style=thmgreen2box, name=הגדרה, numbered=no]{definition*}
+\declaretheorem[style=thmpinkbox, name=תרגיל, numberwithin=section]{problem}
+\declaretheorem[style=thmpinkbox, name=תרגיל, numbered=no]{problem*}
+
+
+
+
+
+
+\pagestyle{fancy}
+\fancyhead[L]{}
+\fancyhead[L]{אסף סיון}
+
+
+\newcommand{\parr}[2][]{\frac{\partial#1}{\partial#2}}
+
+
+\colorlet{Ecol}{orange!90!black}
+\colorlet{EcolFL}{orange!80!black}
+\colorlet{Bcol}{blue!90!black}
+\tikzstyle{EcolEP}=[blue!80!white]
+\tikzstyle{charge+}=[very thin,top color=red!50,bottom color=red!90!black,shading angle=20]
+\tikzstyle{charge-}=[very thin,top color=blue!50,bottom color=blue!80,shading angle=20]
+
+\tikzset{
+   EFielLineArrow/.style args = {#1}{EcolFL,decoration={markings,
+          mark=at position 0.5 with {\arrow[rotate=#1]{latex}}},
+          postaction={decorate}}
+}
+
+
+\makeatletter
+  \newcommand{\xy}[3]{% % FIND X, Y
+    \tikz@scan@one@point\pgfutil@firstofone#1\relax
+    \edef#2{\the\pgf@x}%
+    \edef#3{\the\pgf@y}%
+  }
+\makeatother
+\newcommand{\EFielLineArrow}[2]{ % ELECTRIC FIELD LINE ARROW
+  \pgfkeys{/pgf/fpu,/pgf/fpu/output format=fixed} % for calculation between -1*10^324 and +1*10^324
+  \pgfmathsetmacro{\x}{#1/28.45pt}
+  \pgfmathsetmacro{\y}{#2/28.45pt}
+  \pgfmathsetmacro{\U}{\Q*((\x+\a)^2+(\y)^2)^(3/2)}
+  \pgfmathsetmacro{\V}{\q*((\x-\a)^2+(\y)^2)^(3/2)}
+  \pgfkeys{/pgf/fpu=false}
+  \pgfmathparse{
+    atan2(((\y)*\V + (\y)*\U),((\x+\a)*\V + (\x-\a)*\U))
+  }
+  \edef\angle{\pgfmathresult}
+  \pgfmathsetmacro{\D}{int(1000*\q*(\x+\a)/sqrt((\x+\a)^2+\y*\y) + 1000*\Q*(\x-\a)/sqrt((\x-\a)^2+\y*\y))/1000}
+  \draw[EFielLineArrow={\angle}] (\xpt,\ypt);
+}
+\newcommand{\EVector}[2]{ % ELECTRIC FIELD VECTOR
+  \pgfmathsetmacro{\x}{#1/28.45pt}
+  \pgfmathsetmacro{\y}{#2/28.45pt}
+  \pgfmathsetmacro{\U}{((\x+\a)^2+(\y)^2)^(3/2)}
+  \pgfmathsetmacro{\V}{((\x-\a)^2+(\y)^2)^(3/2)}
+  \pgfmathsetmacro{\Ex}{\q*3*(\x+\a)/\U + \Q*3*(\x-\a)/\V}
+  \pgfmathsetmacro{\Ey}{\q*3*(\y)/\U + \Q*3*(\y)/\V}
+  \fill[Ecol] (\x,\y) circle (0.8pt);
+  \draw[->,Ecol,thick] (\x,\y) --++ (\Ex,\Ey)
+    node[Ecol,right,scale=0.8] {$\bm{E}$};
+  \pgfmathsetmacro{\D}{int(1000*\q*(\x+\a)/sqrt((\x+\a)^2+\y*\y) + 1000*\Q*(\x-\a)/sqrt((\x-\a)^2+\y*\y))/1000}
+}
+\newcommand{\EFieldLines}{ % ELECTRIC FIELD LINES
+  \message{^^JField lines (\q,\Q) with contours range ^^J\range^^J}
+  
+  % PATHS for intersections
+  \path[name path=ellipse1] (-\a,0) ellipse ({0.90*\R} and {1.5*\R});
+  \path[name path=ellipse2] (+\a,0) ellipse ({0.75*\R} and {1.5*\R});
+  \path[name path=ellipse3] (  0,0) ellipse ({\a+\R} and 1.5*\R);
+  
+  % FIELD LINES
+  \draw[EcolFL,name path=Elines] plot[id=plot, raw gnuplot, smooth]
+    function{
+       f(x,y) = \q*(x+\a)/sqrt((x+\a)**2+y**2) + \Q*(x-\a)/sqrt((x-\a)**2+y**2);
+       set xrange [\xmin:\xmax];
+       set yrange [-\ymax:\ymax];
+       set view 0,0;
+       set isosample 400,400;
+       set cont base;
+       set cntrparam levels discrete \range;
+       unset surface;
+       splot f(x,y)
+    };
+  
+  % ELLIPSE INTERSECTIONS
+  \pgfmathsetmacro{\oppositesign}{\q*\Q<0 ? 1 : 0}
+  \ifthenelse{\oppositesign>0}{
+    % OPPOSITE SIGN
+    \foreach \c in {1,2}{
+      \message{Intersections \c...}
+      \path[name intersections={of=Elines and ellipse\c,total=\t}]
+        \pgfextra{\xdef\Nb{\t}};
+      \message{ found \Nb ^^J}
+      \foreach \i in {1,...,\Nb}{
+        \message{  \i}
+        \xy{(intersection-\i)}{\xpt}{\ypt}
+        \EFielLineArrow{\xpt}{\ypt}
+        \message{ (\D,\x,\y)^^J}
+      }
+    }
+  }{
+    % SAME SIGN
+    \message{Intersections...}
+    \path[name intersections={of=Elines and ellipse3,total=\t}]
+        \pgfextra{\xdef\Nb{\t}}; 
+    \message{ found \Nb ^^J}
+    \foreach \i in {1,...,\Nb}{
+      \message{  \i}
+      \xy{(intersection-\i)}{\xpt}{\ypt}
+      \EFielLineArrow{\xpt}{\ypt}
+      \message{ (\D,\x,\y)^^J}
+    }
+  }
+}
+\newcommand{\EEquipot}{ % EQUIPOTENTIAL SURFACE
+  \message{^^JEquipotential surface (\q,\Q) with contours range ^^J\rangeEP}
+  
+  % FIELD LINES
+  \draw[EcolEP] plot[id=plot, raw gnuplot, smooth] %,dashed
+    function{
+       f(x,y) = \q/sqrt((x+\a)**2+y**2) + \Q/sqrt((x-\a)**2+y**2);
+       set xrange [\xmin:\xmax];
+       set yrange [-\ymax:\ymax];
+       set view 0,0;
+       set isosample 400,400;
+       set cont base;
+       set cntrparam levels discrete \rangeEP;
+       unset surface;
+       splot f(x,y)
+    };
+}
+\newcommand{\EVectorOnFieldLines}{ % ELECTRIC FIELD VECTOR
+  \message{^^JVector on field lines (\q,\Q) with contours range ^^J\C^^J}
+  
+  % FIELD LINES
+  \path[name path=xline] (\Cx,-\ymax) -- (\Cx,-\a) (\Cx,\a) -- (\Cx,\ymax);
+  \path[name path=Elines] plot[id=plot, raw gnuplot, smooth]
+    function{
+       f(x,y) = \q*(x+\a)/sqrt((x+\a)**2+y**2) + \Q*(x-\a)/sqrt((x-\a)**2+y**2);
+       set xrange [\xmin:\xmax];
+       set yrange [-\ymax:\ymax];
+       set view 0,0;
+       set isosample 100,100;
+       set cont base;
+       set cntrparam levels discrete \C;
+       unset surface;
+       splot f(x,y)
+    };
+  
+    \message{Intersections...}
+    \path[name intersections={of=Elines and xline,total=\t}]
+      \pgfextra{\xdef\Nb{\t}};
+    \message{ found \Nb ^^J}
+    \foreach \i in {1,...,\Nb}{
+      \message{  \i}
+      \xy{(intersection-\i)}{\xpt}{\ypt}
+      \EVector{\xpt}{\ypt}
+      \message{ (\D,\x,\y)^^J}
+    }
+}
+
+
+\colorlet{Ecol}{orange!90!black}
+\colorlet{EcolFL}{orange!80!black}
+\colorlet{Bcol}{blue!90!black}
+\tikzstyle{EcolEP}=[blue!80!white]
+\colorlet{veccol}{green!45!black}
+\tikzstyle{charge+}=[very thin,top color=red!50,bottom color=red!90!black,shading angle=20]
+\tikzstyle{charge-}=[very thin,top color=blue!50,bottom color=blue!80,shading angle=20]
+\tikzstyle{vector}=[->,thick,veccol]
+\tikzset{EFieldLineArrow/.style={EcolFL,decoration={markings,mark=at position #1 with {\arrow{latex}}},
+                                 postaction={decorate}},
+         EFieldLineArrow/.default=0.5}
+\def\R{1.8}
+\def\NE{8}
+\def\NV{4}
+
+
+\setlength{\parindent}{0pt}
+\usepackage{cancel}

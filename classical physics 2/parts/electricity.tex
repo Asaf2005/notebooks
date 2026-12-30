@@ -1,0 +1,377 @@
+\section{זרם חשמלי}
+
+בחלק זה של המחברת נדבר על התנועה(נטו) של מטענים, נרצה לתאר מצב שבו מטענים יכולים לנוע במרחב באופן הכללי ביותר. נתחיל עם להסתכל על קבוצה של מטענים בעלי מהירות
+$\vec u$
+בצפיפות
+$n$ ($[n]=\frac{1}{cm^3}$).
+כמה מטענים(בעלי מטען
+q
+)
+יעברו ביחידת זמן
+$\Delta t$
+דרך משטח
+$d\vec a$?
+בזמן
+$\Delta t$
+החלקיקים עוברים מרחק
+$\vec u \Delta t$,
+החלקיקים שאכן עברו בזמן הזה דרך המסגרת יהיו בתוך נפח תיבה:
+$\Delta v = \Delta t \cdot \vec u d\vec u$.
+אם כך, הזרם החשמלי:
+ כמות המטען ליחידת זמן שעברה דרך
+ $d\vec a$:
+
+\begin{equation*}
+    I_{a} = \frac{q\Delta N}{\Delta t} = qn\vec u d\vec a = \vec{J_a} d\vec a
+\end{equation*}
+כאשר נגדיר את צפיפות הזרם להיות:
+$\vec J_a = qn\vec u$, $[J_a]=\frac{statC}{s\cdot cm^2}$
+
+כעת נוכל להכליל זאת עבור 
+מצב שבו לכל חלקיק מהירות שונה.
+במקרה כזה, נכתוב שהזרם דרך משטח
+$S$
+כלשהו הינו:
+\begin{equation*}
+    I=\intop_{S}\vec{J}\cdot d\vec{a}
+\end{equation*}
+
+\subsection*{חוק שימור מטען}
+נבחן משטח סגור
+$S$ -
+נסמן את כמות המטען בתוכו
+$Q$,
+ועל פי קונבנציה נבחר שהזרם חיובי כשמטענים יוצאים מהנפח התחום ע״י המשטח הסגור, כלומר,
+$I=-\frac{dQ}{dt}$.
+
+מ2 הדרכים שביטאנו את הזרם (בתור אינטגרל צפיפות הזרם על המשטח, ובתור שינוי כמות המטען בתוך המשטח) נקבל משוואה:
+
+\begin{equation*}
+    \intop_{S}\vec{J}\cdot d\vec{a} = -\frac{d}{dt}\intop_{V}\rho dV 
+\end{equation*}
+
+נוכל לכתוב את אגף שמאל בתור אינטרל נפחי באמצעות משפט הדיברגנץ. נקבל שמתקיים שוויון האינטגרל עבור כל נפח, ולכן האינטגרנדים עצמם זהים. כלומר, בכל נקודה במרחב מתקיים הקשר
+
+\begin{equation}
+    \boxed{
+    \vec{\nabla}\cdot\vec{J}+\frac{d\rho}{dt}=0
+    }
+\end{equation}
+
+זה קשר מאוד הגיוני - בדיוק כמה שמטען זורם החוצה זה כמה שהצפיפות תקטן.
+
+
+
+
+\subsection{מוליכות וחוק אוהם}
+\textbf{בניסוי}
+נגלה שבמרבית המוליכים צפיפות הזרם פרופורציונלית לשדה החשמלי.
+
+\begin{equation}
+\boxed{
+    \vec E = \rho \vec J \hspace{50pt} \vec J = \sigma \vec E
+}
+\end{equation}
+
+כאשר
+\begin{equation*}
+    \rho = \text{התנגדות סגולית} \hspace{50pt} \sigma = \text{מוליכות סגולית}
+\end{equation*}
+\begin{equation*}
+    cgs:\hspace{10pt} [\rho] = \text{sec} \hspace{50pt} [\sigma] = \text{1/sec} 
+\end{equation*}
+\begin{equation*}
+    SI:\hspace{10pt} [\rho] = \omega \cdot M \hspace{50pt} [\sigma] = \frac{1}{\omega \cdot M}
+\end{equation*}
+זהו חוק אוהם שניסח גאורג סימון אוהם בשנת 1827! החוק הוא אוסף של נקודות אמפיריות.
+
+\subsection{תיל חד מימדי}
+במקרה של תיל מוליך חד מימדי באורך $\ell$,
+$\vec{J}$
+מאולץ להיות בכיוון
+$d \vec{l}$, 
+ובמקרה של שהתיל מוליך אוהמי (מקיים את חוק אוהם) אז גם
+$\vec{E}$
+בכיוון
+$d \vec{l}$.
+
+
+הפרש הפוטנציאלים בין קצוות התיל הינו
+\begin{equation*}
+    V=\left|\Delta\phi\right|=\left|\intop\vec{E}\cdot d\vec{l}\right|=\left|E\right|\intop dl=\left|E\right|\cdot l
+\end{equation*}
+
+עכשיו אם נבחן תיל עם עובי דק (אך עם זרם קבוע עדיין),
+בפרט שטח חתך $a$,
+מהגדרת צפיפות הזרם מתקיים 
+$|J|=I/a$.
+לכן,
+\begin{equation*}
+    V=\left|E\right|l\stackrel{\text{חוק אוהם}}{=}\rho\left|J\right|l=\rho\frac{I}{a}l=IR
+\end{equation*}
+
+כאשר הגדרנו את
+$R=\rho l / a$
+התנגדות התיל,
+ומצאנו את חוק אוהם המוכר יותר
+\boxed{
+$V=IR$.
+}
+
+
+\subsection{הספק חשמלי במוליכים}
+העבודה שמבצע שדה חשמלי על מטען
+q
+הנע מרחק
+$d\vec l$:
+\begin{equation*}
+    dw=\vec F \cdot \vec{dl} = q \vec E \cdot \vec{dl}
+\end{equation*}
+
+ההספק של מטען בודד:
+\begin{equation}
+    P_q = \frac{dw}{dt} = q\vec E \cdot \frac{\vec{dl}}{dt} = q\vec E \cdot \vec u
+\end{equation}
+
+ההספק ליחידת נפח של
+n
+מטענים:
+\begin{equation}
+    P_n = n\cdot P_q = nq \cdot \vec E \cdot \vec u = \vec E \cdot \vec J
+\end{equation}
+
+במקרה שהמטענים עוברים בתוך מוליך אוהמי(מוליך המקיים את חוק אוהם), ההספק הכולל:
+\begin{equation}
+    P = \int_V \vec E \cdot \vec J dV = \int_V \rho J^2 dV = \int_{V} \sigma E^2 dV
+\end{equation}
+
+\subsection{מודל דרודה למוליכות - Drude Model (1900)}
+פאול דרודה ניסה למצוא הסבר קלאסי לתופעות המוליכות. הקשר בין צפיפות זרם למהירות ממוצעת של אלקטרונים:
+\begin{equation*}
+    \vec J_e = e n_e <\vec u_e>
+\end{equation*}
+נציב את חוק אוהם במהירות הממוצעת של האלקטרונית:
+\begin{equation*}
+    <\vec u_e> = -\frac{\sigma}{en_e} \vec E
+\end{equation*}
+נראה שבמוליך אוהמי כאשר השדה החשמלי קבוע נקבל מהירות ממוצעת קבוע של אלקטרונים.
+איך זה מסתדר עם העובדה ששדה כוח קבוע
+$\vec E$
+יפעל לפי החוק השני של ניוטון
+\begin{equation*}
+    \vec F = -e\vec E \Rightarrow \vec a_e = \frac{\vec F}{M} = -\frac{e}{M} \vec E \Rightarrow 
+\end{equation*}
+
+דרודה הציע שאולי האלקטרונים המואצים בשדה לפי החוק השני של ניוטון אבל אחרי מרחק מסויים הם מתנגשים אקראית באטום ונבלמים.
+המהירות של אלקטרון אחרי זמן
+t
+שעבר מאז ההתנגשות האחרונה
+\begin{equation*}
+    \vec U_e = \vec a_e \cdot t
+\end{equation*}
+נגדיר את "זמן המהלך החופשי" כזמן הממוצע בין שתי התנגשויות
+\begin{equation*}
+    M\vec U_e> = \vec a_e J = \frac{-eJ}{M} \vec E
+\end{equation*}
+ואז לפי חוק אוהם"
+\begin{equation*}
+    \vec J_e = -en_e \vec u_e> = \frac{e^2n_3J}{M} \vec E = \sigma \vec E \Rightarrow \sigma = \frac{e^2 n_e J}{m}
+\end{equation*}
+המודל נראה מצויין, הוא אומר, לא משנה למה זה קורה, אם יש לכם את הפרמטרים אתם תדעו את
+$\sigma$.
+אז מה הבעיה עם המודל? הוא לא נכון.
+
+עבור מתכת נקבל לפי מודל דרודר כי:
+$l=<u_e> J = A^{\circ}$
+בפועל,
+$l \approx cm$.
+
+\subsection{מעגלי זרם ישר}
+לרכיבים בעלי שני קטבים ניתן סימון סכמטי כדי שנוכל לנתח מה קורה במעגל חשמלי:
+\begin{enumerate}
+    \item קבל -
+    \begin{circuitikz}[scale=1]
+    \ctikzset{bipoles/capacitor/height=.3}
+    \ctikzset{bipoles/capacitor/width=.1}
+  \draw (0, 0) to[C] +(1, 0);
+\end{circuitikz}
+
+\item תיל ממוליך אדאלי -
+\begin{circuitikz}[scale=1]
+  \draw (0, 0) to +(1, 0);
+\end{circuitikz}
+
+\item נגד -
+\begin{circuitikz}[scale=1]
+  \draw (0, 0) to[R] +(1, 0);
+\end{circuitikz}
+
+\item כוח אלקטרו-מניע(כא"מ) - רכיב שיודע להניע מטענים חשמלים כנגד השדה - \begin{circuitikz}
+    \draw (0,0) to (1,0) to [battery1, l_=$emf/\text{כא"מ}$] (2,0) to (3,0)
+\end{circuitikz}
+כאשר הקו הארוך מסומן את הפוטנציאל הגבוה.
+
+\end{enumerate}
+
+
+\subsubsection{חיבור נגדים בטור}
+
+\begin{center}
+\begin{circuitikz}
+\draw
+    (-1,0) to (0,0) to[R, l=$v_1$] (1,0) to (2,0) to[R, l=$v_2$] (3,0) to (4,0);
+\end{circuitikz}
+\end{center}
+
+\begin{equation}
+    V_1 + V_2 = V_{tot} = I_1 R_1 + I_2 R_2 = I(R_1 + R_2)
+\end{equation}
+
+נרצה לתאר את ההתנגדות השקולה של שני הנגדים:
+\begin{equation*}
+    V=RI \Rightarrow R=R_1+R_2
+\end{equation*}
+
+\subsection{חיבור נגדים במקביל}
+
+\begin{equation*}
+    I = I_1 + I_2 = \frac{V_1}{R_1} + \frac{V_2}{R_2} = \frac{R_1+R_2}{R_1\cdot R_2} \Rightarrow R_{tot} = \frac{R_1R_2}{R_1+R_2}
+\end{equation*}
+
+\subsection{חוקי קירכהוף}
+קירכהוף(1845) ניסח את חוק שימור המטען ואת הגדרת הפוטנציל באופן חד-ממדי.
+\subsubsection{חוק קירכהוף הראשון(שימור מטען)}
+
+הסכום האלגברי של כל הזרמים בצומת הוא אפס.
+
+\subsubsection{חוק קירכהוף השני(הגדרת הפוטנציאל}
+בכל לולאה סגורה סכום מפלי המתח הוא 0.
+
+\subsubsection{דוגמא לחוקי קירכהוף}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/kirkahof.png}
+    \caption{כחול - המעגל הנתון, אדום - הבחירה שלנו לכיווני הזרם, שחור - הלולאות שבחרנו}
+\end{figure}
+
+לפי החוק הראשון בצומת שבחרתי:
+\begin{equation*}
+    +I_1-I_2-I_3=0
+\end{equation*}
+
+לפי החוק השני:
+
+\begin{equation*}
+    \epsilon_1 - R_3I_3 -R_1I_1 =0
+\end{equation*}
+\begin{equation*}
+    \epsilon_2 - R_2I_2 + R_3I_3 = 0
+\end{equation*}
+
+ובכך למצוא את הזרמים על כל נגד.
+
+\subsection{מעגל RC - פריקה}
+הקבל טעון במטען
+Q
+בזמן
+$t=0$
+סוגרים את המתג ומטענים יתחילו לזרום במעגל.
+מצא את
+$I(t)$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/prika.png}
+\end{figure}
+
+המתח על הקבל:
+$V=\frac{Q}{c}$.
+הזרם על הנגד:
+$I=\frac{V}{R}$.
+במקרה שלנו 
+הקשר בין
+I
+לQ, הינו
+$I=-\frac{dQ}{dt}$
+
+נציב אחת בשניה:
+\begin{equation}
+\frac{dQ}{dt}=-\frac{Q}{Rc} \Rightarrow \int \frac{dQ}{Q} = -\int  \frac{dt}{Rc} \Rightarrow lnQ = -\frac{t}{Rc} + C
+\end{equation}
+נתון לנו שב
+t=0:
+$Q=Q_0$, $V=V_0$
+\begin{equation}
+    \Rightarrow Q(t) = Q_0 e^{-\frac{t}{Rc}} = V_0 c e^{\frac{-t}{Rc}} \Rightarrow I(t) = - \frac{dQ}{dt} = \frac{V_0}{R} e^{\frac{-t}{Rc}}
+\end{equation}
+
+קבלנו שהזרם דועך כפונקציה של הזמן אקפוניציאלית עם קבוצה דעיכה
+$1/Rc$.
+אנחנו יודעים שהאנרגיה האצורה בקבל:
+\begin{equation}
+    U(t) = \frac{1}{2} \frac{Q^2}{c}
+\end{equation}
+
+מהו ההספק שאובד מהקבל בזמן בפריקה?
+\begin{equation}
+    -\frac{dU}{dt}=\frac{d}{dt} (\frac{Q^2}{2c}) = -\frac{Q}{c} \cdot \frac{dQ}{dt} = \frac{Q}{c} I = V_c I=V_R I = \text{ההספק על הנגד}
+\end{equation}
+
+האנרגיה "נעלמה" בנגד, לא ניגע בזה בקורס אך האנרגיה מועברת לאנרגית חום.
+
+\subsection{מעגל RC -טעינה}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{classical physics 2//imgs/tehina.png}
+\end{figure}
+
+נשתמש בקירכהוף.
+בזמן
+t=0
+הקבל היה פרוק ואז סגרו את המתג
+$Q(t=0)=0$.
+מצאו את
+$I(t)$
+
+\begin{equation}
+    +\epsilon - V_R - V_c = 0 \Rightarrow \epsilon - IR - \frac{Q}{c} = 0
+\end{equation}
+
+ככל שעובר הזמן ו
+I
+חיובי,
+Q
+גדל.
+\begin{equation}
+    I=\frac{dq}{dt}=\dot{Q}
+\end{equation}
+\begin{equation}
+    \frac{Q}{c} + \dot Q R = \epsilon
+\end{equation}
+קיבלנו מד"ר לא הומוגני, נניח
+$Q(t) = Q_h (t) + Q_s (t)$
+נפתור את הבעיה ההומוגנית:
+\begin{equation}
+    \dot{Q}_h + \frac{Q}{Rc} = 0, \dot{Q}_h = -\frac{Q}{Rc}, \frac{dQ}{Q} = - \frac{dt}{Rc} \Rightarrow Q_h (t) = Ae^{-\frac{t}{Rc}}
+\end{equation}
+
+\textbf{הפתרון העמיד בזמן:}
+הקבל ילך ויטען
+Q(t)
+ילך ויגדל ולכן
+$V_c$
+ילך ויגדל עד ש
+$V_c=Q/c=\epsilon$
+אזז הפרש הפוטנציאלים בניהם יהיה אפס והזרם יפסק.
+$t\to\infty: I=0, V_R=0 \Rightarrow Q_f = \epsilon c$.
+
+נתפור את הפתרונות:
+\begin{equation}
+    Q(t) = Ae^{-\frac{-t}{Rc}} + \epsilon c
+\end{equation}
+
+תנאי התחלה:
+\begin{equation}
+    Q(t=0) = 0 = A+\epsilon c \Rightarrow A = -\epsilon c \Rightarrow Q(t) = \epsilon c (1-e^{-\frac{t}{Rc}} \Rightarrow I(t) = \frac{\epsilon}{R} e^{-\frac{t}{Rc}}
+\end{equation}
+
